@@ -21,7 +21,7 @@ export function AnimeToastViewport({ items, placement, onDismiss }: AnimeToastVi
   return (
     <div
       aria-live="polite"
-      aria-label="Notificaciones"
+      aria-label="Notifications"
       className={cn(
         'pointer-events-none fixed z-[var(--z-toast)] flex w-[min(92vw,23rem)] flex-col gap-3',
         placements[placement],

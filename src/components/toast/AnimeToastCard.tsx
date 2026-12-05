@@ -105,7 +105,7 @@ export function AnimeToastCard({ item, onDismiss }: AnimeToastCardProps) {
 
       <button
         type="button"
-        aria-label="Cerrar notificación"
+        aria-label="Dismiss notification"
         onClick={() => onDismiss(item.id)}
         className="absolute right-2 top-2 grid size-6 place-items-center rounded-md border-2 border-line bg-paper-2 text-sm font-bold leading-none transition-colors hover:bg-sakura hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sakura"
       >

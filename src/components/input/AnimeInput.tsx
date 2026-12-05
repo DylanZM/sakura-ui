@@ -127,14 +127,13 @@ export const AnimeInput = forwardRef<HTMLInputElement, AnimeInputProps>(function
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         className={cn(
-          'w-full rounded-xl border-2 border-line bg-panel px-4 text-sm font-medium text-ink shadow-manga-sm transition-[border-color,box-shadow,background-color] duration-150 placeholder:text-ink-soft/60 focus-visible:border-sakura focus-visible:shadow-manga focus-visible:ring-4 focus-visible:ring-sakura/25 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
+          'w-full rounded-xl border-2 border-line bg-panel px-4 text-sm font-medium text-ink shadow-manga-sm transition-[border-color,box-shadow,background-color] duration-150 placeholder:text-ink-soft/60 focus-visible:border-sakura focus-visible:shadow-manga focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
           size === 'md' ? 'h-12' : 'h-10 px-3 text-xs',
-          error && 'border-beni focus-visible:border-beni focus-visible:ring-beni/25',
+          error && 'border-beni focus-visible:border-beni',
           className,
         )}
         onFocus={(event: FocusEvent<HTMLInputElement>) => {
           onFocus?.(event)
-          fx.spawnFrom(event.currentTarget, { kind: 'ring', tone: 'sakura' })
         }}
         onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
           onKeyDown?.(event)
