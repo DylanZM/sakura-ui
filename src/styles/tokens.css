@@ -12,7 +12,8 @@
   --gold: #f2c14e;
   --font-heading: 'Dela Gothic One', 'Hiragino Sans', 'Yu Gothic', sans-serif;
   --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-jp-stack: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+  --font-jp-stack: 'Noto Sans CJK JP', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo',
+    sans-serif;
   --z-header: 50;
   --z-toast: 80;
   --z-fx: 90;
