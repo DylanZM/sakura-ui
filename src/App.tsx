@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimeButton } from '@/components/button'
 import { AnimeCheckbox } from '@/components/checkbox'
 import { AnimeInput } from '@/components/input'
+import { AnimeTabs } from '@/components/tabs'
 import { AnimeToggle } from '@/components/toggle'
 import { FxProvider } from '@/lib/fx'
 import { ReducedMotionProvider } from '@/lib/reduced-motion'
@@ -14,6 +15,7 @@ export default function App() {
   const [terms, setTerms] = useState(false)
   const [email, setEmail] = useState('')
   const [emailError, setEmailError] = useState<string>()
+  const [tab, setTab] = useState('home')
 
   const save = () => {
     setLoading(true)
@@ -88,6 +90,28 @@ export default function App() {
               onBlur={validateEmail}
             />
             <AnimeInput label="Contraseña" type="password" size="sm" placeholder="••••••" />
+          </section>
+
+          <section className="w-full max-w-md">
+            <AnimeTabs value={tab} onValueChange={setTab}>
+              <AnimeTabs.List label="Secciones">
+                <AnimeTabs.Trigger value="home">Inicio</AnimeTabs.Trigger>
+                <AnimeTabs.Trigger value="profile">Perfil</AnimeTabs.Trigger>
+                <AnimeTabs.Trigger value="settings" disabled>
+                  Ajustes
+                </AnimeTabs.Trigger>
+              </AnimeTabs.List>
+              <AnimeTabs.Content value="home">
+                <div className="panel p-4 text-sm">
+                  Bienvenido a la aldea. Todo listo para la misión.
+                </div>
+              </AnimeTabs.Content>
+              <AnimeTabs.Content value="profile">
+                <div className="panel p-4 text-sm">
+                  Tu personaje: nivel 42, chakra al máximo.
+                </div>
+              </AnimeTabs.Content>
+            </AnimeTabs>
           </section>
         </main>
       </FxProvider>
