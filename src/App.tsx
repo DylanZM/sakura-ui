@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { AnimeButton } from '@/components/button'
+import { AnimeCheckbox } from '@/components/checkbox'
 import { AnimeToggle } from '@/components/toggle'
 import { FxProvider } from '@/lib/fx'
 import { ReducedMotionProvider } from '@/lib/reduced-motion'
@@ -8,6 +9,8 @@ export default function App() {
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
   const [notifications, setNotifications] = useState(true)
+  const [remember, setRemember] = useState(true)
+  const [terms, setTerms] = useState(false)
 
   const save = () => {
     setLoading(true)
@@ -48,6 +51,19 @@ export default function App() {
             <AnimeToggle label="Modo sigilo" defaultChecked />
             <AnimeToggle size="sm" label="Compacto" />
             <AnimeToggle label="Deshabilitado" disabled />
+          </section>
+
+          <section className="flex flex-wrap items-center justify-center gap-8">
+            <AnimeCheckbox label="Recordarme" checked={remember} onCheckedChange={setRemember} />
+            <AnimeCheckbox
+              label="Acepto los términos"
+              description="Y las explosiones que vienen con ellos"
+              checked={terms}
+              onCheckedChange={setTerms}
+            />
+            <AnimeCheckbox indeterminate label="Selección parcial" />
+            <AnimeCheckbox size="sm" label="Compacto" defaultChecked />
+            <AnimeCheckbox label="Deshabilitado" disabled />
           </section>
         </main>
       </FxProvider>
