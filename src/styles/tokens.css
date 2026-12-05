@@ -10,9 +10,12 @@
   --indigo: #2b2a4c;
   --lavender: #c9c4f2;
   --gold: #f2c14e;
-  --font-display: 'Dela Gothic One', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-jp: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+  --font-heading: 'Dela Gothic One', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-jp-stack: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+  --z-header: 50;
+  --z-toast: 80;
+  --z-fx: 90;
   color-scheme: light;
 }
 
@@ -44,9 +47,9 @@
   --color-lavender: var(--lavender);
   --color-gold: var(--gold);
 
-  --font-display: var(--font-display);
-  --font-sans: var(--font-sans);
-  --font-jp: var(--font-jp);
+  --font-display: var(--font-heading);
+  --font-sans: var(--font-ui);
+  --font-jp: var(--font-jp-stack);
 
   --shadow-manga-sm: 2px 2px 0 0 var(--line);
   --shadow-manga: 4px 4px 0 0 var(--line);
