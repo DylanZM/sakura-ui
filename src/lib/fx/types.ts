@@ -8,12 +8,15 @@ export type FxKind =
   | 'dust'
   | 'sfx'
 
+export type FxTone = 'sakura' | 'beni' | 'gold' | 'lavender' | 'ink' | 'paper'
+
 export interface FxSpawn {
   kind: FxKind
   x: number
   y: number
   count?: number
   color?: string
+  tone?: FxTone
   text?: string
   angle?: number
   power?: number

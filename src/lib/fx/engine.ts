@@ -155,10 +155,16 @@ export class FXEngine {
     return { ink: palette.ink, paper: palette.paper }
   }
 
+  private colorOf(options: FxSpawn, palette: FxPalette, fallback: string) {
+    if (options.color) return options.color
+    if (options.tone) return palette[options.tone]
+    return fallback
+  }
+
   private burst(x: number, y: number, palette: FxPalette, options: FxSpawn) {
     const count = options.count ?? 14
     const power = options.power ?? 1
-    const color = options.color ?? palette.sakura
+    const color = this.colorOf(options, palette, palette.sakura)
     const base = this.base(palette)
 
     for (let i = 0; i < count; i += 1) {
@@ -229,7 +235,7 @@ export class FXEngine {
         size: rand(9, 24),
         rot: 0,
         vr: rand(-1.5, 1.5),
-        color: options.color ?? palette.lavender,
+        color: this.colorOf(options, palette, palette.lavender),
         ...base,
       })
     }
@@ -238,7 +244,7 @@ export class FXEngine {
   private splash(x: number, y: number, palette: FxPalette, options: FxSpawn) {
     const count = options.count ?? 12
     const baseAngle = options.angle ?? -Math.PI / 2
-    const color = options.color ?? palette.sakura
+    const color = this.colorOf(options, palette, palette.sakura)
     const base = this.base(palette)
     for (let i = 0; i < count; i += 1) {
       const angle = baseAngle + rand(-0.7, 0.7)
@@ -279,7 +285,7 @@ export class FXEngine {
       size: 120 * (options.power ?? 1),
       rot: angle,
       vr: 0,
-      color: options.color ?? palette.sakura,
+      color: this.colorOf(options, palette, palette.sakura),
       ...this.base(palette),
     })
   }
@@ -299,7 +305,7 @@ export class FXEngine {
       size: 8,
       rot: 0,
       vr: 0,
-      color: options.color ?? palette.ink,
+      color: this.colorOf(options, palette, palette.ink),
       ...this.base(palette),
     })
   }
@@ -325,7 +331,7 @@ export class FXEngine {
         size: rand(4, 9),
         rot: rand(0, TAU),
         vr: rand(-10, 10),
-        color: options.color ?? colors[i % colors.length],
+        color: this.colorOf(options, palette, colors[i % colors.length]),
         ...this.base(palette),
       })
     }
@@ -349,7 +355,7 @@ export class FXEngine {
         size: rand(2, 5),
         rot: 0,
         vr: 0,
-        color: options.color ?? palette.ink,
+        color: this.colorOf(options, palette, palette.ink),
         ...base,
       })
     }
@@ -370,7 +376,7 @@ export class FXEngine {
       size: 34 * (options.scale ?? 1),
       rot: rand(-0.14, 0.08),
       vr: 0,
-      color: options.color ?? palette.sakura,
+      color: this.colorOf(options, palette, palette.sakura),
       text: options.text ?? 'ドン',
       ...this.base(palette),
     })
