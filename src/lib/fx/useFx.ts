@@ -9,3 +9,7 @@ export function useFx(): FxApi {
   }
   return context
 }
+
+export function useOptionalFx(): FxApi | null {
+  return useContext(FxContext)
+}
