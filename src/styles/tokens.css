@@ -1,0 +1,56 @@
+:root {
+  --paper: #f7f2e8;
+  --paper-2: #efe7d6;
+  --panel: #fffdf8;
+  --ink: #16151a;
+  --ink-soft: #4a4756;
+  --line: #16151a;
+  --sakura: #ff4d8d;
+  --beni: #e8262f;
+  --indigo: #2b2a4c;
+  --lavender: #c9c4f2;
+  --gold: #f2c14e;
+  --font-display: 'Dela Gothic One', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-jp: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+  color-scheme: light;
+}
+
+[data-theme='ink'] {
+  --paper: #121118;
+  --paper-2: #1b1a22;
+  --panel: #1b1a22;
+  --ink: #f7f2e8;
+  --ink-soft: #c9c4d6;
+  --line: #f7f2e8;
+  --sakura: #ff6aa1;
+  --beni: #ff4d5a;
+  --indigo: #b9b4ff;
+  --lavender: #4a4770;
+  --gold: #ffd166;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-sakura: var(--sakura);
+  --color-beni: var(--beni);
+  --color-indigo: var(--indigo);
+  --color-lavender: var(--lavender);
+  --color-gold: var(--gold);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-jp: var(--font-jp);
+
+  --shadow-manga-sm: 2px 2px 0 0 var(--line);
+  --shadow-manga: 4px 4px 0 0 var(--line);
+  --shadow-manga-lg: 6px 6px 0 0 var(--line);
+
+  --radius-panel: 16px;
+}
