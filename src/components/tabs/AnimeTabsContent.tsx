@@ -7,11 +7,37 @@ export interface AnimeTabsContentProps {
   value: string
   children: ReactNode
   className?: string
+  animate?: boolean
+  /** Keep the panel mounted while inactive so switching is instant. */
+  keepMounted?: boolean
 }
 
-export function AnimeTabsContent({ value: tabValue, children, className }: AnimeTabsContentProps) {
+export function AnimeTabsContent({
+  value: tabValue,
+  children,
+  className,
+  animate = true,
+  keepMounted = false,
+}: AnimeTabsContentProps) {
   const { value, baseId } = useTabsContext()
   const active = value === tabValue
+
+  if (!animate) {
+    if (!active && !keepMounted) return null
+
+    return (
+      <div
+        role="tabpanel"
+        id={`${baseId}-panel-${tabValue}`}
+        aria-labelledby={`${baseId}-tab-${tabValue}`}
+        tabIndex={0}
+        style={active ? undefined : { display: 'none' }}
+        className={cn('outline-none', className)}
+      >
+        {children}
+      </div>
+    )
+  }
 
   return (
     <AnimatePresence mode="wait" initial={false}>

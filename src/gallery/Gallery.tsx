@@ -27,33 +27,6 @@ const accents: { name: Accent; label: string }[] = [
 const isAccent = (value: string | null): value is Accent =>
   accents.some((accent) => accent.name === value)
 
-function useActiveSection(ids: string[], enabled = true) {
-  const [active, setActive] = useState(ids[0] ?? '')
-
-  useEffect(() => {
-    if (!enabled || typeof IntersectionObserver === 'undefined') return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        if (visible[0]) setActive(visible[0].target.id)
-      },
-      { rootMargin: '-15% 0px -70% 0px', threshold: [0, 0.2, 0.5, 1] },
-    )
-
-    for (const id of ids) {
-      const element = document.getElementById(id)
-      if (element) observer.observe(element)
-    }
-
-    return () => observer.disconnect()
-  }, [ids, enabled])
-
-  return active
-}
-
 function ThemeToggle({ theme, onChange }: { theme: Theme; onChange: (theme: Theme) => void }) {
     const sun = (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -292,9 +265,9 @@ export function Gallery() {
   const navigate = useNavigate()
   const page = location.pathname.startsWith('/components') ? 'components' : 'home'
   const componentSlug = page === 'components' ? location.pathname.split('/')[2] : undefined
+  const active = componentSlug && sectionIds.includes(componentSlug) ? componentSlug : 'components'
   const { reduced, setOverride } = useReducedMotionControl()
   const { toast } = useAnimeToast()
-  const active = useActiveSection(sectionIds, page === 'components')
 
   const [buttonMeta, toggleMeta, checkboxMeta, inputMeta, tabsMeta, toastMeta] = components
 
@@ -576,6 +549,7 @@ export function Gallery() {
           </div>
 
           <div className="flex flex-col gap-14 py-10 lg:py-12">
+            {componentSlug === undefined ? (
             <section id="components" className="scroll-mt-28">
               <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-line pb-3">
                 <div>
@@ -612,7 +586,9 @@ export function Gallery() {
                 ))}
               </div>
             </section>
+            ) : null}
 
+            {componentSlug === 'button' ? (
             <ComponentSection meta={buttonMeta}>
               <div className="flex flex-col gap-6">
                 <div className="flex flex-wrap items-center gap-3">
@@ -636,7 +612,9 @@ export function Gallery() {
                 </div>
               </div>
             </ComponentSection>
+            ) : null}
 
+            {componentSlug === 'toggle' ? (
             <ComponentSection meta={toggleMeta}>
               <div className="flex flex-col gap-5">
                 <AnimeToggle
@@ -652,7 +630,9 @@ export function Gallery() {
                 </div>
               </div>
             </ComponentSection>
+            ) : null}
 
+            {componentSlug === 'checkbox' ? (
             <ComponentSection meta={checkboxMeta}>
               <div className="flex flex-col gap-5">
                 <AnimeCheckbox
@@ -673,7 +653,9 @@ export function Gallery() {
                 </div>
               </div>
             </ComponentSection>
+            ) : null}
 
+            {componentSlug === 'input' ? (
             <ComponentSection meta={inputMeta}>
               <div className="flex flex-col gap-5">
                 <AnimeInput label="Name" placeholder="Type something..." hint="Fearless." />
@@ -694,7 +676,9 @@ export function Gallery() {
                 <AnimeInput label="Password" type="password" size="sm" placeholder="••••••" />
               </div>
             </ComponentSection>
+            ) : null}
 
+            {componentSlug === 'tabs' ? (
             <ComponentSection meta={tabsMeta}>
               <AnimeTabs value={tab} onValueChange={setTab}>
                 <AnimeTabs.List label="Sections">
@@ -717,7 +701,9 @@ export function Gallery() {
                 </AnimeTabs.Content>
               </AnimeTabs>
             </ComponentSection>
+            ) : null}
 
+            {componentSlug === 'toast' ? (
             <ComponentSection meta={toastMeta}>
               <div className="flex flex-wrap items-center gap-3">
                 <AnimeButton
@@ -771,7 +757,9 @@ export function Gallery() {
                 </AnimeButton>
               </div>
             </ComponentSection>
+            ) : null}
 
+            {componentSlug === 'get-started' ? (
             <section id="get-started" className="scroll-mt-28 border-t-2 border-line pt-10">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
@@ -829,6 +817,7 @@ export function Gallery() {
                 <AnimeCodeBlock code={installCode} label="root.tsx" />
               </div>
             </section>
+            ) : null}
 
           </div>
         </main>

@@ -157,7 +157,14 @@ function tokenizeLine(
     index += 1
   }
 
-  return tokens
+  const merged: Token[] = []
+  for (const token of tokens) {
+    const last = merged[merged.length - 1]
+    if (last && last.kind === token.kind) last.text += token.text
+    else merged.push({ ...token })
+  }
+
+  return merged
 }
 
 function tokenize(code: string, language: AnimeCodeBlockLanguage): Token[][] {
@@ -312,18 +319,27 @@ export function AnimeCodeBlock({
             wrap ? 'whitespace-pre-wrap break-words' : 'whitespace-pre',
           )}
         >
-          <code className={cn('block', wrap ? 'w-full' : 'w-max min-w-full')}>
+          <code
+            className={cn(
+              'block text-[#f7f2e8]/85',
+              wrap ? 'w-full' : 'w-max min-w-full',
+            )}
+          >
             {highlighted.map((lineTokens, lineIndex) => (
               <span
                 key={lineIndex}
                 className="block px-4 transition-colors hover:bg-white/[0.035]"
               >
                 {lineTokens.length
-                  ? lineTokens.map((token, tokenIndex) => (
-                      <span key={tokenIndex} className={tokenColor[token.kind]}>
-                        {token.text}
-                      </span>
-                    ))
+                  ? lineTokens.map((token, tokenIndex) =>
+                      token.kind === 'plain' ? (
+                        token.text
+                      ) : (
+                        <span key={tokenIndex} className={tokenColor[token.kind]}>
+                          {token.text}
+                        </span>
+                      ),
+                    )
                   : '\u00A0'}
               </span>
             ))}

@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { AnimeCodeBlock } from '@/components/codeblock'
 import { AnimeTabs } from '@/components/tabs'
-import { loadSource } from './sources'
+import { getCachedSource, loadSource } from './sources'
 
 export interface SectionProps {
   id: string
@@ -18,9 +18,11 @@ export interface SectionProps {
 }
 
 function ManualSource({ files, label }: { files: string[]; label: string }) {
-  const [code, setCode] = useState('')
+  const [code, setCode] = useState(() => getCachedSource(files))
 
   useEffect(() => {
+    if (code) return
+
     let active = true
 
     void loadSource(files).then((next) => {
@@ -30,7 +32,7 @@ function ManualSource({ files, label }: { files: string[]; label: string }) {
     return () => {
       active = false
     }
-  }, [files])
+  }, [code, files])
 
   if (!code) {
     return (
@@ -56,6 +58,10 @@ export function Section({
   sourceFiles,
   children,
 }: SectionProps) {
+  useEffect(() => {
+    void loadSource(sourceFiles)
+  }, [sourceFiles])
+
   return (
     <section id={id} className="scroll-mt-28 border-t-2 border-line pt-10">
       <div className="flex items-start gap-4">
@@ -74,7 +80,12 @@ export function Section({
         </div>
       </div>
 
-      <div className="mt-6">
+      <div className="panel relative mt-6 overflow-hidden p-6 sm:p-8">
+        <div aria-hidden="true" className="halftone pointer-events-none absolute inset-0 opacity-35" />
+        <div className="relative">{children}</div>
+      </div>
+
+      <div className="mt-8">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
             Installation
@@ -88,7 +99,12 @@ export function Section({
             <AnimeTabs.Trigger value="manual">Manual</AnimeTabs.Trigger>
           </AnimeTabs.List>
 
-          <AnimeTabs.Content value="command" className="flex flex-col gap-3">
+          <AnimeTabs.Content
+            value="command"
+            animate={false}
+            keepMounted
+            className="flex flex-col gap-3"
+          >
             <div className="grid gap-3 lg:grid-cols-2">
               <AnimeCodeBlock
                 code="npm install sakura-ui"
@@ -110,7 +126,12 @@ export function Section({
             </p>
           </AnimeTabs.Content>
 
-          <AnimeTabs.Content value="manual" className="flex flex-col gap-3">
+          <AnimeTabs.Content
+            value="manual"
+            animate={false}
+            keepMounted
+            className="flex flex-col gap-3"
+          >
             <div className="rounded-xl border-2 border-line bg-paper-2/50 p-4">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-soft">
                 Manual installation
@@ -132,12 +153,14 @@ export function Section({
         </AnimeTabs>
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
-        <div className="panel relative overflow-hidden p-6 sm:p-8">
-          <div aria-hidden="true" className="halftone pointer-events-none absolute inset-0 opacity-35" />
-          <div className="relative">{children}</div>
+      <div className="mt-8">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">Usage</p>
+          <p className="text-[11px] text-ink-soft">Import and compose</p>
         </div>
-        <AnimeCodeBlock code={code} label="usage.tsx" />
+        <div className="mt-3">
+          <AnimeCodeBlock code={code} label="usage.tsx" />
+        </div>
       </div>
     </section>
   )
