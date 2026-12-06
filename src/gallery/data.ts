@@ -44,16 +44,22 @@ import 'sakura-ui/style.css'`,
     jp: 'トグル',
     tag: 'Form',
     description: 'A spring-loaded switch with an ink splash and a satisfying カチッ.',
-    code: `const [on, setOn] = useState(true)
+    code: `export function ToggleExamples() {
+  const [on, setOn] = useState(true)
 
-<AnimeToggle
-  label="Notifications"
-  description="Alerts when something explodes"
-  checked={on}
-  onCheckedChange={setOn}
-/>
-<AnimeToggle size="sm" label="Compact" />
-<AnimeToggle label="Disabled" disabled />`,
+  return (
+    <>
+      <AnimeToggle
+        label="Notifications"
+        description="Alerts when something explodes"
+        checked={on}
+        onCheckedChange={setOn}
+      />
+      <AnimeToggle size="sm" label="Compact" />
+      <AnimeToggle label="Disabled" disabled />
+    </>
+  )
+}`,
   },
   {
     id: 'checkbox',
@@ -66,16 +72,22 @@ import 'sakura-ui/style.css'`,
     jp: 'チェックボックス',
     tag: 'Form',
     description: 'A hand-drawn tick, crystal shards and a proper mixed state.',
-    code: `const [ok, setOk] = useState(false)
+    code: `export function CheckboxExamples() {
+  const [ok, setOk] = useState(false)
 
-<AnimeCheckbox
-  label="I accept the terms"
-  description="And the explosions that come with them"
-  checked={ok}
-  onCheckedChange={setOk}
-/>
-<AnimeCheckbox indeterminate label="Partial selection" />
-<AnimeCheckbox size="sm" label="Compact" defaultChecked />`,
+  return (
+    <>
+      <AnimeCheckbox
+        label="I accept the terms"
+        description="And the explosions that come with them"
+        checked={ok}
+        onCheckedChange={setOk}
+      />
+      <AnimeCheckbox indeterminate label="Partial selection" />
+      <AnimeCheckbox size="sm" label="Compact" defaultChecked />
+    </>
+  )
+}`,
   },
   {
     id: 'input',
@@ -88,23 +100,27 @@ import 'sakura-ui/style.css'`,
     jp: 'インプット',
     tag: 'Form',
     description: 'Ink dust on every keystroke and a ドキッ shake when something goes wrong.',
-    code: `const [email, setEmail] = useState('')
-const [error, setError] = useState<string>()
+    code: `export function EmailField() {
+  const [email, setEmail] = useState('')
+  const [error, setError] = useState<string>()
 
-<AnimeInput
-  label="Email"
-  type="email"
-  placeholder="you@example.com"
-  value={email}
-  error={error}
-  onChange={(e) => {
-    setEmail(e.target.value)
-    setError(undefined)
-  }}
-  onBlur={() => {
-    if (!email.includes('@')) setError('Missing the @, friend')
-  }}
-/>`,
+  return (
+    <AnimeInput
+      label="Email"
+      type="email"
+      placeholder="you@example.com"
+      value={email}
+      error={error}
+      onChange={(e) => {
+        setEmail(e.target.value)
+        setError(undefined)
+      }}
+      onBlur={() => {
+        if (!email.includes('@')) setError('Missing the @, friend')
+      }}
+    />
+  )
+}`,
   },
   {
     id: 'tabs',
@@ -158,16 +174,31 @@ import 'sakura-ui/style.css'`,
     jp: 'トースト',
     tag: 'Feedback',
     description: 'Notifications with a seal, a life bar and pause on hover.',
-    code: `const { toast } = useAnimeToast()
+    code: `export function ToastExamples() {
+  const { toast } = useAnimeToast()
 
-toast({
-  title: 'Mission complete!',
-  description: 'You earned 120 XP.',
-  tone: 'sakura',
-})
-
-toast('Quick message')
-toast({ title: 'Not enough chakra', tone: 'beni' })`,
+  return (
+    <>
+      <AnimeButton
+        onClick={() =>
+          toast({
+            title: 'Mission complete!',
+            description: 'You earned 120 XP.',
+            tone: 'sakura',
+          })
+        }
+      >
+        Success
+      </AnimeButton>
+      <AnimeButton onClick={() => toast('Quick message')}>Quick</AnimeButton>
+      <AnimeButton
+        onClick={() => toast({ title: 'Not enough chakra', tone: 'beni' })}
+      >
+        Error
+      </AnimeButton>
+    </>
+  )
+}`,
   },
 ]
 
@@ -180,18 +211,21 @@ export const installCode = `import {
   AnimeToggle,
   FxProvider,
   ReducedMotionProvider,
+  ThemeProvider,
 } from 'sakura-ui'
 import 'sakura-ui/style.css'
 
 export function Root() {
   return (
-    <ReducedMotionProvider>
-      <FxProvider>
-        <AnimeToastProvider>
-          <App />
-        </AnimeToastProvider>
-      </FxProvider>
-    </ReducedMotionProvider>
+    <ThemeProvider>
+      <ReducedMotionProvider>
+        <FxProvider>
+          <AnimeToastProvider>
+            <App />
+          </AnimeToastProvider>
+        </FxProvider>
+      </ReducedMotionProvider>
+    </ThemeProvider>
   )
 }`
 

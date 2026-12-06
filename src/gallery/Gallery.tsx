@@ -17,7 +17,7 @@ import { ThemesPage } from './ThemesPage'
 import { ExamplesPage } from './ExamplesPage'
 import { ChangelogPage } from './ChangelogPage'
 import { components, installCode, navSections, sectionIds, type ComponentMeta } from './data'
-import { isAccent, type Accent, type Theme } from './theme'
+import { ThemeProvider, useTheme } from '@/lib/theme'
 
 function HeroPanel() {
   return (
@@ -145,18 +145,8 @@ function ComponentSection({ meta, children }: { meta: ComponentMeta; children: R
   )
 }
 
-export function Gallery() {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === 'undefined') return 'paper'
-    const saved = window.localStorage.getItem('sakura-theme')
-    if (saved === 'ink' || saved === 'paper') return saved
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'ink' : 'paper'
-  })
-  const [accent, setAccent] = useState<Accent>(() => {
-    if (typeof window === 'undefined') return 'sakura'
-    const saved = window.localStorage.getItem('sakura-accent')
-    return isAccent(saved) ? saved : 'sakura'
-  })
+function GalleryInner() {
+  const { theme, setTheme, accent, setAccent } = useTheme()
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
   const [notifications, setNotifications] = useState(true)
@@ -184,21 +174,6 @@ export function Gallery() {
   const { toast } = useAnimeToast()
 
   const [buttonMeta, toggleMeta, checkboxMeta, inputMeta, tabsMeta, toastMeta] = components
-
-  useEffect(() => {
-    const root = document.documentElement
-    if (theme === 'ink') root.dataset.theme = 'ink'
-    else delete root.dataset.theme
-    window.localStorage.setItem('sakura-theme', theme)
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'ink' ? '#121118' : '#f7f2e8')
-  }, [theme])
-
-  useEffect(() => {
-    document.documentElement.dataset.accent = accent
-    window.localStorage.setItem('sakura-accent', accent)
-  }, [accent])
 
   const save = () => {
     setLoading(true)
@@ -889,5 +864,13 @@ export function Gallery() {
         </div>
       </footer>
     </div>
+  )
+}
+
+export function Gallery() {
+  return (
+    <ThemeProvider>
+      <GalleryInner />
+    </ThemeProvider>
   )
 }

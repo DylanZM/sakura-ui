@@ -90,7 +90,7 @@ export function Section({
           <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
             Installation
           </p>
-          <p className="text-[11px] text-ink-soft">Package, single component or manual</p>
+          <p className="text-[11px] text-ink-soft">Package or single component, plus manual copy</p>
         </div>
 
         <AnimeTabs defaultValue="command" effects={false} className="mt-3 gap-3">

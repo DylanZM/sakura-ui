@@ -1,0 +1,6 @@
+export { ThemeProvider } from './ThemeProvider'
+export type { ThemeProviderProps } from './ThemeProvider'
+export { useTheme } from './useTheme'
+export type { ThemeContextValue } from './context'
+export type { Accent, Theme } from './types'
+export { accents, isAccent } from './types'

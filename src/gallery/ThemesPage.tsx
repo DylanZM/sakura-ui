@@ -98,9 +98,9 @@ export function ThemesPage({ accent, theme }: { accent: Accent; theme: Theme }) 
               </p>
             </div>
             <AnimeCodeBlock
-              code={`<html data-accent="${accent}"${theme === 'ink' ? ' data-theme="ink"' : ''}>`}
-              label="index.html"
-              language="html"
+              code={`<ThemeProvider defaultAccent="${previewAccent}" defaultTheme="${theme}">\n  <App />\n</ThemeProvider>`}
+              label="root.tsx"
+              language="tsx"
               showLineNumbers={false}
             />
           </div>

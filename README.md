@@ -1,83 +1,45 @@
 # Sakura UI
 
-Manga-flavored UI components with springs, ink and Japanese onomatopoeia. Squash on press, canvas bursts, ink dust, カチッ and ドン.
+Manga-flavored React components with springs, ink and Japanese onomatopoeia. Squash on press, canvas bursts, ink dust, カチッ and ドン.
 
 ## Install
-
-Pick your package manager:
 
 ```bash
 npm install sakura-ui
 ```
 
-```bash
-pnpm add sakura-ui
-```
-
-```bash
-yarn add sakura-ui
-```
-
-```bash
-bun add sakura-ui
-```
-
 `react` and `react-dom` (18.3+ or 19) are peer dependencies.
-
-## One component at a time
-
-Prefer to own the source? The CLI copies a component and its shared helpers into your project:
-
-```bash
-npx sakura-ui add button
-npx sakura-ui add button toggle checkbox
-npx sakura-ui add button --dir src/components/sakura-ui
-```
-
-The default target is `src/sakura-ui`. Existing files are skipped unless you pass `--force`. The command also creates `index.css`, so import it once:
-
-```css
-@import './sakura-ui/index.css';
-```
-
-Copied components use `motion`, `clsx` and `tailwind-merge`. Install them if your app does not already have them:
-
-```bash
-npm install motion clsx tailwind-merge
-```
-
-List the available components with:
-
-```bash
-npx sakura-ui list
-```
 
 ## Setup
 
-Import the compiled styles once, then wrap the app with the providers:
+Import the styles once and wrap your app with the providers:
 
 ```tsx
 import {
   AnimeToastProvider,
   FxProvider,
   ReducedMotionProvider,
+  ThemeProvider,
 } from 'sakura-ui'
 import 'sakura-ui/style.css'
 
 export function Root() {
   return (
-    <ReducedMotionProvider>
-      <FxProvider>
-        <AnimeToastProvider>
-          <App />
-        </AnimeToastProvider>
-      </FxProvider>
-    </ReducedMotionProvider>
+    <ThemeProvider>
+      <ReducedMotionProvider>
+        <FxProvider>
+          <AnimeToastProvider>
+            <App />
+          </AnimeToastProvider>
+        </FxProvider>
+      </ReducedMotionProvider>
+    </ThemeProvider>
   )
 }
 ```
 
-- `ReducedMotionProvider` respects `prefers-reduced-motion` and lets you override it.
+- `ThemeProvider` applies the accent and theme (light/dark) to the document and persists the choice.
+- `ReducedMotionProvider` respects `prefers-reduced-motion`.
 - `FxProvider` mounts the canvas that draws the particles.
 - `AnimeToastProvider` enables `useAnimeToast()` anywhere in the tree.
 
@@ -99,19 +61,14 @@ import { AnimeButton, AnimeInput, AnimeToggle } from 'sakura-ui'
 
 <AnimeToggle label="Notifications" defaultChecked />
 
-<AnimeInput
-  label="Email"
-  type="email"
-  placeholder="you@example.com"
-  error={error}
-/>
+<AnimeInput label="Email" type="email" placeholder="you@example.com" error={error} />
 ```
 
 Every component accepts `className` and forwards refs.
 
-## Themes and accent colors
+## Theming
 
-The default palette is paper and ink, with `--sakura` as the accent. Every control reads the accent tokens, so pink is never mandatory:
+The default palette is paper and ink with `--sakura` as the accent. Every control reads the accent tokens, so pink is never mandatory. Override the CSS variables or use a preset:
 
 ```css
 :root {
@@ -120,13 +77,41 @@ The default palette is paper and ink, with `--sakura` as the accent. Every contr
 }
 ```
 
-Built-in presets are available with a `data-accent` attribute on `<html>`:
+Built-in presets: `sakura`, `beni`, `indigo`, `lavender`, `gold`. Switch them with `ThemeProvider`:
 
-```html
-<html data-accent="gold">
+```tsx
+<ThemeProvider defaultAccent="gold" defaultTheme="ink">
+  <App />
+</ThemeProvider>
 ```
 
-`data-accent` accepts `sakura`, `beni`, `indigo`, `lavender` or `gold`. Add `data-theme="ink"` on `<html>` for the dark palette.
+## Copy one component
+
+Prefer to own the source? The CLI copies a component and its helpers into your project:
+
+```bash
+npx sakura-ui add button
+npx sakura-ui add button toggle checkbox
+npx sakura-ui add button --dir src/components/sakura-ui
+```
+
+Default target is `src/sakura-ui`. Existing files are skipped unless you pass `--force`. The command also creates `index.css`:
+
+```css
+@import './sakura-ui/index.css';
+```
+
+Copied components use `motion`, `clsx` and `tailwind-merge`:
+
+```bash
+npm install motion clsx tailwind-merge
+```
+
+List available components:
+
+```bash
+npx sakura-ui list
+```
 
 ## Development
 
