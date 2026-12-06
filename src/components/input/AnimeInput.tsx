@@ -13,6 +13,7 @@ import {
 import { motion, useAnimationControls } from 'motion/react'
 import { cn } from '@/lib/cn'
 import { useFx } from '@/lib/fx'
+import { useReducedMotion } from '@/lib/reduced-motion'
 
 export type AnimeInputSize = 'sm' | 'md'
 
@@ -78,6 +79,7 @@ export const AnimeInput = forwardRef<HTMLInputElement, AnimeInputProps>(function
   const lastDust = useRef(0)
   const previousError = useRef(error)
   const fx = useFx()
+  const reduced = useReducedMotion()
 
   useImperativeHandle(ref, () => inputRef.current as HTMLInputElement, [])
 
@@ -126,9 +128,11 @@ export const AnimeInput = forwardRef<HTMLInputElement, AnimeInputProps>(function
         initial={false}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
+        whileFocus={reduced ? undefined : { scale: 1.015 }}
+        transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 460, damping: 26 }}
         className={cn(
-          'w-full rounded-xl border-2 border-line bg-panel px-4 text-sm font-medium text-ink shadow-manga-sm transition-[border-color,box-shadow,background-color] duration-150 placeholder:text-ink-soft/60 focus-visible:border-sakura focus-visible:shadow-manga focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
-          size === 'md' ? 'h-12' : 'h-10 px-3 text-xs',
+          'w-full rounded-[15px] border-[3px] border-line bg-panel px-4 text-base font-semibold text-ink shadow-[4px_5px_0_0_var(--accent-soft)] transition-[border-color,box-shadow,background-color] duration-150 placeholder:text-ink-soft/60 focus-visible:border-accent focus-visible:shadow-[6px_7px_0_0_var(--accent-soft)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
+          size === 'md' ? 'h-13' : 'h-11 rounded-xl px-3 text-sm shadow-[3px_4px_0_0_var(--accent-soft)]',
           error && 'border-beni focus-visible:border-beni',
           className,
         )}

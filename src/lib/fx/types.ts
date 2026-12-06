@@ -8,7 +8,7 @@ export type FxKind =
   | 'dust'
   | 'sfx'
 
-export type FxTone = 'sakura' | 'beni' | 'gold' | 'lavender' | 'ink' | 'paper'
+export type FxTone = 'accent' | 'sakura' | 'beni' | 'gold' | 'lavender' | 'ink' | 'paper'
 
 export interface FxSpawn {
   kind: FxKind

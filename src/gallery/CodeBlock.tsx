@@ -32,7 +32,7 @@ export function CodeBlock({ code, label = 'tsx', className }: CodeBlockProps) {
         <button
           type="button"
           onClick={copy}
-          className="rounded-md border-2 border-white/20 px-2 py-0.5 text-[11px] font-bold text-[#f7f2e8]/80 transition-colors hover:border-sakura hover:text-sakura focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sakura"
+          className="rounded-md border-2 border-white/20 px-2 py-0.5 text-[11px] font-bold text-[#f7f2e8]/80 transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {copied ? '¡Copiado!' : 'Copiar'}
         </button>

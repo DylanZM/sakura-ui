@@ -25,26 +25,34 @@ export interface AnimeButtonProps extends Omit<MotionButtonProps, 'ref' | 'child
   children?: ReactNode
 }
 
-interface FxConfig {
-  burst?: number
-  burstTone?: FxTone
-  puff?: number
-  word?: string
-  wordTone?: FxTone
+interface ButtonVariant {
+  className: string
+  fx?: {
+    burst?: number
+    burstTone?: FxTone
+    puff?: number
+    word?: string
+    wordTone?: FxTone
+  }
 }
 
-const fxConfig: Record<AnimeButtonVariant, FxConfig> = {
-  primary: { burst: 16, burstTone: 'sakura', word: 'ドン', wordTone: 'sakura' },
-  secondary: { burst: 10, burstTone: 'lavender', word: 'カチッ', wordTone: 'sakura' },
-  danger: { burst: 18, burstTone: 'beni', word: 'ドン', wordTone: 'beni' },
-  ghost: { puff: 6 },
-}
-
-const variantClasses: Record<AnimeButtonVariant, string> = {
-  primary: 'bg-sakura text-white hover:brightness-105',
-  secondary: 'bg-panel text-ink hover:bg-paper-2',
-  ghost: 'border-transparent bg-transparent text-ink hover:bg-paper-2',
-  danger: 'bg-beni text-white hover:brightness-105',
+const variants: Record<AnimeButtonVariant, ButtonVariant> = {
+  primary: {
+    className: 'bg-accent text-accent-ink hover:brightness-105',
+    fx: { burst: 16, burstTone: 'accent', word: 'ドン', wordTone: 'accent' },
+  },
+  secondary: {
+    className: 'bg-panel text-ink hover:bg-paper-2',
+    fx: { burst: 10, burstTone: 'lavender', word: 'カチッ', wordTone: 'accent' },
+  },
+  ghost: {
+    className: 'border-transparent bg-transparent text-ink hover:bg-paper-2',
+    fx: { puff: 6 },
+  },
+  danger: {
+    className: 'bg-beni text-white hover:brightness-105',
+    fx: { burst: 18, burstTone: 'beni', word: 'ドン', wordTone: 'beni' },
+  },
 }
 
 const sizeClasses: Record<AnimeButtonSize, string> = {
@@ -132,8 +140,8 @@ export const AnimeButton = forwardRef<HTMLButtonElement, AnimeButtonProps>(funct
 
   const celebrate = () => {
     const el = localRef.current
-    if (!el) return
-    const config = fxConfig[variant]
+    const config = variants[variant].fx
+    if (!el || !config) return
 
     if (config.burst) {
       fx.spawnFrom(el, {
@@ -174,9 +182,9 @@ export const AnimeButton = forwardRef<HTMLButtonElement, AnimeButtonProps>(funct
       data-state={success ? 'success' : loading ? 'loading' : undefined}
       style={{ ...style, scaleX, scaleY, y }}
       className={cn(
-        'relative inline-flex select-none items-center justify-center rounded-xl border-2 border-line font-semibold tracking-tight transition-[background-color,filter,box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sakura',
+        'relative inline-flex select-none items-center justify-center rounded-xl border-2 border-line font-semibold tracking-tight transition-[background-color,filter,box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent',
         sizeClasses[size],
-        variantClasses[variant],
+        variants[variant].className,
         variant !== 'ghost' && (pressed ? 'shadow-manga-sm' : 'shadow-manga'),
         disabled && 'cursor-not-allowed opacity-50',
         loading && 'cursor-wait',

@@ -75,12 +75,12 @@ export function AnimeCheckbox({
     const el = boxRef.current
     if (!el || !next) return
 
-    fx.spawnFrom(el, { kind: 'chips', count: 8, tone: 'sakura', power: 0.9 })
-    fx.spawnFrom(el, { kind: 'ring', tone: 'sakura' })
+    fx.spawnFrom(el, { kind: 'chips', count: 8, tone: 'accent', power: 0.9 })
+    fx.spawnFrom(el, { kind: 'ring', tone: 'accent' })
     fx.spawnFrom(el, {
       kind: 'sfx',
       text: 'ズザッ',
-      tone: 'sakura',
+      tone: 'accent',
       offsetX: 6,
       offsetY: -58,
       scale: 0.64,
@@ -113,8 +113,8 @@ export function AnimeCheckbox({
           ref={boxRef}
           aria-hidden="true"
           className={cn(
-            'absolute inset-0 flex items-center justify-center border-2 border-line shadow-manga-sm transition-colors duration-150 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-sakura',
-            isChecked || isIndeterminate ? 'bg-sakura' : 'bg-panel',
+            'absolute inset-0 flex items-center justify-center border-2 border-line shadow-manga-sm transition-colors duration-150 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-accent',
+            isChecked || isIndeterminate ? 'bg-accent' : 'bg-panel',
           )}
           style={{ borderRadius: dims.radius }}
           initial={false}
@@ -130,7 +130,7 @@ export function AnimeCheckbox({
         >
           {isIndeterminate ? (
             <motion.span
-              className="block bg-white"
+              className="block bg-accent-ink"
               style={{ width: dims.box * 0.52, height: 3, borderRadius: 2 }}
               initial={false}
               animate={{ scaleX: 1, opacity: 1 }}
@@ -140,7 +140,7 @@ export function AnimeCheckbox({
             <svg viewBox="0 0 24 24" className="size-[72%]" fill="none" aria-hidden="true">
               <motion.path
                 d="M5 12.5l4.5 4.5L19 7"
-                stroke="white"
+                stroke="var(--accent-ink)"
                 strokeWidth={3}
                 strokeLinecap="round"
                 strokeLinejoin="round"

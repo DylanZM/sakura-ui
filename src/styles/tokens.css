@@ -10,6 +10,16 @@
   --indigo: #2b2a4c;
   --lavender: #c9c4f2;
   --gold: #f2c14e;
+
+  /* Accent: every component uses these, never --sakura directly. */
+  --accent-sakura: #ff4d8d;
+  --accent-beni: #e8262f;
+  --accent-indigo: #2b2a4c;
+  --accent-lavender: #c9c4f2;
+  --accent-gold: #f2c14e;
+  --accent: var(--accent-sakura);
+  --accent-ink: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent) 32%, var(--panel));
   --font-heading: 'Dela Gothic One', 'Hiragino Sans', 'Yu Gothic', sans-serif;
   --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-jp-stack: 'Noto Sans CJK JP', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo',
@@ -32,7 +42,50 @@
   --indigo: #b9b4ff;
   --lavender: #4a4770;
   --gold: #ffd166;
+
+  --accent-sakura: #ff6aa1;
+  --accent-beni: #ff4d5a;
+  --accent-indigo: #b9b4ff;
+  --accent-lavender: #4a4770;
+  --accent-gold: #ffd166;
+  --accent-ink: #121118;
   color-scheme: dark;
+}
+
+[data-accent='sakura'] {
+  --accent: var(--accent-sakura);
+  --accent-ink: #ffffff;
+}
+
+[data-accent='beni'] {
+  --accent: var(--accent-beni);
+  --accent-ink: #ffffff;
+}
+
+[data-accent='indigo'] {
+  --accent: var(--accent-indigo);
+  --accent-ink: #ffffff;
+}
+
+[data-accent='lavender'] {
+  --accent: var(--accent-lavender);
+  --accent-ink: #16151a;
+}
+
+[data-accent='gold'] {
+  --accent: var(--accent-gold);
+  --accent-ink: #16151a;
+}
+
+[data-theme='ink'][data-accent='sakura'],
+[data-theme='ink'][data-accent='beni'],
+[data-theme='ink'][data-accent='indigo'],
+[data-theme='ink'][data-accent='gold'] {
+  --accent-ink: #121118;
+}
+
+[data-theme='ink'][data-accent='lavender'] {
+  --accent-ink: #f7f2e8;
 }
 
 @theme inline {
@@ -43,6 +96,9 @@
   --color-ink-soft: var(--ink-soft);
   --color-line: var(--line);
   --color-sakura: var(--sakura);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
   --color-beni: var(--beni);
   --color-indigo: var(--indigo);
   --color-lavender: var(--lavender);

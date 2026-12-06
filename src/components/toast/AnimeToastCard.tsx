@@ -13,7 +13,7 @@ export interface AnimeToastCardProps {
 }
 
 export function AnimeToastCard({ item, onDismiss }: AnimeToastCardProps) {
-  const tone = item.tone ?? 'sakura'
+  const tone = item.tone ?? 'accent'
   const style = toastTones[tone]
   const duration = item.duration ?? 4200
   const cardRef = useRef<HTMLDivElement>(null)
@@ -107,7 +107,7 @@ export function AnimeToastCard({ item, onDismiss }: AnimeToastCardProps) {
         type="button"
         aria-label="Dismiss notification"
         onClick={() => onDismiss(item.id)}
-        className="absolute right-2 top-2 grid size-6 place-items-center rounded-md border-2 border-line bg-paper-2 text-sm font-bold leading-none transition-colors hover:bg-sakura hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sakura"
+        className="absolute right-2 top-2 grid size-6 place-items-center rounded-md border-2 border-line bg-paper-2 text-sm font-bold leading-none transition-colors hover:bg-accent hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         ×
       </button>

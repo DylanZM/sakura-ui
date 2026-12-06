@@ -40,8 +40,8 @@ export function AnimeTabsTrigger({
         spawnTabFx(fx, ref.current)
       }}
       className={cn(
-        'relative shrink-0 rounded-lg text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sakura disabled:cursor-not-allowed disabled:opacity-40',
-        active ? 'text-white' : 'text-ink-soft hover:text-ink',
+        'relative shrink-0 rounded-lg text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40',
+        active ? 'text-accent-ink' : 'text-ink-soft hover:text-ink',
         className,
       )}
     >
@@ -50,7 +50,7 @@ export function AnimeTabsTrigger({
           layout
           layoutId={`${baseId}-indicator`}
           aria-hidden="true"
-          className="absolute inset-0 rounded-lg border-2 border-line bg-sakura"
+          className="absolute inset-0 rounded-lg border-2 border-line bg-accent"
           transition={{ type: 'spring', stiffness: 420, damping: 30, mass: 0.7 }}
         />
       ) : null}

@@ -1,12 +1,56 @@
 {
   "name": "sakura-ui",
-  "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "Manga-flavored UI components with springs, ink and Japanese onomatopoeia.",
+  "license": "MIT",
+  "author": "DylanZM",
+  "homepage": "https://github.com/DylanZM/sakura-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DylanZM/sakura-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DylanZM/sakura-ui/issues"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "ui",
+    "anime",
+    "manga",
+    "japanese",
+    "animation",
+    "motion",
+    "springs",
+    "onomatopoeia"
+  ],
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:lib": "vite build --config vite.lib.config.ts",
+    "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
     "preview": "vite preview",
     "lint": "oxlint",
     "typecheck": "tsc -b",
@@ -14,11 +58,13 @@
     "test:run": "vitest run",
     "format": "prettier --write ."
   },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
   "dependencies": {
     "clsx": "^2.1.1",
     "motion": "^12.34.4",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
     "tailwind-merge": "^3.4.0"
   },
   "devDependencies": {

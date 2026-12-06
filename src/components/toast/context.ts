@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from 'react'
 
-export type AnimeToastTone = 'sakura' | 'beni' | 'gold' | 'lavender' | 'ink'
+export type AnimeToastTone = 'accent' | 'sakura' | 'beni' | 'gold' | 'lavender' | 'ink'
 export type AnimeToastPlacement = 'bottom-right' | 'bottom-center' | 'top-right'
 
 export interface AnimeToastOptions {

@@ -8,20 +8,23 @@ import { useAnimeToast } from '@/components/toast'
 import { cn } from '@/lib/cn'
 import { useReducedMotionControl } from '@/lib/reduced-motion'
 import { CodeBlock } from './CodeBlock'
+import { GithubIcon } from './icons'
 import { Section } from './Section'
 import { components, installCode, navSections, sectionIds, type ComponentMeta } from './data'
 
 type Theme = 'paper' | 'ink'
+type Accent = 'sakura' | 'beni' | 'indigo' | 'lavender' | 'gold'
 
-const swatches = [
-  { name: 'paper', token: '--paper' },
-  { name: 'ink', token: '--ink' },
-  { name: 'sakura', token: '--sakura' },
-  { name: 'beni', token: '--beni' },
-  { name: 'indigo', token: '--indigo' },
-  { name: 'lavender', token: '--lavender' },
-  { name: 'gold', token: '--gold' },
+const accents: { name: Accent; label: string }[] = [
+  { name: 'sakura', label: 'Sakura' },
+  { name: 'beni', label: 'Beni' },
+  { name: 'indigo', label: 'Indigo' },
+  { name: 'lavender', label: 'Lavender' },
+  { name: 'gold', label: 'Gold' },
 ]
+
+const isAccent = (value: string | null): value is Accent =>
+  accents.some((accent) => accent.name === value)
 
 function useActiveSection(ids: string[]) {
   const [active, setActive] = useState(ids[0] ?? '')
@@ -50,30 +53,10 @@ function useActiveSection(ids: string[]) {
   return active
 }
 
-function SunIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
-      <circle cx="12" cy="12" r="4.2" />
-      <path
-        d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"
-        strokeLinecap="round"
-      />
-    </svg>
-  )
-}
-
-function MoonIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
-      <path d="M20 14.5A8 8 0 1 1 9.5 4a6.4 6.4 0 0 0 10.5 10.5Z" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
 function ThemeToggle({ theme, onChange }: { theme: Theme; onChange: (theme: Theme) => void }) {
   const options = [
-    { value: 'paper' as const, label: 'Light theme', icon: <SunIcon /> },
-    { value: 'ink' as const, label: 'Dark theme', icon: <MoonIcon /> },
+    { value: 'paper' as const, label: 'Light theme', glyph: '日' },
+    { value: 'ink' as const, label: 'Dark theme', glyph: '月' },
   ]
 
   return (
@@ -92,11 +75,53 @@ function ThemeToggle({ theme, onChange }: { theme: Theme; onChange: (theme: Them
           className={cn(
             'grid size-7 place-items-center rounded-md transition-colors',
             theme === option.value
-              ? 'bg-sakura text-white'
+              ? 'bg-accent text-accent-ink'
               : 'text-ink-soft hover:text-ink',
           )}
         >
-          {option.icon}
+          <span className="jp text-sm font-black leading-none">{option.glyph}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function AccentPicker({
+  accent,
+  onChange,
+  className,
+}: {
+  accent: Accent
+  onChange: (accent: Accent) => void
+  className?: string
+}) {
+  return (
+    <div
+      role="group"
+      aria-label="Accent color"
+      className={cn(
+        'flex items-center gap-1 rounded-xl border-2 border-line bg-panel p-1 shadow-manga-sm',
+        className,
+      )}
+    >
+      {accents.map((option) => (
+        <button
+          key={option.name}
+          type="button"
+          title={option.label}
+          aria-label={`${option.label} accent`}
+          aria-pressed={accent === option.name}
+          onClick={() => onChange(option.name)}
+          className="grid size-7 place-items-center rounded-full transition-transform hover:scale-105"
+        >
+          <span
+            aria-hidden="true"
+            className={cn(
+              'size-4 rounded-full border border-line/50 transition-shadow',
+              accent === option.name && 'ring-2 ring-line ring-offset-2 ring-offset-panel',
+            )}
+            style={{ background: `var(--accent-${option.name})` }}
+          />
         </button>
       ))}
     </div>
@@ -109,7 +134,7 @@ function HeroPanel() {
       <div aria-hidden="true" className="absolute -inset-4 -rotate-2 rounded-2xl border-2 border-line bg-lavender/40" />
 
       <div className="panel relative rotate-1 overflow-hidden">
-        <div className="flex items-center justify-between border-b-2 border-line bg-sakura px-4 py-2 text-white">
+        <div className="flex items-center justify-between border-b-2 border-line bg-accent px-4 py-2 text-accent-ink">
           <span className="jp text-xs font-bold tracking-[0.28em]">ミッション</span>
           <span className="text-[11px] font-bold tracking-wider">LEVEL 42</span>
         </div>
@@ -131,7 +156,7 @@ function HeroPanel() {
           </div>
 
           <div className="mt-3 h-2 overflow-hidden rounded-full border-2 border-line bg-paper-2">
-            <div className="h-full w-2/3 bg-sakura" />
+            <div className="h-full w-2/3 bg-accent" />
           </div>
           <p className="mt-1 text-right text-[10px] font-bold tracking-wide text-ink-soft">
             67% complete
@@ -139,11 +164,11 @@ function HeroPanel() {
         </div>
       </div>
 
-      <div className="panel absolute -left-4 -top-8 -rotate-6 bg-gold px-3 py-1 text-xs font-bold">
-        ★ RANK A
+      <div className="panel jp absolute -left-4 -top-8 -rotate-6 bg-beni px-3 py-1 text-xs font-bold tracking-[0.2em] text-white">
+        任務中
       </div>
-      <div className="panel absolute -bottom-4 -right-4 rotate-3 bg-lavender px-3 py-1 text-xs font-bold">
-        NEW
+      <div className="panel jp absolute -bottom-4 -right-4 rotate-3 bg-lavender px-3 py-1 text-xs font-bold tracking-[0.2em]">
+        新着
       </div>
     </div>
   )
@@ -172,6 +197,11 @@ export function Gallery() {
     if (saved === 'ink' || saved === 'paper') return saved
     return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'ink' : 'paper'
   })
+  const [accent, setAccent] = useState<Accent>(() => {
+    if (typeof window === 'undefined') return 'sakura'
+    const saved = window.localStorage.getItem('sakura-accent')
+    return isAccent(saved) ? saved : 'sakura'
+  })
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
   const [notifications, setNotifications] = useState(true)
@@ -196,6 +226,11 @@ export function Gallery() {
       ?.setAttribute('content', theme === 'ink' ? '#121118' : '#f7f2e8')
   }, [theme])
 
+  useEffect(() => {
+    document.documentElement.dataset.accent = accent
+    window.localStorage.setItem('sakura-accent', accent)
+  }, [accent])
+
   const save = () => {
     setLoading(true)
     setSuccess(false)
@@ -214,7 +249,7 @@ export function Gallery() {
     cn(
       'flex items-center gap-2 rounded-lg border-2 px-3 py-1.5 text-sm font-semibold transition-colors',
       active === id
-        ? 'border-line bg-sakura text-white shadow-manga-sm'
+        ? 'border-line bg-accent text-accent-ink shadow-manga-sm'
         : 'border-transparent text-ink-soft hover:border-line hover:bg-panel hover:text-ink',
     )
 
@@ -223,7 +258,7 @@ export function Gallery() {
       <header className="sticky top-0 z-50 border-b-2 border-line bg-paper/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3">
           <a href="#top" className="flex items-center gap-2.5">
-            <span className="jp grid size-9 place-items-center rounded-lg border-2 border-line bg-sakura text-lg font-black text-white shadow-manga-sm">
+            <span className="jp grid size-9 place-items-center rounded-lg border-2 border-line bg-accent text-lg font-black text-accent-ink shadow-manga-sm">
               桜
             </span>
             <span className="leading-none">
@@ -238,23 +273,16 @@ export function Gallery() {
             <button
               type="button"
               onClick={() => scrollTo('components')}
-              className="text-sm font-semibold text-ink-soft transition-colors hover:text-sakura"
+              className="text-sm font-semibold text-ink-soft transition-colors hover:text-accent"
             >
               Components
             </button>
             <button
               type="button"
               onClick={() => scrollTo('get-started')}
-              className="text-sm font-semibold text-ink-soft transition-colors hover:text-sakura"
+              className="text-sm font-semibold text-ink-soft transition-colors hover:text-accent"
             >
               Setup
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollTo('tokens')}
-              className="text-sm font-semibold text-ink-soft transition-colors hover:text-sakura"
-            >
-              Tokens
             </button>
           </nav>
 
@@ -268,7 +296,17 @@ export function Gallery() {
               />
               <span className="hidden text-xs font-semibold text-ink-soft xl:block">Motion</span>
             </div>
+            <AccentPicker accent={accent} onChange={setAccent} className="hidden sm:flex" />
             <ThemeToggle theme={theme} onChange={setTheme} />
+            <a
+              href="https://github.com/DylanZM/sakura-ui"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub repository"
+              className="grid size-9 place-items-center rounded-xl border-2 border-line bg-panel text-ink shadow-manga-sm transition-colors hover:bg-accent hover:text-accent-ink"
+            >
+              <GithubIcon className="size-4" />
+            </a>
           </div>
         </div>
       </header>
@@ -280,8 +318,8 @@ export function Gallery() {
         <div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-line bg-panel px-3 py-1 text-xs font-bold shadow-manga-sm">
-              <span className="size-2 rounded-full bg-sakura" />
-              v0.1 · React 19 · Tailwind v4
+              <span className="size-2 rounded-full bg-accent" />
+              v0.1 · Anime components
             </span>
 
             <h1 className="manga-title mt-6 text-6xl sm:text-7xl lg:text-8xl">
@@ -290,15 +328,15 @@ export function Gallery() {
                 <span className="text-outline">UI</span>
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-1 left-0 h-3 w-full -rotate-1 bg-sakura/70"
+                  className="absolute -bottom-1 left-0 h-3 w-full -rotate-1 bg-accent/70"
                 />
               </span>
             </h1>
             <p className="jp mt-4 text-sm tracking-[0.3em] text-ink-soft">サクラ・ユーアイ</p>
 
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
-              React components with a manga soul: springs, onomatopoeia and ink. Built for
-              interfaces that refuse to blend in.
+              Components with a manga soul: springs, onomatopoeia and ink. Built for interfaces
+              that refuse to blend in.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -308,12 +346,20 @@ export function Gallery() {
               <AnimeButton
                 size="lg"
                 variant="secondary"
+                icon={<GithubIcon className="size-5" />}
                 onClick={() =>
                   window.open('https://github.com/DylanZM/sakura-ui', '_blank', 'noopener,noreferrer')
                 }
               >
                 GitHub
               </AnimeButton>
+            </div>
+
+            <div className="mt-5 flex items-center gap-2 sm:hidden">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-soft">
+                Accent
+              </span>
+              <AccentPicker accent={accent} onChange={setAccent} />
             </div>
 
             <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-ink-soft">
@@ -361,28 +407,18 @@ export function Gallery() {
               </li>
             </ul>
 
-            <p className="mb-2 mt-7 px-3 text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
-              Foundations
-            </p>
-            <ul className="flex flex-col gap-1">
-              <li>
-                <a href="#tokens" className={linkClass('tokens')}>
-                  Tokens
-                </a>
-              </li>
-            </ul>
-
             <div className="mt-8 rounded-xl border-2 border-line bg-panel p-3 shadow-manga-sm">
               <p className="manga-title text-lg">v0.1.0</p>
               <p className="mt-1 text-[11px] leading-snug text-ink-soft">
-                React 19 · Tailwind v4 · Motion
+                Springs · Ink · Katakana
               </p>
               <a
                 href="https://github.com/DylanZM/sakura-ui"
                 target="_blank"
                 rel="noreferrer"
-                className="mt-3 inline-flex text-[11px] font-bold text-sakura hover:underline"
+                className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-bold text-accent hover:underline"
               >
+                <GithubIcon className="size-3.5" />
                 View on GitHub ↗
               </a>
             </div>
@@ -400,7 +436,7 @@ export function Gallery() {
                     className={cn(
                       'shrink-0 rounded-full border-2 px-3 py-1 text-xs font-bold transition-colors',
                       active === section.id
-                        ? 'border-line bg-sakura text-white'
+                        ? 'border-line bg-accent text-accent-ink'
                         : 'border-line bg-panel text-ink-soft',
                     )}
                   >
@@ -562,7 +598,7 @@ export function Gallery() {
                     toast({
                       title: 'Mission complete!',
                       description: 'You earned 120 XP and a rare sword.',
-                      tone: 'sakura',
+                      tone: 'accent',
                     })
                   }
                 >
@@ -666,35 +702,6 @@ export function Gallery() {
               </div>
             </section>
 
-            <section id="tokens" className="scroll-mt-28 border-t-2 border-line pt-10">
-              <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-line pb-3">
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
-                    Foundations
-                  </p>
-                  <h2 className="manga-title mt-1 text-3xl">Tokens</h2>
-                  <p className="jp text-[11px] tracking-[0.24em] text-ink-soft">いろ</p>
-                </div>
-                <p className="max-w-xs text-sm leading-snug text-ink-soft">
-                  A palette of paper and ink. Switch to dark mode and everything flips.
-                </p>
-              </div>
-
-              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-                {swatches.map((swatch) => (
-                  <div key={swatch.name} className="panel overflow-hidden">
-                    <div
-                      className="h-16 border-b-2 border-line"
-                      style={{ background: `var(${swatch.token})` }}
-                    />
-                    <div className="p-2">
-                      <p className="text-xs font-bold">{swatch.name}</p>
-                      <p className="jp text-[10px] text-ink-soft">{swatch.token}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
           </div>
         </main>
       </div>
@@ -702,23 +709,22 @@ export function Gallery() {
       <footer className="border-t-2 border-line">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-8">
           <div className="flex items-center gap-2.5">
-            <span className="jp grid size-8 place-items-center rounded-lg border-2 border-line bg-sakura text-base font-black text-white">
+            <span className="jp grid size-8 place-items-center rounded-lg border-2 border-line bg-accent text-base font-black text-accent-ink">
               桜
             </span>
             <span className="text-sm font-semibold">
               Sakura UI · <span className="jp text-ink-soft">桜の下で</span>
             </span>
           </div>
-          <p className="text-xs text-ink-soft">
-            Made with ink, springs and too many onomatopoeia.
-          </p>
+          <p className="jp text-xs text-ink-soft">アニメ・漫画スタイル</p>
           <button
             type="button"
             onClick={() =>
               window.open('https://github.com/DylanZM/sakura-ui', '_blank', 'noopener,noreferrer')
             }
-            className="text-xs font-bold text-ink-soft transition-colors hover:text-sakura"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-soft transition-colors hover:text-accent"
           >
+            <GithubIcon className="size-4" />
             GitHub ↗
           </button>
         </div>

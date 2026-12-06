@@ -7,7 +7,7 @@ export function spawnTabFx(fx: FxApi, el: Element | null) {
   fx.spawnFrom(el, {
     kind: 'sfx',
     text: 'ポン',
-    tone: 'sakura',
+    tone: 'accent',
     offsetX: 18,
     offsetY: -78,
     scale: 0.54,

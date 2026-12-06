@@ -162,7 +162,6 @@ export const navSections = [
     label: `${component.index} ${component.name}`,
   })),
   { id: 'get-started', label: 'Setup' },
-  { id: 'tokens', label: 'Tokens' },
 ]
 
 export const sectionIds = navSections.map((section) => section.id)

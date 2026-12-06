@@ -8,6 +8,12 @@ interface ToneStyle {
 }
 
 export const toastTones: Record<AnimeToastTone, ToneStyle> = {
+  accent: {
+    seal: 'bg-accent text-accent-ink',
+    progress: 'bg-accent',
+    glyph: 'ポ',
+    sfx: 'ポン',
+  },
   sakura: {
     seal: 'bg-sakura text-white',
     progress: 'bg-sakura',

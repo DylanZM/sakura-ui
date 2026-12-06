@@ -164,7 +164,7 @@ export class FXEngine {
   private burst(x: number, y: number, palette: FxPalette, options: FxSpawn) {
     const count = options.count ?? 14
     const power = options.power ?? 1
-    const color = this.colorOf(options, palette, palette.sakura)
+    const color = this.colorOf(options, palette, palette.accent)
     const base = this.base(palette)
 
     for (let i = 0; i < count; i += 1) {
@@ -244,7 +244,7 @@ export class FXEngine {
   private splash(x: number, y: number, palette: FxPalette, options: FxSpawn) {
     const count = options.count ?? 12
     const baseAngle = options.angle ?? -Math.PI / 2
-    const color = this.colorOf(options, palette, palette.sakura)
+    const color = this.colorOf(options, palette, palette.accent)
     const base = this.base(palette)
     for (let i = 0; i < count; i += 1) {
       const angle = baseAngle + rand(-0.7, 0.7)
@@ -285,7 +285,7 @@ export class FXEngine {
       size: 120 * (options.power ?? 1),
       rot: angle,
       vr: 0,
-      color: this.colorOf(options, palette, palette.sakura),
+      color: this.colorOf(options, palette, palette.accent),
       ...this.base(palette),
     })
   }
@@ -313,7 +313,7 @@ export class FXEngine {
   private chips(x: number, y: number, palette: FxPalette, options: FxSpawn) {
     const count = options.count ?? 8
     const power = options.power ?? 1
-    const colors = [palette.lavender, palette.gold, palette.sakura]
+    const colors = [palette.accent, palette.lavender, palette.gold]
     for (let i = 0; i < count; i += 1) {
       const angle = rand(0, TAU)
       const speed = rand(160, 440) * power
@@ -376,7 +376,7 @@ export class FXEngine {
       size: 34 * (options.scale ?? 1),
       rot: rand(-0.14, 0.08),
       vr: 0,
-      color: this.colorOf(options, palette, palette.sakura),
+      color: this.colorOf(options, palette, palette.accent),
       text: options.text ?? 'ドン',
       ...this.base(palette),
     })

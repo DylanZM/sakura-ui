@@ -6,10 +6,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Sakura UI: manga-flavored React components. Animated controls with springs, canvas effects and Japanese onomatopoeia."
+      content="Sakura UI: manga-flavored UI components. Animated controls with springs, canvas effects and Japanese onomatopoeia."
     />
     <meta name="theme-color" content="#f7f2e8" />
-    <title>Sakura UI — Manga-flavored React components</title>
+    <script>
+      // Apply the saved theme and accent before the first paint so reloading
+      // never flashes the default pink palette.
+      ;(() => {
+        const root = document.documentElement
+        const accents = ['sakura', 'beni', 'indigo', 'lavender', 'gold']
+        const theme = localStorage.getItem('sakura-theme')
+        const dark =
+          theme === 'ink' ||
+          (theme !== 'paper' && window.matchMedia?.('(prefers-color-scheme: dark)').matches)
+        if (dark) root.dataset.theme = 'ink'
+        const accent = localStorage.getItem('sakura-accent')
+        if (accent && accents.includes(accent)) root.dataset.accent = accent
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute('content', dark ? '#121118' : '#f7f2e8')
+      })()
+    </script>
+    <title>Sakura UI — Anime &amp; manga components</title>
   </head>
   <body>
     <div id="root"></div>
