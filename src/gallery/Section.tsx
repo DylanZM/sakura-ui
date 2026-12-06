@@ -1,5 +1,7 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { AnimeCodeBlock } from '@/components/codeblock'
+import { AnimeTabs } from '@/components/tabs'
+import { loadSource } from './sources'
 
 export interface SectionProps {
   id: string
@@ -9,10 +11,51 @@ export interface SectionProps {
   tag: string
   description: string
   code: string
+  importCode: string
+  sourceFile: string
+  sourceFiles: string[]
   children: ReactNode
 }
 
-export function Section({ id, index, title, jp, tag, description, code, children }: SectionProps) {
+function ManualSource({ files, label }: { files: string[]; label: string }) {
+  const [code, setCode] = useState('')
+
+  useEffect(() => {
+    let active = true
+
+    void loadSource(files).then((next) => {
+      if (active) setCode(next)
+    })
+
+    return () => {
+      active = false
+    }
+  }, [files])
+
+  if (!code) {
+    return (
+      <div className="flex min-h-32 items-center justify-center rounded-2xl border-2 border-line bg-paper-2/50 text-xs font-semibold text-ink-soft">
+        Loading source…
+      </div>
+    )
+  }
+
+  return <AnimeCodeBlock code={code} label={label} language="tsx" />
+}
+
+export function Section({
+  id,
+  index,
+  title,
+  jp,
+  tag,
+  description,
+  code,
+  importCode,
+  sourceFile,
+  sourceFiles,
+  children,
+}: SectionProps) {
   return (
     <section id={id} className="scroll-mt-28 border-t-2 border-line pt-10">
       <div className="flex items-start gap-4">
@@ -29,6 +72,64 @@ export function Section({ id, index, title, jp, tag, description, code, children
           </div>
           <p className="mt-1.5 max-w-xl text-sm leading-snug text-ink-soft">{description}</p>
         </div>
+      </div>
+
+      <div className="mt-6">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
+            Installation
+          </p>
+          <p className="text-[11px] text-ink-soft">Command or manual copy</p>
+        </div>
+
+        <AnimeTabs defaultValue="command" className="mt-3 gap-3">
+          <AnimeTabs.List label={`${title} installation`} className="shadow-none">
+            <AnimeTabs.Trigger value="command">Command</AnimeTabs.Trigger>
+            <AnimeTabs.Trigger value="manual">Manual</AnimeTabs.Trigger>
+          </AnimeTabs.List>
+
+          <AnimeTabs.Content value="command" className="flex flex-col gap-3">
+            <div className="grid gap-3 lg:grid-cols-2">
+              <AnimeCodeBlock
+                code="npm install sakura-ui"
+                label="terminal"
+                language="bash"
+                showLanguage={false}
+                showLineNumbers={false}
+              />
+              <AnimeCodeBlock
+                code={importCode}
+                label="your-file.tsx"
+                language="tsx"
+                showLanguage={false}
+                showLineNumbers={false}
+              />
+            </div>
+            <p className="text-xs leading-snug text-ink-soft">
+              Installs the package. Then import the component and the stylesheet once in your app.
+            </p>
+          </AnimeTabs.Content>
+
+          <AnimeTabs.Content value="manual" className="flex flex-col gap-3">
+            <div className="rounded-xl border-2 border-line bg-paper-2/50 p-4">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-soft">
+                Manual installation
+              </p>
+              <ol className="mt-2 grid gap-2 text-xs leading-snug text-ink-soft sm:grid-cols-2">
+                <li>
+                  <span className="mr-1 font-bold text-ink">01.</span>
+                  Install the package:{' '}
+                  <code className="font-mono font-bold text-ink">npm install sakura-ui</code>.
+                </li>
+                <li>
+                  <span className="mr-1 font-bold text-ink">02.</span>
+                  Copy the file below and keep the internal helpers it imports.
+                </li>
+              </ol>
+            </div>
+            <ManualSource files={sourceFiles} label={sourceFile} />
+          </AnimeTabs.Content>
+        </AnimeTabs>
       </div>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">

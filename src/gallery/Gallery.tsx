@@ -259,6 +259,9 @@ function ComponentSection({ meta, children }: { meta: ComponentMeta; children: R
       tag={meta.tag}
       description={meta.description}
       code={meta.code}
+      importCode={meta.importCode}
+      sourceFile={meta.sourceFile}
+      sourceFiles={meta.sourceFiles}
     >
       {children}
     </Section>

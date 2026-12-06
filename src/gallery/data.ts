@@ -6,11 +6,18 @@ export interface ComponentMeta {
   tag: string
   description: string
   code: string
+  importCode: string
+  sourceFile: string
+  sourceFiles: string[]
 }
 
 export const components: ComponentMeta[] = [
   {
     id: 'button',
+    importCode: `import { AnimeButton } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/button/AnimeButton.tsx',
+    sourceFiles: ['../components/button/AnimeButton.tsx'],
     index: '01',
     name: 'Button',
     jp: 'ボタン',
@@ -28,6 +35,10 @@ export const components: ComponentMeta[] = [
   },
   {
     id: 'toggle',
+    importCode: `import { AnimeToggle } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/toggle/AnimeToggle.tsx',
+    sourceFiles: ['../components/toggle/AnimeToggle.tsx'],
     index: '02',
     name: 'Toggle',
     jp: 'トグル',
@@ -46,6 +57,10 @@ export const components: ComponentMeta[] = [
   },
   {
     id: 'checkbox',
+    importCode: `import { AnimeCheckbox } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/checkbox/AnimeCheckbox.tsx',
+    sourceFiles: ['../components/checkbox/AnimeCheckbox.tsx'],
     index: '03',
     name: 'Checkbox',
     jp: 'チェックボックス',
@@ -64,6 +79,10 @@ export const components: ComponentMeta[] = [
   },
   {
     id: 'input',
+    importCode: `import { AnimeInput } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/input/AnimeInput.tsx',
+    sourceFiles: ['../components/input/AnimeInput.tsx'],
     index: '04',
     name: 'Input',
     jp: 'インプット',
@@ -89,6 +108,17 @@ const [error, setError] = useState<string>()
   },
   {
     id: 'tabs',
+    importCode: `import { AnimeTabs } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/tabs/*.tsx',
+    sourceFiles: [
+      '../components/tabs/AnimeTabs.tsx',
+      '../components/tabs/AnimeTabsList.tsx',
+      '../components/tabs/AnimeTabsTrigger.tsx',
+      '../components/tabs/AnimeTabsContent.tsx',
+      '../components/tabs/context.ts',
+      '../components/tabs/fx.ts',
+    ],
     index: '05',
     name: 'Tabs',
     jp: 'タブ',
@@ -113,6 +143,16 @@ const [error, setError] = useState<string>()
   },
   {
     id: 'toast',
+    importCode: `import { AnimeToastProvider, useAnimeToast } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/toast/*.tsx',
+    sourceFiles: [
+      '../components/toast/AnimeToastProvider.tsx',
+      '../components/toast/AnimeToastViewport.tsx',
+      '../components/toast/AnimeToastCard.tsx',
+      '../components/toast/context.ts',
+      '../components/toast/tone.ts',
+    ],
     index: '06',
     name: 'Toast',
     jp: 'トースト',
