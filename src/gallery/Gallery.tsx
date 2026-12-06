@@ -9,9 +9,9 @@ import { useAnimeToast } from '@/components/toast'
 import { cn } from '@/lib/cn'
 import { useReducedMotionControl } from '@/lib/reduced-motion'
 import { AnimeCodeBlock } from '@/components/codeblock'
-import { GithubIcon } from './icons'
+import { FiGithub } from 'react-icons/fi'
 import { Section } from './Section'
-import { AccentPicker, ThemeToggle } from './ThemeControls'
+import { AccentDropdown, AccentPicker, ThemeToggle } from './ThemeControls'
 import { ClosingCta, FeatureGrid, QuickStart, ThemeStrip } from './HomeSections'
 import { ThemesPage } from './ThemesPage'
 import { ExamplesPage } from './ExamplesPage'
@@ -299,7 +299,7 @@ function GalleryInner() {
               />
               <span className="hidden text-xs font-semibold text-ink-soft xl:block">Motion</span>
             </div>
-            <AccentPicker accent={accent} onChange={setAccent} className="hidden sm:flex" />
+            <AccentDropdown accent={accent} onChange={setAccent} className="hidden sm:flex" />
             <ThemeToggle theme={theme} onChange={setTheme} />
             <a
               href="https://github.com/DylanZM/sakura-ui"
@@ -308,7 +308,7 @@ function GalleryInner() {
               aria-label="GitHub repository"
               className="hidden size-9 place-items-center rounded-xl border-2 border-line bg-panel text-ink shadow-manga-sm transition-colors hover:bg-accent hover:text-accent-ink sm:grid"
             >
-              <GithubIcon className="size-4" />
+              <FiGithub className="size-4" />
             </a>
             <button
               type="button"
@@ -365,7 +365,7 @@ function GalleryInner() {
                 onClick={() => setMenuOpen(false)}
                 className="flex items-center gap-2 rounded-lg border-2 border-line bg-panel px-3 py-2 text-sm font-semibold text-ink-soft hover:text-ink"
               >
-                <GithubIcon className="size-4" />
+                <FiGithub className="size-4" />
                 GitHub
               </a>
             </div>
@@ -410,7 +410,7 @@ function GalleryInner() {
               <AnimeButton
                 size="lg"
                 variant="secondary"
-                icon={<GithubIcon className="size-5" />}
+                icon={<FiGithub className="size-5" />}
                 onClick={() =>
                   window.open('https://github.com/DylanZM/sakura-ui', '_blank', 'noopener,noreferrer')
                 }
@@ -493,7 +493,7 @@ function GalleryInner() {
                 rel="noreferrer"
                 className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-bold text-accent hover:underline"
               >
-                <GithubIcon className="size-3.5" />
+                <FiGithub className="size-3.5" />
                 View on GitHub ↗
               </a>
             </div>
@@ -858,7 +858,7 @@ function GalleryInner() {
             }
             className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-soft transition-colors hover:text-accent"
           >
-            <GithubIcon className="size-4" />
+            <FiGithub className="size-4" />
             GitHub ↗
           </button>
         </div>
