@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { CodeBlock } from './CodeBlock'
+import { AnimeCodeBlock } from '@/components/codeblock'
 
 export interface SectionProps {
   id: string
@@ -36,7 +36,7 @@ export function Section({ id, index, title, jp, tag, description, code, children
           <div aria-hidden="true" className="halftone pointer-events-none absolute inset-0 opacity-35" />
           <div className="relative">{children}</div>
         </div>
-        <CodeBlock code={code} label="usage.tsx" />
+        <AnimeCodeBlock code={code} label="usage.tsx" />
       </div>
     </section>
   )

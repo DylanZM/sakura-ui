@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { AnimeButton } from '@/components/button'
 import { AnimeCheckbox } from '@/components/checkbox'
 import { AnimeInput } from '@/components/input'
@@ -7,7 +8,7 @@ import { AnimeToggle } from '@/components/toggle'
 import { useAnimeToast } from '@/components/toast'
 import { cn } from '@/lib/cn'
 import { useReducedMotionControl } from '@/lib/reduced-motion'
-import { CodeBlock } from './CodeBlock'
+import { AnimeCodeBlock } from '@/components/codeblock'
 import { GithubIcon } from './icons'
 import { Section } from './Section'
 import { components, installCode, navSections, sectionIds, type ComponentMeta } from './data'
@@ -26,11 +27,11 @@ const accents: { name: Accent; label: string }[] = [
 const isAccent = (value: string | null): value is Accent =>
   accents.some((accent) => accent.name === value)
 
-function useActiveSection(ids: string[]) {
+function useActiveSection(ids: string[], enabled = true) {
   const [active, setActive] = useState(ids[0] ?? '')
 
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return
+    if (!enabled || typeof IntersectionObserver === 'undefined') return
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -48,15 +49,27 @@ function useActiveSection(ids: string[]) {
     }
 
     return () => observer.disconnect()
-  }, [ids])
+  }, [ids, enabled])
 
   return active
 }
 
 function ThemeToggle({ theme, onChange }: { theme: Theme; onChange: (theme: Theme) => void }) {
+    const sun = (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+      <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+      <path strokeLinecap="round" d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6" />
+    </svg>
+  )
+  const moon = (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+    </svg>
+  )
+
   const options = [
-    { value: 'paper' as const, label: 'Light theme', glyph: '日' },
-    { value: 'ink' as const, label: 'Dark theme', glyph: '月' },
+    { value: 'paper' as const, label: 'Tema claro', icon: sun },
+    { value: 'ink' as const, label: 'Tema oscuro', icon: moon },
   ]
 
   return (
@@ -71,6 +84,7 @@ function ThemeToggle({ theme, onChange }: { theme: Theme; onChange: (theme: Them
           type="button"
           aria-label={option.label}
           aria-pressed={theme === option.value}
+          title={option.label}
           onClick={() => onChange(option.value)}
           className={cn(
             'grid size-7 place-items-center rounded-md transition-colors',
@@ -79,7 +93,7 @@ function ThemeToggle({ theme, onChange }: { theme: Theme; onChange: (theme: Them
               : 'text-ink-soft hover:text-ink',
           )}
         >
-          <span className="jp text-sm font-black leading-none">{option.glyph}</span>
+          <span className="grid size-4 place-items-center [&_svg]:size-4">{option.icon}</span>
         </button>
       ))}
     </div>
@@ -135,42 +149,103 @@ function HeroPanel() {
 
       <div className="panel relative rotate-1 overflow-hidden">
         <div className="flex items-center justify-between border-b-2 border-line bg-accent px-4 py-2 text-accent-ink">
-          <span className="jp text-xs font-bold tracking-[0.28em]">ミッション</span>
-          <span className="text-[11px] font-bold tracking-wider">LEVEL 42</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.24em]">Project status</span>
+          <span className="text-[11px] font-bold tracking-wider">SPRINT 06</span>
         </div>
 
         <div className="halftone p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="manga-title text-3xl">To adventure!</p>
-              <p className="mt-1 text-xs text-ink-soft">The village needs you, friend.</p>
+              <p className="manga-title text-3xl">All systems go</p>
+              <p className="mt-1 text-xs text-ink-soft">Three tasks left before launch.</p>
             </div>
-            <span className="jp grid size-12 shrink-0 place-items-center rounded-xl border-2 border-line bg-gold text-2xl shadow-manga-sm">
-              桜
+            <span className="grid size-12 shrink-0 place-items-center rounded-xl border-2 border-line bg-gold shadow-manga-sm">
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="size-6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.6}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m5 12 4.5 4.5L19 7" />
+              </svg>
             </span>
           </div>
 
           <div className="mt-5 flex items-center justify-between gap-3 rounded-xl border-2 border-line bg-panel p-3">
-            <AnimeToggle size="sm" label="Alerts" defaultChecked />
-            <AnimeButton size="sm">Accept</AnimeButton>
+            <AnimeToggle size="sm" label="Notifications" defaultChecked />
+            <AnimeButton size="sm">Review</AnimeButton>
           </div>
 
           <div className="mt-3 h-2 overflow-hidden rounded-full border-2 border-line bg-paper-2">
-            <div className="h-full w-2/3 bg-accent" />
+            <div className="h-full w-3/5 bg-accent" />
           </div>
           <p className="mt-1 text-right text-[10px] font-bold tracking-wide text-ink-soft">
-            67% complete
+            3 of 5 tasks complete
           </p>
         </div>
       </div>
 
-      <div className="panel jp absolute -left-4 -top-8 -rotate-6 bg-beni px-3 py-1 text-xs font-bold tracking-[0.2em] text-white">
-        任務中
+      <div className="panel absolute -left-4 -top-8 -rotate-6 bg-beni px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white">
+        In progress
       </div>
-      <div className="panel jp absolute -bottom-4 -right-4 rotate-3 bg-lavender px-3 py-1 text-xs font-bold tracking-[0.2em]">
-        新着
+      <div className="panel absolute -bottom-4 -right-4 rotate-3 bg-lavender px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em]">
+        New
       </div>
     </div>
+  )
+}
+
+function HomeOverview() {
+  const navigate = useNavigate()
+
+  return (
+    <section className="border-b-2 border-line">
+      <div className="mx-auto max-w-7xl px-5 py-14 sm:py-16">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-line pb-4">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
+              The library
+            </p>
+            <h2 className="manga-title mt-1 text-4xl">Six primitives, one rhythm</h2>
+            <p className="mt-1.5 max-w-xl text-sm leading-snug text-ink-soft">
+              Every control shares the same spring physics, ink accents and keyboard behaviour.
+            </p>
+          </div>
+          <AnimeButton variant="secondary" onClick={() => navigate('/components')}>
+            Open components
+          </AnimeButton>
+        </div>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {components.map((component) => (
+            <Link
+              key={component.id}
+              to={`/components/${component.id}`}
+              className="panel group flex items-start gap-3 p-4 text-left transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-manga-lg"
+            >
+              <span className="manga-title text-outline text-3xl leading-none">
+                {component.index}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-bold">{component.name}</span>
+                  <span className="jp rounded-full border-2 border-line bg-paper-2 px-2 py-0.5 text-[9px] font-bold tracking-wider">
+                    {component.jp}
+                  </span>
+                </span>
+                <span className="mt-1 block text-xs leading-snug text-ink-soft">
+                  {component.description}
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -210,9 +285,13 @@ export function Gallery() {
   const [email, setEmail] = useState('')
   const [emailError, setEmailError] = useState<string>()
   const [tab, setTab] = useState('home')
+  const location = useLocation()
+  const navigate = useNavigate()
+  const page = location.pathname.startsWith('/components') ? 'components' : 'home'
+  const componentSlug = page === 'components' ? location.pathname.split('/')[2] : undefined
   const { reduced, setOverride } = useReducedMotionControl()
   const { toast } = useAnimeToast()
-  const active = useActiveSection(sectionIds)
+  const active = useActiveSection(sectionIds, page === 'components')
 
   const [buttonMeta, toggleMeta, checkboxMeta, inputMeta, tabsMeta, toastMeta] = components
 
@@ -241,9 +320,25 @@ export function Gallery() {
     }, 1000)
   }
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
+  useEffect(() => {
+    const target =
+      componentSlug && sectionIds.includes(componentSlug) ? componentSlug : undefined
+
+    const frame = window.requestAnimationFrame(() => {
+      if (target) {
+        document.getElementById(target)?.scrollIntoView({ block: 'start' })
+      } else {
+        window.scrollTo({ top: 0 })
+      }
+    })
+
+    return () => window.cancelAnimationFrame(frame)
+  }, [componentSlug, location.pathname])
+
+  const isKnownPath =
+    location.pathname === '/' ||
+    location.pathname === '/components' ||
+    (page === 'components' && componentSlug !== undefined && sectionIds.includes(componentSlug))
 
   const linkClass = (id: string) =>
     cn(
@@ -253,11 +348,19 @@ export function Gallery() {
         : 'border-transparent text-ink-soft hover:border-line hover:bg-panel hover:text-ink',
     )
 
+  if (!isKnownPath) {
+    return <Navigate to={page === 'components' ? '/components' : '/'} replace />
+  }
+
   return (
     <div id="top">
       <header className="sticky top-0 z-50 border-b-2 border-line bg-paper/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3">
-          <a href="#top" className="flex items-center gap-2.5">
+          <Link
+            to="/"
+            aria-label="Sakura UI home"
+            className="flex items-center gap-2.5 text-left"
+          >
             <span className="jp grid size-9 place-items-center rounded-lg border-2 border-line bg-accent text-lg font-black text-accent-ink shadow-manga-sm">
               桜
             </span>
@@ -267,23 +370,41 @@ export function Gallery() {
                 サクラ・ユーアイ
               </span>
             </span>
-          </a>
+          </Link>
 
-          <nav className="hidden items-center gap-6 lg:flex">
-            <button
-              type="button"
-              onClick={() => scrollTo('components')}
-              className="text-sm font-semibold text-ink-soft transition-colors hover:text-accent"
-            >
-              Components
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollTo('get-started')}
-              className="text-sm font-semibold text-ink-soft transition-colors hover:text-accent"
-            >
-              Setup
-            </button>
+          <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+            {[
+              { label: 'Home', to: '/', current: page === 'home' },
+              { label: 'Components', to: '/components', current: page === 'components' },
+            ].map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                aria-current={item.current ? 'page' : undefined}
+                className={cn(
+                  'group relative rounded-lg px-3.5 py-1.5 text-sm font-semibold outline-none transition-colors duration-200',
+                  item.current ? 'text-ink' : 'text-ink-soft hover:text-ink',
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'absolute inset-0 rounded-lg border-2 transition-all duration-200',
+                    item.current
+                      ? 'border-line bg-panel shadow-manga-sm'
+                      : 'border-transparent bg-transparent group-hover:-translate-y-0.5 group-hover:border-line group-hover:bg-panel group-hover:shadow-manga-sm',
+                  )}
+                />
+                <span className="relative">{item.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'absolute -bottom-px left-3.5 right-3.5 h-[3px] origin-left rounded-full bg-accent transition-transform duration-200',
+                    item.current ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
+                  )}
+                />
+              </Link>
+            ))}
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
@@ -311,6 +432,8 @@ export function Gallery() {
         </div>
       </header>
 
+      {page === 'home' ? (
+        <>
       <section className="relative overflow-hidden border-b-2 border-line">
         <div aria-hidden="true" className="speedlines absolute inset-0 opacity-60" />
         <div aria-hidden="true" className="halftone absolute inset-0 opacity-20" />
@@ -319,7 +442,7 @@ export function Gallery() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-line bg-panel px-3 py-1 text-xs font-bold shadow-manga-sm">
               <span className="size-2 rounded-full bg-accent" />
-              v0.1 · Anime components
+              v0.1 · Component library
             </span>
 
             <h1 className="manga-title mt-6 text-6xl sm:text-7xl lg:text-8xl">
@@ -340,7 +463,7 @@ export function Gallery() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <AnimeButton size="lg" onClick={() => scrollTo('components')}>
+              <AnimeButton size="lg" onClick={() => navigate('/components')}>
                 Browse components
               </AnimeButton>
               <AnimeButton
@@ -373,7 +496,9 @@ export function Gallery() {
           <HeroPanel />
         </div>
       </section>
-
+          <HomeOverview />
+        </>
+      ) : (
       <div className="mx-auto max-w-7xl px-5 lg:grid lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-10">
         <aside className="hidden lg:block">
           <div className="sticky top-24 py-12">
@@ -382,16 +507,16 @@ export function Gallery() {
             </p>
             <ul className="flex flex-col gap-1">
               <li>
-                <a href="#components" className={linkClass('components')}>
+                <Link to="/components" className={linkClass('components')}>
                   Overview
-                </a>
+                </Link>
               </li>
               {components.map((component) => (
                 <li key={component.id}>
-                  <a href={`#${component.id}`} className={linkClass(component.id)}>
+                  <Link to={`/components/${component.id}`} className={linkClass(component.id)}>
                     <span className="text-[10px] font-bold opacity-60">{component.index}</span>
                     {component.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -401,9 +526,9 @@ export function Gallery() {
             </p>
             <ul className="flex flex-col gap-1">
               <li>
-                <a href="#get-started" className={linkClass('get-started')}>
+                <Link to="/components/get-started" className={linkClass('get-started')}>
                   Setup
-                </a>
+                </Link>
               </li>
             </ul>
 
@@ -430,9 +555,9 @@ export function Gallery() {
             <div className="sticky top-[62px] z-40 -mx-5 border-b-2 border-line bg-paper/95 px-5 py-2 backdrop-blur">
               <div className="no-scrollbar flex gap-2 overflow-x-auto">
                 {navSections.map((section) => (
-                  <a
+                  <Link
                     key={section.id}
-                    href={`#${section.id}`}
+                    to={section.id === 'components' ? '/components' : `/components/${section.id}`}
                     className={cn(
                       'shrink-0 rounded-full border-2 px-3 py-1 text-xs font-bold transition-colors',
                       active === section.id
@@ -441,7 +566,7 @@ export function Gallery() {
                     )}
                   >
                     {section.label}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -461,9 +586,9 @@ export function Gallery() {
 
               <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {components.map((component) => (
-                  <a
+                  <Link
                     key={component.id}
-                    href={`#${component.id}`}
+                    to={`/components/${component.id}`}
                     className="panel group flex items-start gap-3 p-4 transition-transform hover:-translate-y-0.5"
                   >
                     <span className="manga-title text-outline text-3xl leading-none">
@@ -480,7 +605,7 @@ export function Gallery() {
                         {component.description}
                       </span>
                     </span>
-                  </a>
+                  </Link>
                 ))}
               </div>
             </section>
@@ -698,13 +823,14 @@ export function Gallery() {
                     <code className="font-bold text-ink">prefers-reduced-motion</code>.
                   </p>
                 </div>
-                <CodeBlock code={installCode} label="root.tsx" />
+                <AnimeCodeBlock code={installCode} label="root.tsx" />
               </div>
             </section>
 
           </div>
         </main>
       </div>
+      )}
 
       <footer className="border-t-2 border-line">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-8">
