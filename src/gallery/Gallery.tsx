@@ -13,6 +13,9 @@ import { FiGithub } from 'react-icons/fi'
 import { Section } from './Section'
 import { AccentDropdown, AccentPicker, ThemeToggle } from './ThemeControls'
 import { ClosingCta, FeatureGrid, QuickStart, ThemeStrip } from './HomeSections'
+import { Reveal, RevealStagger } from './Reveal'
+import { revealItem } from './revealVariants'
+import { motion } from 'motion/react'
 import { ThemesPage } from './ThemesPage'
 import { ExamplesPage } from './ExamplesPage'
 import { ChangelogPage } from './ChangelogPage'
@@ -82,6 +85,7 @@ function HomeOverview() {
   return (
     <section className="border-b-2 border-line">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:py-16">
+        <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-line pb-4">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
@@ -97,10 +101,12 @@ function HomeOverview() {
           </AnimeButton>
         </div>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        </Reveal>
+
+        <RevealStagger className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {components.map((component) => (
+            <motion.div key={component.id} variants={revealItem}>
             <Link
-              key={component.id}
               to={`/components/${component.id}`}
               className="panel group flex items-start gap-3 p-4 text-left transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-manga-lg"
             >
@@ -119,8 +125,9 @@ function HomeOverview() {
                 </span>
               </span>
             </Link>
+            </motion.div>
           ))}
-        </div>
+        </RevealStagger>
       </div>
     </section>
   )
@@ -145,6 +152,32 @@ function ComponentSection({ meta, children }: { meta: ComponentMeta; children: R
   )
 }
 
+function TabsExample() {
+  const [tab, setTab] = useState('home')
+  return (
+    <AnimeTabs value={tab} onValueChange={setTab}>
+      <AnimeTabs.List label="Sections">
+        <AnimeTabs.Trigger value="home">Home</AnimeTabs.Trigger>
+        <AnimeTabs.Trigger value="profile">Profile</AnimeTabs.Trigger>
+        <AnimeTabs.Trigger value="settings" disabled>
+          Settings
+        </AnimeTabs.Trigger>
+      </AnimeTabs.List>
+
+      <AnimeTabs.Content value="home">
+        <div className="panel p-4 text-sm">
+          Welcome to the village. Everything is ready for the mission.
+        </div>
+      </AnimeTabs.Content>
+      <AnimeTabs.Content value="profile">
+        <div className="panel p-4 text-sm">
+          Your character: level 42, chakra at max.
+        </div>
+      </AnimeTabs.Content>
+    </AnimeTabs>
+  )
+}
+
 function GalleryInner() {
   const { theme, setTheme, accent, setAccent } = useTheme()
   const [loading, setLoading] = useState(false)
@@ -154,7 +187,6 @@ function GalleryInner() {
   const [terms, setTerms] = useState(false)
   const [email, setEmail] = useState('')
   const [emailError, setEmailError] = useState<string>()
-  const [tab, setTab] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
@@ -379,7 +411,7 @@ function GalleryInner() {
         <div aria-hidden="true" className="speedlines absolute inset-0 opacity-60" />
         <div aria-hidden="true" className="halftone absolute inset-0 opacity-20" />
 
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
+        <Reveal className="relative mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-line bg-panel px-3 py-1 text-xs font-bold shadow-manga-sm">
               <span className="size-2 rounded-full bg-accent" />
@@ -445,7 +477,7 @@ function GalleryInner() {
           </div>
 
           <HeroPanel />
-        </div>
+      </Reveal>
       </section>
           <HomeOverview />
           <FeatureGrid />
@@ -656,26 +688,7 @@ function GalleryInner() {
 
             {componentSlug === 'tabs' ? (
             <ComponentSection meta={tabsMeta}>
-              <AnimeTabs value={tab} onValueChange={setTab}>
-                <AnimeTabs.List label="Sections">
-                  <AnimeTabs.Trigger value="home">Home</AnimeTabs.Trigger>
-                  <AnimeTabs.Trigger value="profile">Profile</AnimeTabs.Trigger>
-                  <AnimeTabs.Trigger value="settings" disabled>
-                    Settings
-                  </AnimeTabs.Trigger>
-                </AnimeTabs.List>
-
-                <AnimeTabs.Content value="home">
-                  <div className="panel p-4 text-sm">
-                    Welcome to the village. Everything is ready for the mission.
-                  </div>
-                </AnimeTabs.Content>
-                <AnimeTabs.Content value="profile">
-                  <div className="panel p-4 text-sm">
-                    Your character: level 42, chakra at max.
-                  </div>
-                </AnimeTabs.Content>
-              </AnimeTabs>
+              <TabsExample />
             </ComponentSection>
             ) : null}
 
@@ -750,6 +763,7 @@ function GalleryInner() {
                 </p>
               </div>
 
+              <Reveal>
               <div className="mt-6 grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
                 <div className="panel relative overflow-hidden p-6 sm:p-8">
                   <div aria-hidden="true" className="halftone pointer-events-none absolute inset-0 opacity-35" />
@@ -792,7 +806,9 @@ function GalleryInner() {
                 </div>
                 <AnimeCodeBlock code={installCode} label="root.tsx" />
               </div>
+              </Reveal>
 
+              <Reveal>
               <div className="mt-4 grid gap-3 rounded-2xl border-2 border-line bg-paper-2/50 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
                 <div>
                   <p className="text-sm font-bold">Only need one component?</p>
@@ -803,6 +819,7 @@ function GalleryInner() {
                   </p>
                 </div>
               </div>
+              </Reveal>
             </section>
             ) : null}
 

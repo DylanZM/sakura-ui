@@ -1,3 +1,6 @@
+import { Reveal, RevealStagger } from './Reveal'
+import { revealItem } from './revealVariants'
+import { motion } from 'motion/react'
 const releases = [
   {
     version: 'v0.1.0',
@@ -26,9 +29,11 @@ const releases = [
   },
 ]
 
+
 export function ChangelogPage() {
   return (
     <div className="mx-auto max-w-7xl px-5 py-12">
+      <Reveal>
       <header className="border-b-2 border-line pb-5">
         <h1 className="manga-title text-5xl sm:text-6xl">Changelog</h1>
         <p className="jp mt-2 text-[11px] tracking-[0.3em] text-ink-soft">更新履歴</p>
@@ -36,11 +41,13 @@ export function ChangelogPage() {
           What shipped, what changed and what is waiting for the next panel.
         </p>
       </header>
+      </Reveal>
 
-      <div className="mt-8 grid gap-4">
+      <RevealStagger className="mt-8 grid gap-4">
         {releases.map((release) => (
-          <article
+          <motion.article
             key={release.version}
+            variants={revealItem}
             className="panel grid gap-4 p-5 sm:grid-cols-[150px_minmax(0,1fr)] sm:p-6"
           >
             <div className="flex items-start justify-between gap-3 sm:flex-col sm:justify-start">
@@ -79,10 +86,11 @@ export function ChangelogPage() {
                 ))}
               </ul>
             </div>
-          </article>
+          </motion.article>
         ))}
-      </div>
+      </RevealStagger>
 
+      <Reveal>
       <section className="mt-10 grid gap-3 sm:grid-cols-3">
         {[
           ['Now', 'Six primitives, CLI, themes and docs.'],
@@ -95,6 +103,7 @@ export function ChangelogPage() {
           </div>
         ))}
       </section>
+      </Reveal>
     </div>
   )
 }

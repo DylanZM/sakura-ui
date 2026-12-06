@@ -6,11 +6,15 @@ import { AnimeInput } from '@/components/input'
 import { AnimeToggle } from '@/components/toggle'
 import { cn } from '@/lib/cn'
 import { accents, type Accent, type Theme } from './theme'
+import { Reveal, RevealStagger } from './Reveal'
+import { revealItem } from './revealVariants'
+import { motion } from 'motion/react'
 
 export function ThemesPage({ accent, theme }: { accent: Accent; theme: Theme }) {
   const [previewAccent, setPreviewAccent] = useState<Accent>(accent)
   return (
     <div className="mx-auto max-w-7xl px-5 py-12">
+      <Reveal>
       <header className="border-b-2 border-line pb-5">
         <h1 className="manga-title text-5xl sm:text-6xl">Themes</h1>
         <p className="jp mt-2 text-[11px] tracking-[0.3em] text-ink-soft">テーマ</p>
@@ -19,17 +23,21 @@ export function ThemesPage({ accent, theme }: { accent: Accent; theme: Theme }) 
           and the five presets stay contrast-safe in both.
         </p>
       </header>
+      </Reveal>
 
       <section className="mt-8">
+        <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 className="manga-title text-2xl">Accent presets</h2>
           <p className="text-[11px] text-ink-soft">Preview only. The header sets the page.</p>
         </div>
+        </Reveal>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+        <RevealStagger className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
           {accents.map((option) => (
-            <button
+            <motion.button
               key={option.name}
+              variants={revealItem}
               type="button"
               aria-pressed={previewAccent === option.name}
               onClick={() => setPreviewAccent(option.name)}
@@ -49,11 +57,12 @@ export function ThemesPage({ accent, theme }: { accent: Accent; theme: Theme }) 
                   --accent-{option.name}
                 </span>
               </span>
-            </button>
+            </motion.button>
           ))}
-        </div>
+        </RevealStagger>
       </section>
 
+      <Reveal>
       <section className="mt-10 grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
         <div className="panel p-6 sm:p-8" data-accent={previewAccent} data-theme={theme}>
           <div className="flex flex-wrap items-start justify-between gap-3 border-b-2 border-line pb-4">
@@ -106,6 +115,7 @@ export function ThemesPage({ accent, theme }: { accent: Accent; theme: Theme }) 
           </div>
         </div>
       </section>
+      </Reveal>
     </div>
   )
 }

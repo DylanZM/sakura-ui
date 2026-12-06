@@ -5,6 +5,9 @@ import { AnimeInput } from '@/components/input'
 import { AnimeTabs } from '@/components/tabs'
 import { AnimeToggle } from '@/components/toggle'
 import { useAnimeToast } from '@/components/toast'
+import { Reveal, RevealStagger } from './Reveal'
+import { revealItem } from './revealVariants'
+import { motion } from 'motion/react'
 
 export function ExamplesPage() {
   const [tab, setTab] = useState('briefing')
@@ -30,6 +33,7 @@ export function ExamplesPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-12">
+      <Reveal>
       <header className="border-b-2 border-line pb-5">
         <h1 className="manga-title text-5xl sm:text-6xl">Examples</h1>
         <p className="jp mt-2 text-[11px] tracking-[0.3em] text-ink-soft">作例</p>
@@ -38,9 +42,10 @@ export function ExamplesPage() {
           work: navigation, forms and feedback.
         </p>
       </header>
+      </Reveal>
 
-      <div className="mt-8 grid gap-4 xl:grid-cols-2">
-        <article className="panel p-5 sm:p-6">
+      <RevealStagger className="mt-8 grid gap-4 xl:grid-cols-2">
+        <motion.article variants={revealItem} className="panel p-5 sm:p-6">
           <div className="flex items-start justify-between gap-3 border-b-2 border-line pb-3">
             <div>
               <h2 className="manga-title text-2xl">Mission briefing</h2>
@@ -97,9 +102,9 @@ export function ExamplesPage() {
               </div>
             </AnimeTabs.Content>
           </AnimeTabs>
-        </article>
+        </motion.article>
 
-        <article className="panel p-5 sm:p-6">
+        <motion.article variants={revealItem} className="panel p-5 sm:p-6">
           <div className="flex items-start justify-between gap-3 border-b-2 border-line pb-3">
             <div>
               <h2 className="manga-title text-2xl">Ninja login</h2>
@@ -134,9 +139,9 @@ export function ExamplesPage() {
               <AnimeButton type="submit">Enter the village</AnimeButton>
             </div>
           </form>
-        </article>
+        </motion.article>
 
-        <article className="panel p-5 sm:p-6 xl:col-span-2">
+        <motion.article variants={revealItem} className="panel p-5 sm:p-6 xl:col-span-2">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-line pb-3">
             <div>
               <h2 className="manga-title text-2xl">Notification scroll</h2>
@@ -204,8 +209,8 @@ export function ExamplesPage() {
               Message
             </AnimeButton>
           </div>
-        </article>
-      </div>
+        </motion.article>
+      </RevealStagger>
     </div>
   )
 }

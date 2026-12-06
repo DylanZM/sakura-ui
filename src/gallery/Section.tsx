@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { AnimeCodeBlock } from '@/components/codeblock'
 import { AnimeTabs } from '@/components/tabs'
 import { getCachedSource, loadSource } from './sources'
+import { Reveal } from './Reveal'
 
 export interface SectionProps {
   id: string
@@ -80,11 +81,14 @@ export function Section({
         </div>
       </div>
 
-      <div className="panel relative mt-6 overflow-hidden p-6 sm:p-8">
-        <div aria-hidden="true" className="halftone pointer-events-none absolute inset-0 opacity-35" />
-        <div className="relative">{children}</div>
-      </div>
+      <Reveal>
+        <div className="panel relative mt-6 overflow-hidden p-6 sm:p-8">
+          <div aria-hidden="true" className="halftone pointer-events-none absolute inset-0 opacity-35" />
+          <div className="relative">{children}</div>
+        </div>
+      </Reveal>
 
+      <Reveal>
       <div className="mt-8">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
@@ -141,7 +145,9 @@ export function Section({
           </AnimeTabs.Content>
         </AnimeTabs>
       </div>
+      </Reveal>
 
+      <Reveal>
       <div className="mt-8">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">Usage</p>
@@ -150,6 +156,7 @@ export function Section({
           <AnimeCodeBlock code={code} label="usage.tsx" />
         </div>
       </div>
+      </Reveal>
     </section>
   )
 }

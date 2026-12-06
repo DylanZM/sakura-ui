@@ -5,6 +5,9 @@ import { AnimeCheckbox } from '@/components/checkbox'
 import { AnimeCodeBlock } from '@/components/codeblock'
 import { AnimeToggle } from '@/components/toggle'
 import { installCode } from './data'
+import { Reveal, RevealStagger } from './Reveal'
+import { revealItem } from './revealVariants'
+import { motion } from 'motion/react'
 
 const features = [
   {
@@ -49,17 +52,20 @@ export function FeatureGrid() {
   return (
     <section className="border-b-2 border-line">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:py-16">
+        <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-line pb-4">
           <div>
             <h2 className="manga-title text-3xl sm:text-4xl">Built like a manga panel</h2>
             <p className="jp mt-1 text-[11px] tracking-[0.24em] text-ink-soft">漫画の設計</p>
           </div>
         </div>
+        </Reveal>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <RevealStagger className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {features.map((feature) => (
-            <article
+            <motion.article
               key={feature.title}
+              variants={revealItem}
               className="panel flex items-start gap-3 p-4 transition-transform duration-200 hover:-translate-y-0.5"
             >
               <span className="grid size-10 shrink-0 place-items-center rounded-xl border-2 border-line bg-paper-2 shadow-manga-sm text-ink">
@@ -76,9 +82,9 @@ export function FeatureGrid() {
                   {feature.text}
                 </span>
               </span>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </RevealStagger>
       </div>
     </section>
   )
@@ -89,7 +95,8 @@ export function QuickStart() {
 
   return (
     <section className="border-b-2 border-line bg-paper-2/40">
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+      <Reveal>
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
         <div>
           <h2 className="manga-title text-3xl sm:text-4xl">Start in one panel</h2>
           <p className="jp mt-1 text-[11px] tracking-[0.24em] text-ink-soft">はじめよう</p>
@@ -122,7 +129,8 @@ export function QuickStart() {
         <div className="grid gap-3">
           <AnimeCodeBlock code={installCode} label="root.tsx" />
         </div>
-      </div>
+        </div>
+      </Reveal>
     </section>
   )
 }
@@ -130,7 +138,8 @@ export function QuickStart() {
 export function ThemeStrip() {
   return (
     <section className="border-b-2 border-line">
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:py-16">
+      <Reveal>
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:py-16">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-line pb-4">
           <div>
             <h2 className="manga-title text-3xl sm:text-4xl">Five accents, one ink</h2>
@@ -175,7 +184,8 @@ export function ThemeStrip() {
             </Link>
           </div>
         </div>
-      </div>
+        </div>
+      </Reveal>
     </section>
   )
 }
@@ -185,7 +195,8 @@ export function ClosingCta() {
 
   return (
     <section className="border-b-2 border-line">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-5 py-12 sm:py-14">
+      <Reveal>
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-5 py-12 sm:py-14">
         <div>
           <h2 className="manga-title text-3xl sm:text-4xl">Ready to ink your interface?</h2>
           <p className="jp mt-1 text-[11px] tracking-[0.24em] text-ink-soft">さあ、描こう</p>
@@ -203,6 +214,7 @@ export function ClosingCta() {
           </AnimeButton>
         </div>
       </div>
+      </Reveal>
     </section>
   )
 }
