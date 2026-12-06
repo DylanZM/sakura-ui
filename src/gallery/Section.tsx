@@ -105,22 +105,13 @@ export function Section({
             keepMounted
             className="flex flex-col gap-3"
           >
-            <div className="grid gap-3 lg:grid-cols-2">
-              <AnimeCodeBlock
-                code="npm install sakura-ui"
-                label="package"
-                language="bash"
-                showLanguage={false}
-                showLineNumbers={false}
-              />
-              <AnimeCodeBlock
-                code={`npx sakura-ui add ${id}`}
-                label="single component"
-                language="bash"
-                showLanguage={false}
-                showLineNumbers={false}
-              />
-            </div>
+            <AnimeCodeBlock
+              code={`npx sakura-ui add ${id}`}
+              label="single component"
+              language="bash"
+              showLanguage={false}
+              showLineNumbers={false}
+            />
             <AnimeCodeBlock
               code={importCode}
               label="your-file.tsx"
@@ -129,7 +120,7 @@ export function Section({
               showLineNumbers={false}
             />
             <p className="text-xs leading-snug text-ink-soft">
-              Installs the package, or copies this component and its helpers into{' '}
+              Copies this component and its helpers into{' '}
               <code className="font-mono font-bold text-ink">src/sakura-ui</code>. Import the
               stylesheet once in your app.
             </p>
@@ -148,11 +139,6 @@ export function Section({
               <ol className="mt-2 grid gap-2 text-xs leading-snug text-ink-soft sm:grid-cols-2">
                 <li>
                   <span className="mr-1 font-bold text-ink">01.</span>
-                  Install the package:{' '}
-                  <code className="font-mono font-bold text-ink">npm install sakura-ui</code>.
-                </li>
-                <li>
-                  <span className="mr-1 font-bold text-ink">02.</span>
                   Copy the file below and keep the internal helpers it imports.
                 </li>
               </ol>

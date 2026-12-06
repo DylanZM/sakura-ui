@@ -403,6 +403,16 @@ function GalleryInner() {
               that refuse to blend in.
             </p>
 
+            <div className="mt-4 max-w-xl">
+              <AnimeCodeBlock
+                code="npm install sakura-ui"
+                label="terminal"
+                language="bash"
+                showLanguage={false}
+                showLineNumbers={false}
+              />
+            </div>
+
             <div className="mt-8 flex flex-wrap gap-3">
               <AnimeButton size="lg" onClick={() => navigate('/components')}>
                 Browse components
@@ -440,12 +450,7 @@ function GalleryInner() {
           <HomeOverview />
           <FeatureGrid />
           <QuickStart />
-          <ThemeStrip
-            accent={accent}
-            onAccentChange={setAccent}
-            theme={theme}
-            onThemeChange={setTheme}
-          />
+          <ThemeStrip />
           <ClosingCta />
         </>
       ) : page === 'components' ? (
@@ -800,14 +805,6 @@ function GalleryInner() {
                     edit it like your own code.
                   </p>
                 </div>
-                <AnimeCodeBlock
-                  code="npx sakura-ui add button"
-                  label="terminal"
-                  language="bash"
-                  showLanguage={false}
-                  showLineNumbers={false}
-                  className="min-w-0"
-                />
               </div>
             </section>
             ) : null}

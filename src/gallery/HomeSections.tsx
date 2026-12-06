@@ -1,76 +1,47 @@
 import { Link, useNavigate } from 'react-router-dom'
+import { FiCode, FiDroplet, FiEye, FiPackage, FiStar, FiZap } from 'react-icons/fi'
 import { AnimeButton } from '@/components/button'
 import { AnimeCheckbox } from '@/components/checkbox'
 import { AnimeCodeBlock } from '@/components/codeblock'
 import { AnimeToggle } from '@/components/toggle'
 import { installCode } from './data'
-import { AccentPicker, ThemeToggle } from './ThemeControls'
-import type { Accent, Theme } from './theme'
 
 const features = [
   {
     title: 'Motion with intent',
     jp: '動き',
     text: 'Springs, squash and canvas ink answer every press, toggle and keystroke.',
-    icon: (
-      <path d="M4 15c3.5 0 3.5-6 7-6s3.5 6 7 6" />
-    ),
+    icon: <FiZap className="size-5" />,
   },
   {
     title: 'Accessible by default',
     jp: '使いやすさ',
     text: 'Keyboard paths, ARIA wiring and a real reduced-motion route ship with each control.',
-    icon: (
-      <>
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="M7 9h4M7 13h7M7 17h3" />
-      </>
-    ),
+    icon: <FiEye className="size-5" />,
   },
   {
     title: 'Five accents, two themes',
     jp: '色',
     text: 'Swap one token or use the presets. Paper and ink palettes keep the contrast honest.',
-    icon: (
-      <>
-        <circle cx="12" cy="12" r="8" />
-        <path d="M12 4v16M4 12h16" />
-      </>
-    ),
+    icon: <FiDroplet className="size-5" />,
   },
   {
     title: 'Typed end to end',
     jp: '型',
     text: 'Props, refs and variants are typed, so the editor knows the API before you do.',
-    icon: (
-      <>
-        <path d="M8 5 4 12l4 7M16 5l4 7-4 7" />
-        <path d="M13 4l-2 16" />
-      </>
-    ),
+    icon: <FiCode className="size-5" />,
   },
   {
     title: 'Canvas VFX',
     jp: '演出',
     text: 'Slashes, shards, dust and onomatopoeia draw on one canvas layer, not a pile of DOM nodes.',
-    icon: (
-      <>
-        <path d="M4 20 20 4" />
-        <path d="M7 4h4M4 7v4M17 20h4M20 17v-4" />
-      </>
-    ),
+    icon: <FiStar className="size-5" />,
   },
   {
     title: 'Package or copy',
     jp: '導入',
     text: 'Install the whole library, or pull a single component and its helpers with the CLI.',
-    icon: (
-      <>
-        <path d="M12 3v12" />
-        <path d="m7 10 5 5 5-5" />
-        <path d="M5 20h14" />
-      </>
-    ),
+    icon: <FiPackage className="size-5" />,
   },
 ]
 
@@ -95,19 +66,8 @@ export function FeatureGrid() {
               key={feature.title}
               className="panel flex items-start gap-3 p-4 transition-transform duration-200 hover:-translate-y-0.5"
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl border-2 border-line bg-paper-2 shadow-manga-sm">
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  className="size-5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2.2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  {feature.icon}
-                </svg>
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl border-2 border-line bg-paper-2 shadow-manga-sm text-ink">
+                {feature.icon}
               </span>
               <span className="min-w-0">
                 <span className="flex items-center gap-2">
@@ -164,22 +124,6 @@ export function QuickStart() {
         </div>
 
         <div className="grid gap-3">
-          <div className="grid gap-3 sm:grid-cols-2">
-            <AnimeCodeBlock
-              code="npm install sakura-ui"
-              label="terminal"
-              language="bash"
-              showLanguage={false}
-              showLineNumbers={false}
-            />
-            <AnimeCodeBlock
-              code="npx sakura-ui add button"
-              label="or one component"
-              language="bash"
-              showLanguage={false}
-              showLineNumbers={false}
-            />
-          </div>
           <AnimeCodeBlock code={installCode} label="root.tsx" />
         </div>
       </div>
@@ -187,17 +131,7 @@ export function QuickStart() {
   )
 }
 
-export function ThemeStrip({
-  accent,
-  onAccentChange,
-  theme,
-  onThemeChange,
-}: {
-  accent: Accent
-  onAccentChange: (accent: Accent) => void
-  theme: Theme
-  onThemeChange: (theme: Theme) => void
-}) {
+export function ThemeStrip() {
   return (
     <section className="border-b-2 border-line">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:py-16">
@@ -206,10 +140,7 @@ export function ThemeStrip({
             <h2 className="manga-title text-3xl sm:text-4xl">Five accents, one ink</h2>
             <p className="jp mt-1 text-[11px] tracking-[0.24em] text-ink-soft">色の切り替え</p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <AccentPicker accent={accent} onChange={onAccentChange} />
-            <ThemeToggle theme={theme} onChange={onThemeChange} />
-          </div>
+
         </div>
 
         <div className="mt-6 grid gap-3 lg:grid-cols-[1.1fr_0.9fr]">

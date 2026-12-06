@@ -152,14 +152,12 @@ function KatanaSlashOverlay() {
         />
       ))}
 
-      {/* Slash */}
-      <motion.line
-        x1={80}
-        y1={-4}
-        x2={-8}
-        y2={40}
+      {/* Slash (crescent, inspired by sakuga-vfx checkbox) */}
+      <motion.path
+        d="M 70 2 Q 36 18 2 34"
+        fill="none"
         stroke="url(#katana-slash)"
-        strokeWidth={2.6}
+        strokeWidth={6}
         strokeLinecap="round"
         filter="url(#katana-glow)"
         initial={{ pathLength: 0, opacity: 1 }}
@@ -167,6 +165,20 @@ function KatanaSlashOverlay() {
         transition={{
           pathLength: { duration: 0.2, delay: SLASH_DELAY, ease: [0.2, 0.8, 0.2, 1] },
           opacity: { duration: 0.28, delay: SLASH_DELAY, times: [0, 0.65, 1], ease: 'easeOut' },
+        }}
+      />
+      <motion.path
+        d="M 70 2 Q 36 18 2 34"
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth={2.2}
+        strokeLinecap="round"
+        opacity={0.9}
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: [0, 0.9, 0] }}
+        transition={{
+          pathLength: { duration: 0.2, delay: SLASH_DELAY, ease: [0.2, 0.8, 0.2, 1] },
+          opacity: { duration: 0.28, delay: SLASH_DELAY, times: [0, 0.4, 1], ease: 'easeOut' },
         }}
       />
 
