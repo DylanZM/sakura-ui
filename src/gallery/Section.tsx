@@ -90,7 +90,6 @@ export function Section({
           <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
             Installation
           </p>
-          <p className="text-[11px] text-ink-soft">Package or single component, plus manual copy</p>
         </div>
 
         <AnimeTabs defaultValue="command" effects={false} className="mt-3 gap-3">
@@ -119,11 +118,6 @@ export function Section({
               showLanguage={false}
               showLineNumbers={false}
             />
-            <p className="text-xs leading-snug text-ink-soft">
-              Copies this component and its helpers into{' '}
-              <code className="font-mono font-bold text-ink">src/sakura-ui</code>. Import the
-              stylesheet once in your app.
-            </p>
           </AnimeTabs.Content>
 
           <AnimeTabs.Content
@@ -151,7 +145,6 @@ export function Section({
       <div className="mt-8">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">Usage</p>
-          <p className="text-[11px] text-ink-soft">Import and compose</p>
         </div>
         <div className="mt-3">
           <AnimeCodeBlock code={code} label="usage.tsx" />

@@ -535,9 +535,6 @@ function GalleryInner() {
                   <h2 className="manga-title text-3xl">Components</h2>
                   <p className="jp text-[11px] tracking-[0.24em] text-ink-soft">コンポーネント</p>
                 </div>
-                <p className="max-w-sm text-sm leading-snug text-ink-soft">
-                  Six primitives, each with its own motion signature. Jump to any chapter below.
-                </p>
               </div>
 
               <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

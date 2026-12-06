@@ -54,10 +54,6 @@ export function FeatureGrid() {
             <h2 className="manga-title text-3xl sm:text-4xl">Built like a manga panel</h2>
             <p className="jp mt-1 text-[11px] tracking-[0.24em] text-ink-soft">漫画の設計</p>
           </div>
-          <p className="max-w-md text-sm leading-snug text-ink-soft">
-            The same spring language runs through every control: fast feedback, a clear state
-            change and one loud moment when the action deserves it.
-          </p>
         </div>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
