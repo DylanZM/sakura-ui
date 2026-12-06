@@ -9,5 +9,5 @@
     "rootDir": "./src"
   },
   "include": ["src"],
-  "exclude": ["src/gallery", "src/test", "src/main.tsx", "src/App.tsx"]
+  "exclude": ["src/gallery", "src/test", "src/main.tsx", "src/App.tsx", "src/lib.ts"]
 }

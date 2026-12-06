@@ -51,6 +51,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
+    "prepublishOnly": "npm run build:lib",
     "preview": "vite preview",
     "lint": "oxlint",
     "typecheck": "tsc -b",
@@ -85,7 +86,6 @@
     "tailwindcss": "^4.1.18",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
-    "vite-plugin-dts": "^4.5.4",
     "vitest": "^4.0.18"
   }
 }
