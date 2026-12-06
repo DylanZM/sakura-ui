@@ -4,6 +4,7 @@ export interface TabsContextValue {
   value: string
   setValue: (value: string) => void
   baseId: string
+  effects: boolean
 }
 
 export const TabsContext = createContext<TabsContextValue | null>(null)

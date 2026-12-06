@@ -24,6 +24,34 @@ bun add sakura-ui
 
 `react` and `react-dom` (18.3+ or 19) are peer dependencies.
 
+## One component at a time
+
+Prefer to own the source? The CLI copies a component and its shared helpers into your project:
+
+```bash
+npx sakura-ui add button
+npx sakura-ui add button toggle checkbox
+npx sakura-ui add button --dir src/components/sakura-ui
+```
+
+The default target is `src/sakura-ui`. Existing files are skipped unless you pass `--force`. The command also creates `index.css`, so import it once:
+
+```css
+@import './sakura-ui/index.css';
+```
+
+Copied components use `motion`, `clsx` and `tailwind-merge`. Install them if your app does not already have them:
+
+```bash
+npm install motion clsx tailwind-merge
+```
+
+List the available components with:
+
+```bash
+npx sakura-ui list
+```
+
 ## Setup
 
 Import the compiled styles once, then wrap the app with the providers:
@@ -61,7 +89,7 @@ export function Root() {
 | `AnimeToggle` | Spring-loaded switch with an ink splash. |
 | `AnimeCheckbox` | Hand-drawn tick, crystal shards and an indeterminate state. |
 | `AnimeInput` | Ink dust on every keystroke and a shake when it errors. |
-| `AnimeTabs` | Spring-sliding indicator with keyboard support. |
+| `AnimeTabs` | Spring-sliding indicator with keyboard support. Pass `effects={false}` for quiet tabs. |
 | `AnimeToast` | Notifications with a seal, life bar and pause on hover. |
 
 ```tsx
@@ -104,10 +132,12 @@ Built-in presets are available with a `data-accent` attribute on `<html>`:
 
 ```bash
 npm install
-npm run dev        # gallery
+npm run dev          # gallery
 npm run typecheck
 npm run lint
-npm run build:lib  # dist/ for publishing
+npm run build        # gallery build
+npm run build:lib    # dist/ for publishing
+npm run cli -- list  # run the local CLI
 ```
 
 ## License

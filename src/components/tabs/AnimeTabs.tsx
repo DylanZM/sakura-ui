@@ -8,6 +8,7 @@ export interface AnimeTabsProps {
   onValueChange?: (value: string) => void
   children: ReactNode
   className?: string
+  effects?: boolean
 }
 
 export function AnimeTabs({
@@ -16,6 +17,7 @@ export function AnimeTabs({
   onValueChange,
   children,
   className,
+  effects = true,
 }: AnimeTabsProps) {
   const [internal, setInternal] = useState(defaultValue)
   const isControlled = value !== undefined
@@ -28,7 +30,7 @@ export function AnimeTabs({
   }
 
   return (
-    <TabsContext.Provider value={{ value: current, setValue, baseId }}>
+    <TabsContext.Provider value={{ value: current, setValue, baseId, effects }}>
       <div className={cn('flex flex-col gap-4', className)}>{children}</div>
     </TabsContext.Provider>
   )

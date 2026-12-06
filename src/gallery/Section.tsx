@@ -90,10 +90,10 @@ export function Section({
           <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
             Installation
           </p>
-          <p className="text-[11px] text-ink-soft">Command or manual copy</p>
+          <p className="text-[11px] text-ink-soft">Package, single component or manual</p>
         </div>
 
-        <AnimeTabs defaultValue="command" className="mt-3 gap-3">
+        <AnimeTabs defaultValue="command" effects={false} className="mt-3 gap-3">
           <AnimeTabs.List label={`${title} installation`} className="shadow-none">
             <AnimeTabs.Trigger value="command">Command</AnimeTabs.Trigger>
             <AnimeTabs.Trigger value="manual">Manual</AnimeTabs.Trigger>
@@ -108,21 +108,30 @@ export function Section({
             <div className="grid gap-3 lg:grid-cols-2">
               <AnimeCodeBlock
                 code="npm install sakura-ui"
-                label="terminal"
+                label="package"
                 language="bash"
                 showLanguage={false}
                 showLineNumbers={false}
               />
               <AnimeCodeBlock
-                code={importCode}
-                label="your-file.tsx"
-                language="tsx"
+                code={`npx sakura-ui add ${id}`}
+                label="single component"
+                language="bash"
                 showLanguage={false}
                 showLineNumbers={false}
               />
             </div>
+            <AnimeCodeBlock
+              code={importCode}
+              label="your-file.tsx"
+              language="tsx"
+              showLanguage={false}
+              showLineNumbers={false}
+            />
             <p className="text-xs leading-snug text-ink-soft">
-              Installs the package. Then import the component and the stylesheet once in your app.
+              Installs the package, or copies this component and its helpers into{' '}
+              <code className="font-mono font-bold text-ink">src/sakura-ui</code>. Import the
+              stylesheet once in your app.
             </p>
           </AnimeTabs.Content>
 

@@ -30,6 +30,10 @@
   ],
   "files": [
     "dist",
+    "bin",
+    "src/components",
+    "src/lib",
+    "src/styles",
     "README.md",
     "LICENSE"
   ],
@@ -54,6 +58,7 @@
     "prepublishOnly": "npm run build:lib",
     "preview": "vite preview",
     "lint": "oxlint",
+    "cli": "node bin/sakura-ui.mjs",
     "typecheck": "tsc -b",
     "test": "vitest",
     "test:run": "vitest run",
@@ -88,5 +93,8 @@
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^4.0.18"
+  },
+  "bin": {
+    "sakura-ui": "./bin/sakura-ui.mjs"
   }
 }

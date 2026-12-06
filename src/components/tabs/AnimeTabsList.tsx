@@ -11,7 +11,7 @@ export interface AnimeTabsListProps {
 }
 
 export function AnimeTabsList({ label, children, className }: AnimeTabsListProps) {
-  const { value, setValue } = useTabsContext()
+  const { value, setValue, effects } = useTabsContext()
   const listRef = useRef<HTMLDivElement>(null)
   const fx = useFx()
 
@@ -37,7 +37,7 @@ export function AnimeTabsList({ label, children, className }: AnimeTabsListProps
     const nextValue = next.dataset.value
     if (nextValue && nextValue !== value) {
       setValue(nextValue)
-      spawnTabFx(fx, next)
+      if (effects) spawnTabFx(fx, next)
     }
   }
 

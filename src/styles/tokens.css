@@ -81,6 +81,10 @@
   --accent-ink: #16151a;
 }
 
+[data-accent] {
+  --accent-soft: color-mix(in srgb, var(--accent) 32%, var(--panel));
+}
+
 [data-theme='ink'][data-accent='sakura'],
 [data-theme='ink'][data-accent='beni'],
 [data-theme='ink'][data-accent='indigo'],

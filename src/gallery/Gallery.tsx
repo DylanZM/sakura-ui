@@ -11,109 +11,13 @@ import { useReducedMotionControl } from '@/lib/reduced-motion'
 import { AnimeCodeBlock } from '@/components/codeblock'
 import { GithubIcon } from './icons'
 import { Section } from './Section'
+import { AccentPicker, ThemeToggle } from './ThemeControls'
+import { ClosingCta, FeatureGrid, QuickStart, ThemeStrip } from './HomeSections'
+import { ThemesPage } from './ThemesPage'
+import { ExamplesPage } from './ExamplesPage'
+import { ChangelogPage } from './ChangelogPage'
 import { components, installCode, navSections, sectionIds, type ComponentMeta } from './data'
-
-type Theme = 'paper' | 'ink'
-type Accent = 'sakura' | 'beni' | 'indigo' | 'lavender' | 'gold'
-
-const accents: { name: Accent; label: string }[] = [
-  { name: 'sakura', label: 'Sakura' },
-  { name: 'beni', label: 'Beni' },
-  { name: 'indigo', label: 'Indigo' },
-  { name: 'lavender', label: 'Lavender' },
-  { name: 'gold', label: 'Gold' },
-]
-
-const isAccent = (value: string | null): value is Accent =>
-  accents.some((accent) => accent.name === value)
-
-function ThemeToggle({ theme, onChange }: { theme: Theme; onChange: (theme: Theme) => void }) {
-    const sun = (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-      <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
-      <path strokeLinecap="round" d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6" />
-    </svg>
-  )
-  const moon = (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
-    </svg>
-  )
-
-  const options = [
-    { value: 'paper' as const, label: 'Tema claro', icon: sun },
-    { value: 'ink' as const, label: 'Tema oscuro', icon: moon },
-  ]
-
-  return (
-    <div
-      role="group"
-      aria-label="Color theme"
-      className="flex items-center gap-1 rounded-xl border-2 border-line bg-panel p-1 shadow-manga-sm"
-    >
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          aria-label={option.label}
-          aria-pressed={theme === option.value}
-          title={option.label}
-          onClick={() => onChange(option.value)}
-          className={cn(
-            'grid size-7 place-items-center rounded-md transition-colors',
-            theme === option.value
-              ? 'bg-accent text-accent-ink'
-              : 'text-ink-soft hover:text-ink',
-          )}
-        >
-          <span className="grid size-4 place-items-center [&_svg]:size-4">{option.icon}</span>
-        </button>
-      ))}
-    </div>
-  )
-}
-
-function AccentPicker({
-  accent,
-  onChange,
-  className,
-}: {
-  accent: Accent
-  onChange: (accent: Accent) => void
-  className?: string
-}) {
-  return (
-    <div
-      role="group"
-      aria-label="Accent color"
-      className={cn(
-        'flex items-center gap-1 rounded-xl border-2 border-line bg-panel p-1 shadow-manga-sm',
-        className,
-      )}
-    >
-      {accents.map((option) => (
-        <button
-          key={option.name}
-          type="button"
-          title={option.label}
-          aria-label={`${option.label} accent`}
-          aria-pressed={accent === option.name}
-          onClick={() => onChange(option.name)}
-          className="grid size-7 place-items-center rounded-full transition-transform hover:scale-105"
-        >
-          <span
-            aria-hidden="true"
-            className={cn(
-              'size-4 rounded-full border border-line/50 transition-shadow',
-              accent === option.name && 'ring-2 ring-line ring-offset-2 ring-offset-panel',
-            )}
-            style={{ background: `var(--accent-${option.name})` }}
-          />
-        </button>
-      ))}
-    </div>
-  )
-}
+import { isAccent, type Accent, type Theme } from './theme'
 
 function HeroPanel() {
   return (
@@ -261,10 +165,20 @@ export function Gallery() {
   const [email, setEmail] = useState('')
   const [emailError, setEmailError] = useState<string>()
   const [tab, setTab] = useState('home')
+  const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
-  const page = location.pathname.startsWith('/components') ? 'components' : 'home'
-  const componentSlug = page === 'components' ? location.pathname.split('/')[2] : undefined
+  const pathname = location.pathname
+  const page = pathname.startsWith('/components')
+    ? 'components'
+    : pathname === '/themes'
+      ? 'themes'
+      : pathname === '/examples'
+        ? 'examples'
+        : pathname === '/changelog'
+          ? 'changelog'
+          : 'home'
+  const componentSlug = page === 'components' ? pathname.split('/')[2] : undefined
   const active = componentSlug && sectionIds.includes(componentSlug) ? componentSlug : 'components'
   const { reduced, setOverride } = useReducedMotionControl()
   const { toast } = useAnimeToast()
@@ -309,11 +223,14 @@ export function Gallery() {
     })
 
     return () => window.cancelAnimationFrame(frame)
-  }, [componentSlug, location.pathname])
+  }, [componentSlug, pathname])
 
   const isKnownPath =
-    location.pathname === '/' ||
-    location.pathname === '/components' ||
+    pathname === '/' ||
+    pathname === '/components' ||
+    pathname === '/themes' ||
+    pathname === '/examples' ||
+    pathname === '/changelog' ||
     (page === 'components' && componentSlug !== undefined && sectionIds.includes(componentSlug))
 
   const linkClass = (id: string) =>
@@ -328,6 +245,23 @@ export function Gallery() {
     return <Navigate to={page === 'components' ? '/components' : '/'} replace />
   }
 
+  const navItems = [
+    { label: 'Home', to: '/', current: page === 'home' },
+    {
+      label: 'Components',
+      to: '/components',
+      current: page === 'components' && componentSlug !== 'get-started',
+    },
+    { label: 'Themes', to: '/themes', current: page === 'themes' },
+    { label: 'Examples', to: '/examples', current: page === 'examples' },
+    { label: 'Changelog', to: '/changelog', current: page === 'changelog' },
+    {
+      label: 'Docs',
+      to: '/components/get-started',
+      current: pathname === '/components/get-started',
+    },
+  ]
+
   return (
     <div id="top">
       <header className="sticky top-0 z-50 border-b-2 border-line bg-paper/90 backdrop-blur">
@@ -335,12 +269,12 @@ export function Gallery() {
           <Link
             to="/"
             aria-label="Sakura UI home"
-            className="flex items-center gap-2.5 text-left"
+            className="flex shrink-0 items-center gap-2.5 text-left"
           >
             <span className="jp grid size-9 place-items-center rounded-lg border-2 border-line bg-accent text-lg font-black text-accent-ink shadow-manga-sm">
               桜
             </span>
-            <span className="leading-none">
+            <span className="leading-none whitespace-nowrap">
               <span className="manga-title block text-lg">Sakura UI</span>
               <span className="jp block text-[9px] tracking-[0.3em] text-ink-soft">
                 サクラ・ユーアイ
@@ -348,11 +282,8 @@ export function Gallery() {
             </span>
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-            {[
-              { label: 'Home', to: '/', current: page === 'home' },
-              { label: 'Components', to: '/components', current: page === 'components' },
-            ].map((item) => (
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+            {navItems.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
@@ -400,12 +331,71 @@ export function Gallery() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub repository"
-              className="grid size-9 place-items-center rounded-xl border-2 border-line bg-panel text-ink shadow-manga-sm transition-colors hover:bg-accent hover:text-accent-ink"
+              className="hidden size-9 place-items-center rounded-xl border-2 border-line bg-panel text-ink shadow-manga-sm transition-colors hover:bg-accent hover:text-accent-ink sm:grid"
             >
               <GithubIcon className="size-4" />
             </a>
+            <button
+              type="button"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((open) => !open)}
+              className="grid size-9 place-items-center rounded-xl border-2 border-line bg-panel text-ink shadow-manga-sm transition-colors hover:bg-accent hover:text-accent-ink lg:hidden"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="size-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.4}
+                strokeLinecap="round"
+              >
+                {menuOpen ? (
+                  <path d="M6 6l12 12M18 6 6 18" />
+                ) : (
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                )}
+              </svg>
+            </button>
           </div>
         </div>
+
+        {menuOpen ? (
+          <nav
+            aria-label="Mobile"
+            className="border-t-2 border-line bg-paper px-5 py-3 lg:hidden"
+          >
+            <div className="grid grid-cols-2 gap-2">
+              {navItems.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  aria-current={item.current ? 'page' : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className={cn(
+                    'rounded-lg border-2 px-3 py-2 text-sm font-semibold transition-colors',
+                    item.current
+                      ? 'border-line bg-accent text-accent-ink'
+                      : 'border-line bg-panel text-ink-soft hover:text-ink',
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <a
+                href="https://github.com/DylanZM/sakura-ui"
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center gap-2 rounded-lg border-2 border-line bg-panel px-3 py-2 text-sm font-semibold text-ink-soft hover:text-ink"
+              >
+                <GithubIcon className="size-4" />
+                GitHub
+              </a>
+            </div>
+          </nav>
+        ) : null}
       </header>
 
       {page === 'home' ? (
@@ -473,8 +463,17 @@ export function Gallery() {
         </div>
       </section>
           <HomeOverview />
+          <FeatureGrid />
+          <QuickStart />
+          <ThemeStrip
+            accent={accent}
+            onAccentChange={setAccent}
+            theme={theme}
+            onThemeChange={setTheme}
+          />
+          <ClosingCta />
         </>
-      ) : (
+      ) : page === 'components' ? (
       <div className="mx-auto max-w-7xl px-5 lg:grid lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-10">
         <aside className="hidden lg:block">
           <div className="sticky top-24 py-12">
@@ -816,12 +815,37 @@ export function Gallery() {
                 </div>
                 <AnimeCodeBlock code={installCode} label="root.tsx" />
               </div>
+
+              <div className="mt-4 grid gap-3 rounded-2xl border-2 border-line bg-paper-2/50 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
+                <div>
+                  <p className="text-sm font-bold">Only need one component?</p>
+                  <p className="mt-1 text-xs leading-snug text-ink-soft">
+                    The CLI copies the source and its helpers into{' '}
+                    <code className="font-mono font-bold text-ink">src/sakura-ui</code>, so you can
+                    edit it like your own code.
+                  </p>
+                </div>
+                <AnimeCodeBlock
+                  code="npx sakura-ui add button"
+                  label="terminal"
+                  language="bash"
+                  showLanguage={false}
+                  showLineNumbers={false}
+                  className="min-w-0"
+                />
+              </div>
             </section>
             ) : null}
 
           </div>
         </main>
       </div>
+      ) : page === 'themes' ? (
+        <ThemesPage key={accent} accent={accent} theme={theme} />
+      ) : page === 'examples' ? (
+        <ExamplesPage />
+      ) : (
+        <ChangelogPage />
       )}
 
       <footer className="border-t-2 border-line">
@@ -834,6 +858,23 @@ export function Gallery() {
               Sakura UI · <span className="jp text-ink-soft">桜の下で</span>
             </span>
           </div>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-bold text-ink-soft">
+            <Link to="/components" className="hover:text-accent">
+              Components
+            </Link>
+            <Link to="/themes" className="hover:text-accent">
+              Themes
+            </Link>
+            <Link to="/examples" className="hover:text-accent">
+              Examples
+            </Link>
+            <Link to="/changelog" className="hover:text-accent">
+              Changelog
+            </Link>
+            <Link to="/components/get-started" className="hover:text-accent">
+              Setup
+            </Link>
+          </nav>
           <p className="jp text-xs text-ink-soft">アニメ・漫画スタイル</p>
           <button
             type="button"

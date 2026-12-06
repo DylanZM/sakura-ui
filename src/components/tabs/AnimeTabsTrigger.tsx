@@ -18,7 +18,7 @@ export function AnimeTabsTrigger({
   disabled = false,
   className,
 }: AnimeTabsTriggerProps) {
-  const { value, setValue, baseId } = useTabsContext()
+  const { value, setValue, baseId, effects } = useTabsContext()
   const ref = useRef<HTMLButtonElement>(null)
   const fx = useFx()
   const active = value === tabValue
@@ -37,7 +37,7 @@ export function AnimeTabsTrigger({
       onClick={() => {
         if (disabled || active) return
         setValue(tabValue)
-        spawnTabFx(fx, ref.current)
+        if (effects) spawnTabFx(fx, ref.current)
       }}
       className={cn(
         'relative shrink-0 rounded-lg text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40',
