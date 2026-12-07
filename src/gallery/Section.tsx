@@ -70,7 +70,7 @@ export function Section({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="manga-title text-2xl sm:text-3xl">{title}</h2>
-            <span className="jp rounded-full border-2 border-line bg-panel px-2 py-0.5 text-[10px] font-bold tracking-[0.18em]">
+            <span className="jp text-[10px] font-bold tracking-[0.18em] text-ink-soft">
               {jp}
             </span>
             <span className="rounded-full bg-ink px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-paper">

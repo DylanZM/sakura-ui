@@ -116,7 +116,7 @@ function HomeOverview() {
               <span className="min-w-0 flex-1">
                 <span className="flex items-center justify-between gap-2">
                   <span className="text-sm font-bold">{component.name}</span>
-                  <span className="jp rounded-full border-2 border-line bg-paper-2 px-2 py-0.5 text-[9px] font-bold tracking-wider">
+                  <span className="jp text-[9px] font-bold tracking-wider text-ink-soft">
                     {component.jp}
                   </span>
                 </span>
@@ -582,7 +582,7 @@ function GalleryInner() {
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center justify-between gap-2">
                         <span className="text-sm font-bold">{component.name}</span>
-                        <span className="jp rounded-full border-2 border-line bg-paper-2 px-2 py-0.5 text-[9px] font-bold tracking-wider">
+                        <span className="jp text-[9px] font-bold tracking-wider text-ink-soft">
                           {component.jp}
                         </span>
                       </span>
