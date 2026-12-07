@@ -106,6 +106,6 @@
     "vitest": "^4.0.18"
   },
   "bin": {
-    "sakura-ui": "./bin/sakura-ui.mjs"
+    "sakura-ui": "bin/sakura-ui.mjs"
   }
 }
