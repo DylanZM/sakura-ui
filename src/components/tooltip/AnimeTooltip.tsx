@@ -45,11 +45,15 @@ export const AnimeTooltipContent = forwardRef<HTMLDivElement, AnimeTooltipConten
           ref={ref}
           sideOffset={8}
           className={cn(
-            'anime-tooltip-content z-[var(--z-tooltip)] max-w-xs rounded-lg border-2 border-white/15 bg-code px-2.5 py-1.5 text-xs font-semibold leading-snug text-code-ink shadow-manga-sm',
+            'anime-tooltip-content relative z-[var(--z-tooltip)] max-w-xs rounded-lg border-2 border-white/15 bg-code px-2.5 py-1.5 text-xs font-semibold leading-snug text-code-ink shadow-manga-sm',
             className,
           )}
           {...props}
         >
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-2 top-0 h-0.5 rounded-full bg-accent/70"
+          />
           {children}
           {showArrow ? <Tooltip.Arrow className="fill-code" width={10} height={5} /> : null}
         </Tooltip.Content>

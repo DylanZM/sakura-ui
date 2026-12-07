@@ -67,7 +67,7 @@ export const AnimeRadioGroupItem = forwardRef<
     <RadioGroup.Item
       ref={ref}
       className={cn(
-        'group flex w-full items-start gap-3 rounded-xl border-2 border-line bg-panel p-3.5 text-left text-sm shadow-manga-sm outline-none transition-colors data-[state=checked]:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
+        'anime-radio-item group relative flex w-full items-start gap-3 overflow-hidden rounded-xl border-2 border-line bg-panel p-3.5 text-left text-sm shadow-manga-sm outline-none transition-colors data-[state=checked]:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
         className,
       )}
       {...props}
@@ -89,7 +89,7 @@ export const AnimeRadioGroupItem = forwardRef<
           />
         </RadioGroup.Indicator>
       </span>
-      <span className="min-w-0 flex-1">{children}</span>
+      <span className="relative z-10 min-w-0 flex-1">{children}</span>
     </RadioGroup.Item>
   )
 })

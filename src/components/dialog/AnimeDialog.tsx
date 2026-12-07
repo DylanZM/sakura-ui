@@ -78,9 +78,19 @@ export const AnimeDialogContent = forwardRef<HTMLDivElement, AnimeDialogContentP
           )}
           {...props}
         >
-          {title ? <Dialog.Title className="manga-title text-2xl">{title}</Dialog.Title> : null}
+          <span
+            aria-hidden="true"
+            className="anime-stamp pointer-events-none absolute inset-x-0 top-0 h-1.5 rounded-t-2xl bg-accent"
+          />
+          <span
+            aria-hidden="true"
+            className="anime-dialog-lines halftone pointer-events-none absolute inset-0 rounded-2xl"
+          />
+          {title ? (
+            <Dialog.Title className="anime-title-in manga-title text-2xl">{title}</Dialog.Title>
+          ) : null}
           {description ? (
-            <Dialog.Description className="mt-1.5 text-sm leading-snug text-ink-soft">
+            <Dialog.Description className="anime-title-in mt-1.5 text-sm leading-snug text-ink-soft">
               {description}
             </Dialog.Description>
           ) : null}
@@ -106,7 +116,13 @@ export const AnimeDialogTitle = forwardRef<
   HTMLHeadingElement,
   ComponentPropsWithoutRef<typeof Dialog.Title>
 >(function AnimeDialogTitle({ className, ...props }, ref) {
-  return <Dialog.Title ref={ref} className={cn('manga-title text-2xl', className)} {...props} />
+  return (
+    <Dialog.Title
+      ref={ref}
+      className={cn('anime-title-in manga-title text-2xl', className)}
+      {...props}
+    />
+  )
 })
 
 export const AnimeDialogDescription = forwardRef<
@@ -116,7 +132,7 @@ export const AnimeDialogDescription = forwardRef<
   return (
     <Dialog.Description
       ref={ref}
-      className={cn('mt-1.5 text-sm leading-snug text-ink-soft', className)}
+      className={cn('anime-title-in mt-1.5 text-sm leading-snug text-ink-soft', className)}
       {...props}
     />
   )

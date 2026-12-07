@@ -1,4 +1,5 @@
 import * as Select from '@radix-ui/react-select'
+import { motion } from 'motion/react'
 import {
   forwardRef,
   type ComponentPropsWithoutRef,
@@ -6,6 +7,7 @@ import {
 } from 'react'
 import { cn } from '@/lib/cn'
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from '@/lib/icons'
+import { useReducedMotion } from '@/lib/reduced-motion'
 
 export type AnimeSelectProps = ComponentPropsWithoutRef<typeof Select.Root>
 
@@ -24,7 +26,7 @@ export const AnimeSelectTrigger = forwardRef<HTMLButtonElement, AnimeSelectTrigg
       <Select.Trigger
         ref={ref}
         className={cn(
-          'group inline-flex h-11 w-full items-center justify-between gap-3 rounded-xl border-2 border-line bg-panel px-3.5 text-left text-sm font-semibold text-ink shadow-manga-sm outline-none transition-[background-color,border-color,box-shadow] hover:bg-paper-2/50 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 data-[state=open]:bg-paper-2/50',
+          'group inline-flex h-11 w-full items-center justify-between gap-3 rounded-xl border-2 border-line bg-panel px-3.5 text-left text-sm font-semibold text-ink shadow-manga-sm outline-none transition-[background-color,border-color,box-shadow] hover:bg-paper-2/50 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 data-[state=open]:border-accent data-[state=open]:bg-paper-2/50 data-[state=open]:shadow-manga',
           className,
         )}
         {...props}
@@ -79,18 +81,31 @@ export const AnimeSelectItem = forwardRef<
   HTMLDivElement,
   ComponentPropsWithoutRef<typeof Select.Item>
 >(function AnimeSelectItem({ className, children, ...props }, ref) {
+  const reduced = useReducedMotion()
+
   return (
     <Select.Item
       ref={ref}
       className={cn(
-        'relative flex cursor-pointer select-none items-center gap-2 rounded-lg py-2 pl-3 pr-9 text-sm font-semibold text-ink outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-40 data-[highlighted]:bg-accent data-[highlighted]:text-accent-ink',
+        'anime-select-item relative flex cursor-pointer select-none items-center gap-2 rounded-lg py-2 pl-3 pr-9 text-sm font-semibold text-ink outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-40 data-[highlighted]:bg-accent data-[highlighted]:text-accent-ink',
         className,
       )}
       {...props}
     >
       <Select.ItemText>{children}</Select.ItemText>
       <Select.ItemIndicator className="absolute right-2.5">
-        <CheckIcon className="size-4" />
+        <motion.span
+          initial={reduced ? false : { opacity: 0, scale: 0.4, rotate: -20 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          transition={
+            reduced
+              ? { duration: 0 }
+              : { type: 'spring', stiffness: 620, damping: 26, mass: 0.5 }
+          }
+          className="block"
+        >
+          <CheckIcon className="size-4" />
+        </motion.span>
       </Select.ItemIndicator>
     </Select.Item>
   )
