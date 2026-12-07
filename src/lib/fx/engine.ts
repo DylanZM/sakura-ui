@@ -33,24 +33,6 @@ const easeOutBack = (t: number) => {
   return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2)
 }
 
-function starPath(
-  ctx: CanvasRenderingContext2D,
-  spikes: number,
-  outer: number,
-  inner: number,
-) {
-  ctx.beginPath()
-  for (let i = 0; i < spikes * 2; i += 1) {
-    const radius = i % 2 === 0 ? outer : inner
-    const angle = (i / (spikes * 2)) * TAU - Math.PI / 2
-    const x = Math.cos(angle) * radius
-    const y = Math.sin(angle) * radius
-    if (i === 0) ctx.moveTo(x, y)
-    else ctx.lineTo(x, y)
-  }
-  ctx.closePath()
-}
-
 export class FXEngine {
   private canvas: HTMLCanvasElement | null = null
   private ctx: CanvasRenderingContext2D | null = null
@@ -483,13 +465,6 @@ export class FXEngine {
       case 'sfx': {
         const pop = easeOutBack(Math.min(1, progress * 3.4))
         ctx.scale(pop, pop)
-        ctx.fillStyle = particle.paper
-        ctx.strokeStyle = particle.ink
-        ctx.lineWidth = 3
-        starPath(ctx, 12, particle.size * 2.15, particle.size * 1.16)
-        ctx.fill()
-        ctx.stroke()
-
         const text = particle.text ?? ''
         ctx.font = `900 ${particle.size}px ${JP_FONT}`
         ctx.textAlign = 'center'

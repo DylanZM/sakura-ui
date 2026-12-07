@@ -9,6 +9,7 @@ import {
 import { motion } from 'motion/react'
 import { cn } from '@/lib/cn'
 import { useFx, type FxTone } from '@/lib/fx'
+import { useReducedMotion } from '@/lib/reduced-motion'
 import { useSquash } from '@/lib/motion/useSquash'
 
 export type AnimeButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
@@ -121,8 +122,10 @@ export const AnimeButton = forwardRef<HTMLButtonElement, AnimeButtonProps>(funct
 ) {
   const localRef = useRef<HTMLButtonElement>(null)
   const [pressed, setPressed] = useState(false)
+  const [impact, setImpact] = useState(false)
   const { scaleX, scaleY, y, press, release } = useSquash()
   const fx = useFx()
+  const reduced = useReducedMotion()
 
   useImperativeHandle(ref, () => localRef.current as HTMLButtonElement, [])
 
@@ -180,7 +183,7 @@ export const AnimeButton = forwardRef<HTMLButtonElement, AnimeButtonProps>(funct
       aria-busy={loading || undefined}
       data-variant={variant}
       data-state={success ? 'success' : loading ? 'loading' : undefined}
-      style={{ ...style, scaleX, scaleY, y }}
+      style={{ ...style, scaleX, scaleY, y, filter: impact ? 'invert(1)' : undefined }}
       className={cn(
         'relative inline-flex select-none items-center justify-center rounded-xl border-2 border-line font-semibold tracking-tight transition-[background-color,filter,box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent',
         sizeClasses[size],
@@ -223,6 +226,10 @@ export const AnimeButton = forwardRef<HTMLButtonElement, AnimeButtonProps>(funct
       onClick={(event) => {
         onClick?.(event)
         if (event.defaultPrevented || isDisabled) return
+        if (!reduced) {
+          setImpact(true)
+          window.setTimeout(() => setImpact(false), 48)
+        }
         celebrate()
       }}
     >

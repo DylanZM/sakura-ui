@@ -83,7 +83,7 @@ export const AnimeRadioGroupItem = forwardRef<
             transition={
               reduced
                 ? { duration: 0 }
-                : { type: 'spring', stiffness: 620, damping: 28, mass: 0.6 }
+                : { type: 'spring', stiffness: 660, damping: 24, mass: 0.6 }
             }
             className="size-2.5 rounded-full bg-accent"
           />

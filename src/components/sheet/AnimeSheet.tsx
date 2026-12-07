@@ -74,7 +74,7 @@ export const AnimeSheetContent = forwardRef<HTMLDivElement, AnimeSheetContentPro
           ref={ref}
           data-side={side}
           className={cn(
-            'anime-sheet-content fixed z-[var(--z-sheet)] overflow-y-auto border-2 border-line bg-panel p-5 text-ink shadow-manga-lg focus:outline-none sm:p-6',
+            'anime-sheet-content no-scrollbar fixed z-[var(--z-sheet)] overflow-y-auto border-2 border-line bg-panel p-5 text-ink shadow-manga-lg focus:outline-none sm:p-6',
             showClose && 'pr-14 sm:pr-16',
             sideClasses[side],
             className,

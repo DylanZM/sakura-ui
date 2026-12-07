@@ -8,9 +8,9 @@ interface SquashOptions {
 }
 
 export function useSquash({
-  pressX = 1.06,
-  pressY = 0.9,
-  pressShift = 2,
+  pressX = 1.13,
+  pressY = 0.885,
+  pressShift = 3,
 }: SquashOptions = {}) {
   const scaleXSource = useMotionValue(1)
   const scaleYSource = useMotionValue(1)

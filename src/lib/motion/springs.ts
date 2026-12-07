@@ -1,8 +1,8 @@
 export const springs = {
-  press: { stiffness: 460, damping: 15, mass: 0.7 },
-  shift: { stiffness: 700, damping: 32, mass: 0.6 },
-  knob: { stiffness: 500, damping: 26, mass: 0.7 },
-  tab: { stiffness: 420, damping: 30, mass: 0.7 },
-  toast: { stiffness: 380, damping: 24, mass: 0.8 },
-  pop: { stiffness: 520, damping: 18, mass: 0.7 },
+  press: { stiffness: 520, damping: 12, mass: 0.65 },
+  shift: { stiffness: 760, damping: 28, mass: 0.55 },
+  knob: { stiffness: 560, damping: 22, mass: 0.65 },
+  tab: { stiffness: 460, damping: 26, mass: 0.65 },
+  toast: { stiffness: 420, damping: 22, mass: 0.75 },
+  pop: { stiffness: 560, damping: 16, mass: 0.65 },
 } as const

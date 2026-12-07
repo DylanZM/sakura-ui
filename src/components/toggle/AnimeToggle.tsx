@@ -82,7 +82,7 @@ export function AnimeToggle({
     ? { x: isOn ? travel : 0 }
     : {
         x: isOn ? travel : 0,
-        scaleX: [1, 1.36, 1],
+        scaleX: [1, 1.28, 1],
         scaleY: [1, 0.78, 1],
       }
 
@@ -131,7 +131,7 @@ export function AnimeToggle({
               reduced
                 ? { duration: 0 }
                 : {
-                    x: { type: 'spring', stiffness: 500, damping: 26, mass: 0.7 },
+                    x: { type: 'spring', stiffness: 560, damping: 22, mass: 0.65 },
                     scaleX: { duration: 0.34, times: [0, 0.4, 1], ease: 'easeOut' },
                     scaleY: { duration: 0.34, times: [0, 0.4, 1], ease: 'easeOut' },
                   }

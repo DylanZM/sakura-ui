@@ -71,7 +71,7 @@ export const AnimeDialogContent = forwardRef<HTMLDivElement, AnimeDialogContentP
           ref={ref}
           data-size={size}
           className={cn(
-            'anime-dialog-content fixed left-1/2 top-1/2 z-[var(--z-dialog)] max-h-[min(85vh,42rem)] w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border-2 border-line bg-panel p-5 text-ink shadow-manga-lg focus:outline-none sm:p-6',
+            'anime-dialog-content no-scrollbar fixed left-1/2 top-1/2 z-[var(--z-dialog)] max-h-[min(85vh,42rem)] w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border-2 border-line bg-panel p-5 text-ink shadow-manga-lg focus:outline-none sm:p-6',
             showClose && 'pr-14 sm:pr-16',
             sizes[size],
             className,

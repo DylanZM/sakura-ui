@@ -51,7 +51,7 @@ export function AnimeTabsTrigger({
           layoutId={`${baseId}-indicator`}
           aria-hidden="true"
           className="absolute inset-0 rounded-lg border-2 border-line bg-accent"
-          transition={{ type: 'spring', stiffness: 420, damping: 30, mass: 0.7 }}
+          transition={{ type: 'spring', stiffness: 460, damping: 26, mass: 0.65 }}
         />
       ) : null}
       <span className="relative z-10 flex items-center justify-center gap-1.5 px-4 py-2">

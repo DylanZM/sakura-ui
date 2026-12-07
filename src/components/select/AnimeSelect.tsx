@@ -100,7 +100,7 @@ export const AnimeSelectItem = forwardRef<
           transition={
             reduced
               ? { duration: 0 }
-              : { type: 'spring', stiffness: 620, damping: 26, mass: 0.5 }
+              : { type: 'spring', stiffness: 660, damping: 22, mass: 0.5 }
           }
           className="block"
         >
