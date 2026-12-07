@@ -1,0 +1,1 @@
+export { AnimeAvatar, type AnimeAvatarProps, type AnimeAvatarSize } from './AnimeAvatar'

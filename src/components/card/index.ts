@@ -1,0 +1,1 @@
+export { AnimeCard, type AnimeCardProps, type AnimeCardVariant } from './AnimeCard'
