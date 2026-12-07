@@ -14,8 +14,8 @@ export interface ComponentMeta {
 export const components: ComponentMeta[] = [
   {
     id: 'button',
-    importCode: `import { AnimeButton } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimeButton } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/button/AnimeButton.tsx',
     sourceFiles: ['../components/button/AnimeButton.tsx'],
     index: '01',
@@ -35,8 +35,8 @@ import 'sakura-ui/style.css'`,
   },
   {
     id: 'toggle',
-    importCode: `import { AnimeToggle } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimeToggle } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/toggle/AnimeToggle.tsx',
     sourceFiles: ['../components/toggle/AnimeToggle.tsx'],
     index: '02',
@@ -63,8 +63,8 @@ import 'sakura-ui/style.css'`,
   },
   {
     id: 'checkbox',
-    importCode: `import { AnimeCheckbox } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimeCheckbox } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/checkbox/AnimeCheckbox.tsx',
     sourceFiles: ['../components/checkbox/AnimeCheckbox.tsx'],
     index: '03',
@@ -91,8 +91,8 @@ import 'sakura-ui/style.css'`,
   },
   {
     id: 'input',
-    importCode: `import { AnimeInput } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimeInput } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/input/AnimeInput.tsx',
     sourceFiles: ['../components/input/AnimeInput.tsx'],
     index: '04',
@@ -124,8 +124,8 @@ import 'sakura-ui/style.css'`,
   },
   {
     id: 'tabs',
-    importCode: `import { AnimeTabs } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimeTabs } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/tabs/*.tsx',
     sourceFiles: [
       '../components/tabs/AnimeTabs.tsx',
@@ -159,8 +159,8 @@ import 'sakura-ui/style.css'`,
   },
   {
     id: 'toast',
-    importCode: `import { AnimeToastProvider, useAnimeToast } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimeToastProvider, useAnimeToast } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/toast/*.tsx',
     sourceFiles: [
       '../components/toast/AnimeToastProvider.tsx',
@@ -202,8 +202,8 @@ import 'sakura-ui/style.css'`,
   },
   {
     id: 'dialog',
-    importCode: `import { AnimeDialog } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimeDialog } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/dialog/AnimeDialog.tsx',
     sourceFiles: ['../components/dialog/AnimeDialog.tsx', '../lib/icons.tsx'],
     index: '07',
@@ -240,8 +240,8 @@ import 'sakura-ui/style.css'`,
   },
   {
     id: 'sheet',
-    importCode: `import { AnimeSheet } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimeSheet } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/sheet/AnimeSheet.tsx',
     sourceFiles: ['../components/sheet/AnimeSheet.tsx', '../lib/icons.tsx'],
     index: '08',
@@ -278,8 +278,8 @@ import 'sakura-ui/style.css'`,
   },
   {
     id: 'select',
-    importCode: `import { AnimeSelect } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimeSelect } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/select/AnimeSelect.tsx',
     sourceFiles: ['../components/select/AnimeSelect.tsx', '../lib/icons.tsx'],
     index: '09',
@@ -310,8 +310,8 @@ import 'sakura-ui/style.css'`,
   },
   {
     id: 'radio-group',
-    importCode: `import { AnimeRadioGroup } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimeRadioGroup } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/radio-group/AnimeRadioGroup.tsx',
     sourceFiles: ['../components/radio-group/AnimeRadioGroup.tsx'],
     index: '10',
@@ -348,8 +348,8 @@ import 'sakura-ui/style.css'`,
   },
   {
     id: 'tooltip',
-    importCode: `import { AnimeTooltip } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimeTooltip } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/tooltip/AnimeTooltip.tsx',
     sourceFiles: ['../components/tooltip/AnimeTooltip.tsx'],
     index: '11',
@@ -371,8 +371,8 @@ import 'sakura-ui/style.css'`,
   },
   {
     id: 'popover',
-    importCode: `import { AnimePopover } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimePopover } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/popover/AnimePopover.tsx',
     sourceFiles: ['../components/popover/AnimePopover.tsx'],
     index: '12',
@@ -401,8 +401,8 @@ import 'sakura-ui/style.css'`,
   },
   {
     id: 'accordion',
-    importCode: `import { AnimeAccordion } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimeAccordion } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/accordion/AnimeAccordion.tsx',
     sourceFiles: ['../components/accordion/AnimeAccordion.tsx'],
     index: '13',
@@ -428,8 +428,8 @@ import 'sakura-ui/style.css'`,
   },
   {
     id: 'avatar',
-    importCode: `import { AnimeAvatar } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimeAvatar } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/avatar/AnimeAvatar.tsx',
     sourceFiles: ['../components/avatar/AnimeAvatar.tsx'],
     index: '14',
@@ -442,8 +442,8 @@ import 'sakura-ui/style.css'`,
   },
   {
     id: 'card',
-    importCode: `import { AnimeCard } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimeCard } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/card/AnimeCard.tsx',
     sourceFiles: ['../components/card/AnimeCard.tsx'],
     index: '15',
@@ -457,8 +457,8 @@ import 'sakura-ui/style.css'`,
   },
   {
     id: 'slider',
-    importCode: `import { AnimeSlider } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimeSlider } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/slider/AnimeSlider.tsx',
     sourceFiles: ['../components/slider/AnimeSlider.tsx'],
     index: '16',
@@ -486,8 +486,8 @@ import 'sakura-ui/style.css'`,
   },
   {
     id: 'progress',
-    importCode: `import { AnimeProgress } from 'sakura-ui'
-import 'sakura-ui/style.css'`,
+    importCode: `import { AnimeProgress } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
     sourceFile: 'src/components/progress/AnimeProgress.tsx',
     sourceFiles: ['../components/progress/AnimeProgress.tsx'],
     index: '17',
@@ -521,8 +521,8 @@ export const installCode = `import {
   FxProvider,
   ReducedMotionProvider,
   ThemeProvider,
-} from 'sakura-ui'
-import 'sakura-ui/style.css'
+} from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'
 
 export function Root() {
   return (

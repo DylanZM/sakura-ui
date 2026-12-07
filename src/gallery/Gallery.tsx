@@ -544,15 +544,15 @@ function GalleryInner() {
 
             <div className="mt-4 max-w-xl">
               <AnimeCodeBlock
-                code="npm install sakura-ui"
+                code="npm install @dylanzm/sakura-ui"
                 language="bash"
                 showLanguage={false}
                 showLineNumbers={false}
                 packageManagers={[
-                  { name: 'npm', command: 'npm install sakura-ui' },
-                  { name: 'pnpm', command: 'pnpm add sakura-ui' },
-                  { name: 'yarn', command: 'yarn add sakura-ui' },
-                  { name: 'bun', command: 'bun add sakura-ui' },
+                  { name: 'npm', command: 'npm install @dylanzm/sakura-ui' },
+                  { name: 'pnpm', command: 'pnpm add @dylanzm/sakura-ui' },
+                  { name: 'yarn', command: 'yarn add @dylanzm/sakura-ui' },
+                  { name: 'bun', command: 'bun add @dylanzm/sakura-ui' },
                 ]}
               />
             </div>

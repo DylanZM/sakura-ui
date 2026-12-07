@@ -5,7 +5,7 @@ Manga-flavored React components with springs, ink and Japanese onomatopoeia. Squ
 ## Install
 
 ```bash
-npm install sakura-ui
+npm install @dylanzm/sakura-ui
 ```
 
 `react` and `react-dom` (18.3+ or 19) are peer dependencies.
@@ -20,8 +20,8 @@ import {
   FxProvider,
   ReducedMotionProvider,
   ThemeProvider,
-} from 'sakura-ui'
-import 'sakura-ui/style.css'
+} from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'
 
 export function Root() {
   return (
@@ -64,9 +64,10 @@ export function Root() {
 | `AnimePopover` | Floating panel for contextual actions and short forms. |
 | `AnimeSlider` | Spring thumb with ink speed lines and a シューッ on release. |
 | `AnimeProgress` | Hatched bar or ring that carves forward with chips and a ゴリゴリ. |
+| `AnimeCodeBlock` | Terminal-styled code panel with a copy button and a カチッ. |
 
 ```tsx
-import { AnimeButton, AnimeInput, AnimeToggle } from 'sakura-ui'
+import { AnimeButton, AnimeInput, AnimeToggle } from '@dylanzm/sakura-ui'
 
 <AnimeButton onClick={save}>Confirm</AnimeButton>
 
@@ -101,9 +102,9 @@ Built-in presets: `sakura`, `beni`, `indigo`, `lavender`, `gold`. Switch them wi
 Prefer to own the source? The CLI copies a component and its helpers into your project:
 
 ```bash
-npx sakura-ui add button
-npx sakura-ui add button toggle checkbox
-npx sakura-ui add button --dir src/components/sakura-ui
+npx @dylanzm/sakura-ui add button
+npx @dylanzm/sakura-ui add button toggle checkbox
+npx @dylanzm/sakura-ui add button --dir src/components/sakura-ui
 ```
 
 Default target is `src/sakura-ui`. Existing files are skipped unless you pass `--force`. The command also creates `index.css`:
@@ -112,10 +113,10 @@ Default target is `src/sakura-ui`. Existing files are skipped unless you pass `-
 @import './sakura-ui/index.css';
 ```
 
-Copied components use `motion`, `clsx` and `tailwind-merge`:
+Copied components need these runtime dependencies:
 
 ```bash
-npm install motion clsx tailwind-merge
+npm install motion clsx tailwind-merge lucide lucide-react morphicons
 ```
 
 The composition components also use Radix primitives:
@@ -124,10 +125,20 @@ The composition components also use Radix primitives:
 npm install @radix-ui/react-dialog @radix-ui/react-select @radix-ui/react-radio-group @radix-ui/react-tooltip @radix-ui/react-popover
 ```
 
+Copied components use Tailwind utility classes, so the project needs Tailwind and must scan the copied folder. For Tailwind v4, add a `@source` for the target directory in your global CSS:
+
+```css
+@import 'tailwindcss';
+@import './sakura-ui/index.css';
+@source './sakura-ui';
+```
+
+Without that, the components render unstyled.
+
 List available components:
 
 ```bash
-npx sakura-ui list
+npx @dylanzm/sakura-ui list
 ```
 
 ## Figma kit

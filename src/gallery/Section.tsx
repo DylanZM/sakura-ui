@@ -105,15 +105,15 @@ export function Section({
             className="flex flex-col gap-3"
           >
             <AnimeCodeBlock
-              code={`npx sakura-ui add ${id}`}
+              code={`npx @dylanzm/sakura-ui add ${id}`}
               language="bash"
               showLanguage={false}
               showLineNumbers={false}
               packageManagers={[
-                { name: 'npm', command: `npx sakura-ui add ${id}` },
-                { name: 'pnpm', command: `pnpm dlx sakura-ui add ${id}` },
-                { name: 'yarn', command: `yarn dlx sakura-ui add ${id}` },
-                { name: 'bun', command: `bunx sakura-ui add ${id}` },
+                { name: 'npm', command: `npx @dylanzm/sakura-ui add ${id}` },
+                { name: 'pnpm', command: `pnpm dlx @dylanzm/sakura-ui add ${id}` },
+                { name: 'yarn', command: `yarn dlx @dylanzm/sakura-ui add ${id}` },
+                { name: 'bun', command: `bunx @dylanzm/sakura-ui add ${id}` },
               ]}
             />
             <AnimeCodeBlock

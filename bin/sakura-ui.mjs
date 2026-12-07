@@ -24,6 +24,7 @@ const registry = {
   popover: 'Popover',
   slider: 'Slider',
   progress: 'Progress',
+  codeblock: 'CodeBlock',
 }
 
 const componentIds = Object.keys(registry)
@@ -31,16 +32,16 @@ const componentIds = Object.keys(registry)
 const help = `Sakura UI CLI
 
 Usage:
-  npx sakura-ui add <component...> [--dir src/sakura-ui] [--force]
-  npx sakura-ui list
-  npx sakura-ui --help
+  npx @dylanzm/sakura-ui add <component...> [--dir src/sakura-ui] [--force]
+  npx @dylanzm/sakura-ui list
+  npx @dylanzm/sakura-ui --help
 
 Components:
   ${componentIds.join(', ')}
 
 Examples:
-  npx sakura-ui add button
-  npx sakura-ui add button toggle checkbox --dir src/components/sakura-ui
+  npx @dylanzm/sakura-ui add button
+  npx @dylanzm/sakura-ui add button toggle checkbox --dir src/components/sakura-ui
 `
 
 const exists = async (path) => {
@@ -172,16 +173,20 @@ const add = async (ids, options) => {
 
   console.log(`Added ${added.join(', ')} to ${relative(process.cwd(), target)}.`)
   console.log('')
-  console.log('Add this to your global CSS:')
+  console.log('Add this to your global CSS (path relative to your global CSS file):')
   console.log("  @import './sakura-ui/index.css';")
   console.log('')
-  console.log('Install the peer dependencies if you do not have them:')
-  console.log('  npm install motion clsx tailwind-merge')
+  console.log('Install the runtime dependencies if you do not have them:')
+  console.log('  npm install motion clsx tailwind-merge lucide lucide-react morphicons')
   console.log('')
   console.log('Composition components also use Radix primitives:')
   console.log(
     '  npm install @radix-ui/react-dialog @radix-ui/react-select @radix-ui/react-radio-group @radix-ui/react-tooltip @radix-ui/react-popover',
   )
+  console.log('')
+  console.log('Tailwind is required: copied components use Tailwind utilities.')
+  console.log('Make sure your Tailwind CSS scans the copied folder, for example:')
+  console.log(`  @source '${options.dir}';`)
 }
 
 const list = () => {
@@ -190,7 +195,7 @@ const list = () => {
     console.log(`  ${id.padEnd(10)} ${name}`)
   }
   console.log('')
-  console.log('Add one with: npx sakura-ui add button')
+  console.log('Add one with: npx @dylanzm/sakura-ui add button')
 }
 
 const { options, rest } = parseArgs(process.argv.slice(2))
@@ -203,7 +208,7 @@ if (options.help || !command) {
   list()
 } else if (command === 'add') {
   if (ids.length === 0) {
-    console.error('Pick at least one component. Run `npx sakura-ui list` to see them.')
+    console.error('Pick at least one component. Run `npx @dylanzm/sakura-ui list` to see them.')
     process.exitCode = 1
   } else {
     await add(ids, options)
