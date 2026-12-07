@@ -6,6 +6,8 @@ import { AnimeButton } from '@/components/button'
 import { AnimeCard } from '@/components/card'
 import { AnimeCheckbox } from '@/components/checkbox'
 import { AnimeInput } from '@/components/input'
+import { AnimeSlider } from '@/components/slider'
+import { AnimeProgress } from '@/components/progress'
 import { AnimeTabs } from '@/components/tabs'
 import { AnimeToggle } from '@/components/toggle'
 import { useAnimeToast } from '@/components/toast'
@@ -29,7 +31,6 @@ import {
   SheetExample,
   TooltipExample,
 } from './CompositionExamples'
-import { ChangelogPage } from './ChangelogPage'
 import { components, installCode, navSections, sectionIds, type ComponentMeta } from './data'
 import { ThemeProvider, useTheme } from '@/lib/theme'
 
@@ -177,15 +178,83 @@ function TabsExample() {
 
       <AnimeTabs.Content value="home">
         <div className="panel p-4 text-sm">
-          Welcome to the village. Everything is ready for the mission.
+          The main workspace view. Switch tabs with the arrow keys.
         </div>
       </AnimeTabs.Content>
       <AnimeTabs.Content value="profile">
         <div className="panel p-4 text-sm">
-          Your character: level 42, chakra at max.
+          Display name, email and notification settings.
         </div>
       </AnimeTabs.Content>
     </AnimeTabs>
+  )
+}
+
+function SliderExample() {
+  const [volume, setVolume] = useState(64)
+  const [zoom, setZoom] = useState(30)
+
+  return (
+    <div className="flex flex-col gap-6">
+      <AnimeSlider
+        label="Volume"
+        value={volume}
+        onValueChange={setVolume}
+        showValue
+        hint="Drag or use the arrow keys to adjust."
+      />
+      <AnimeSlider
+        label="Zoom"
+        size="sm"
+        value={zoom}
+        onValueChange={setZoom}
+        showValue
+        formatValue={(value) => `${value}%`}
+      />
+      <AnimeSlider label="Locked" defaultValue={40} disabled showValue />
+    </div>
+  )
+}
+
+function ProgressExample() {
+  const [progress, setProgress] = useState(18)
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setProgress((value) => (value >= 100 ? 0 : Math.min(100, value + 9)))
+    }, 900)
+    return () => window.clearInterval(id)
+  }, [])
+
+  return (
+    <div className="flex flex-col gap-5">
+      <AnimeProgress
+        label="Upload progress"
+        value={progress}
+        hint="Processing your files in the background."
+      />
+      <div className="flex flex-col gap-3">
+        <AnimeProgress label="Storage" value={72} tone="sakura" size="sm" showValue={false} />
+        <AnimeProgress label="Syncing" indeterminate tone="gold" size="sm" />
+      </div>
+      <div className="flex flex-wrap items-center gap-6">
+        <AnimeProgress
+          variant="circular"
+          label="Storage"
+          value={progress}
+          tone="sakura"
+          size="md"
+        />
+        <AnimeProgress
+          variant="circular"
+          label="Syncing"
+          indeterminate
+          tone="gold"
+          size="sm"
+        />
+        <AnimeProgress variant="circular" label="Complete" value={72} size="lg" />
+      </div>
+    </div>
   )
 }
 
@@ -208,9 +277,7 @@ function GalleryInner() {
       ? 'themes'
       : pathname === '/examples'
         ? 'examples'
-        : pathname === '/changelog'
-          ? 'changelog'
-          : 'home'
+        : 'home'
   const componentSlug = page === 'components' ? pathname.split('/')[2] : undefined
   const active = componentSlug && sectionIds.includes(componentSlug) ? componentSlug : 'components'
   const { reduced, setOverride } = useReducedMotionControl()
@@ -232,6 +299,8 @@ function GalleryInner() {
     accordionMeta,
     avatarMeta,
     cardMeta,
+    sliderMeta,
+    progressMeta,
   ] = components
 
   const save = () => {
@@ -264,7 +333,6 @@ function GalleryInner() {
     pathname === '/components' ||
     pathname === '/themes' ||
     pathname === '/examples' ||
-    pathname === '/changelog' ||
     (page === 'components' && componentSlug !== undefined && sectionIds.includes(componentSlug))
 
   const linkClass = (id: string) =>
@@ -288,7 +356,6 @@ function GalleryInner() {
     },
     { label: 'Themes', to: '/themes', current: page === 'themes' },
     { label: 'Examples', to: '/examples', current: page === 'examples' },
-    { label: 'Changelog', to: '/changelog', current: page === 'changelog' },
     {
       label: 'Docs',
       to: '/components/get-started',
@@ -672,7 +739,7 @@ function GalleryInner() {
               <div className="flex flex-col gap-5">
                 <AnimeToggle
                   label="Notifications"
-                  description="Alerts when something explodes"
+                  description="Get notified about new activity"
                   checked={notifications}
                   onCheckedChange={setNotifications}
                 />
@@ -695,7 +762,7 @@ function GalleryInner() {
                 />
                 <AnimeCheckbox
                   label="I accept the terms"
-                  description="And the explosions that come with them"
+                  description="You can change this at any time"
                   checked={terms}
                   onCheckedChange={setTerms}
                 />
@@ -711,7 +778,7 @@ function GalleryInner() {
             {componentSlug === 'input' ? (
             <ComponentSection meta={inputMeta}>
               <div className="flex flex-col gap-5">
-                <AnimeInput label="Name" placeholder="Type something..." hint="Fearless." />
+                <AnimeInput label="Name" placeholder="Type something..." hint="Shown on your profile." />
                 <AnimeInput
                   label="Email"
                   type="email"
@@ -723,7 +790,7 @@ function GalleryInner() {
                     setEmailError(undefined)
                   }}
                   onBlur={() => {
-                    if (!email.includes('@')) setEmailError('Missing the @, friend')
+                    if (!email.includes('@')) setEmailError('Enter a valid email address')
                   }}
                 />
                 <AnimeInput label="Password" type="password" size="sm" placeholder="••••••" />
@@ -744,8 +811,8 @@ function GalleryInner() {
                   variant="secondary"
                   onClick={() =>
                     toast({
-                      title: 'Mission complete!',
-                      description: 'You earned 120 XP and a rare sword.',
+                      title: 'Changes saved',
+                      description: 'Your profile is up to date.',
                       tone: 'accent',
                     })
                   }
@@ -756,8 +823,8 @@ function GalleryInner() {
                   variant="danger"
                   onClick={() =>
                     toast({
-                      title: 'Not enough chakra',
-                      description: 'Wait a few seconds before trying again.',
+                      title: 'Request failed',
+                      description: 'Check your connection and try again.',
                       tone: 'beni',
                     })
                   }
@@ -768,21 +835,21 @@ function GalleryInner() {
                   variant="ghost"
                   onClick={() =>
                     toast({
-                      title: 'New rank',
-                      description: "You've been promoted to Jonin of the Leaf.",
+                      title: 'Plan upgraded',
+                      description: "You're now on the Team plan.",
                       tone: 'gold',
                       icon: '★',
                     })
                   }
                 >
-                  Rank
+                  Upgrade
                 </AnimeButton>
                 <AnimeButton
                   variant="ghost"
                   onClick={() =>
                     toast({
-                      title: "Hokage's message",
-                      description: "The village trusts you. Don't mess it up.",
+                      title: 'Workspace update',
+                      description: 'The new dashboard is live for everyone.',
                       tone: 'lavender',
                     })
                   }
@@ -835,13 +902,13 @@ function GalleryInner() {
                 <AnimeAccordion.Item value="one">
                   <AnimeAccordion.Trigger>First panel</AnimeAccordion.Trigger>
                   <AnimeAccordion.Content>
-                    Spring-loaded details live here.
+                    Each panel opens and closes with a spring animation.
                   </AnimeAccordion.Content>
                 </AnimeAccordion.Item>
                 <AnimeAccordion.Item value="two">
                   <AnimeAccordion.Trigger>Second panel</AnimeAccordion.Trigger>
                   <AnimeAccordion.Content>
-                    Another panel with a manga border.
+                    Open one item at a time, or allow several.
                   </AnimeAccordion.Content>
                 </AnimeAccordion.Item>
               </AnimeAccordion>
@@ -862,13 +929,25 @@ function GalleryInner() {
             {componentSlug === 'card' ? (
             <ComponentSection meta={cardMeta}>
               <div className="grid gap-4 sm:grid-cols-2">
-                <AnimeCard title="Mission notes" description="Keep the page in view." interactive>
-                  Cross before the bell. Keep the scroll dry.
+                <AnimeCard title="Release notes" description="What changed in this version." interactive>
+                  Version 0.2 adds sliders and progress indicators.
                 </AnimeCard>
-                <AnimeCard title="Rank up" variant="accent">
-                  You earned 120 XP and a rare sword.
+                <AnimeCard title="Usage this month" variant="accent">
+                  You've used 62% of your monthly limit.
                 </AnimeCard>
               </div>
+            </ComponentSection>
+            ) : null}
+
+            {componentSlug === 'slider' ? (
+            <ComponentSection meta={sliderMeta}>
+              <SliderExample />
+            </ComponentSection>
+            ) : null}
+
+            {componentSlug === 'progress' ? (
+            <ComponentSection meta={progressMeta}>
+              <ProgressExample />
             </ComponentSection>
             ) : null}
 
@@ -952,10 +1031,8 @@ function GalleryInner() {
       </div>
       ) : page === 'themes' ? (
         <ThemesPage key={accent} accent={accent} theme={theme} />
-      ) : page === 'examples' ? (
-        <ExamplesPage />
       ) : (
-        <ChangelogPage />
+        <ExamplesPage />
       )}
 
       <footer className="border-t-2 border-line">
@@ -977,9 +1054,6 @@ function GalleryInner() {
             </Link>
             <Link to="/examples" className="hover:text-accent">
               Examples
-            </Link>
-            <Link to="/changelog" className="hover:text-accent">
-              Changelog
             </Link>
             <Link to="/components/get-started" className="hover:text-accent">
               Setup

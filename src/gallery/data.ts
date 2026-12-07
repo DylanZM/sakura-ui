@@ -51,7 +51,7 @@ import 'sakura-ui/style.css'`,
     <>
       <AnimeToggle
         label="Notifications"
-        description="Alerts when something explodes"
+        description="Get notified about new activity"
         checked={on}
         onCheckedChange={setOn}
       />
@@ -79,7 +79,7 @@ import 'sakura-ui/style.css'`,
     <>
       <AnimeCheckbox
         label="I accept the terms"
-        description="And the explosions that come with them"
+        description="You can change this at any time"
         checked={ok}
         onCheckedChange={setOk}
       />
@@ -116,7 +116,7 @@ import 'sakura-ui/style.css'`,
         setError(undefined)
       }}
       onBlur={() => {
-        if (!email.includes('@')) setError('Missing the @, friend')
+        if (!email.includes('@')) setError('Enter a valid email address')
       }}
     />
   )
@@ -150,10 +150,10 @@ import 'sakura-ui/style.css'`,
   </AnimeTabs.List>
 
   <AnimeTabs.Content value="home">
-    <div className="panel p-4">Welcome to the village.</div>
+    <div className="panel p-4">The main workspace view.</div>
   </AnimeTabs.Content>
   <AnimeTabs.Content value="profile">
-    <div className="panel p-4">Level 42, chakra at max.</div>
+    <div className="panel p-4">Display name, email and notification settings.</div>
   </AnimeTabs.Content>
 </AnimeTabs>`,
   },
@@ -182,8 +182,8 @@ import 'sakura-ui/style.css'`,
       <AnimeButton
         onClick={() =>
           toast({
-            title: 'Mission complete!',
-            description: 'You earned 120 XP.',
+            title: 'Changes saved',
+            description: 'Your profile is up to date.',
             tone: 'sakura',
           })
         }
@@ -192,7 +192,7 @@ import 'sakura-ui/style.css'`,
       </AnimeButton>
       <AnimeButton onClick={() => toast('Quick message')}>Quick</AnimeButton>
       <AnimeButton
-        onClick={() => toast({ title: 'Not enough chakra', tone: 'beni' })}
+        onClick={() => toast({ title: 'Request failed', tone: 'beni' })}
       >
         Error
       </AnimeButton>
@@ -221,16 +221,16 @@ import 'sakura-ui/style.css'`,
         <AnimeButton>Open dialog</AnimeButton>
       </AnimeDialog.Trigger>
       <AnimeDialog.Content
-        title="Abort the mission?"
-        description="The bridge scroll will be lost."
+        title="Discard changes?"
+        description="Unsaved edits will be lost when you close this dialog."
         size="sm"
       >
         <div className="flex justify-end gap-2">
           <AnimeDialog.Close asChild>
-            <AnimeButton variant="secondary" size="sm">Stay</AnimeButton>
+            <AnimeButton variant="secondary" size="sm">Keep editing</AnimeButton>
           </AnimeDialog.Close>
           <AnimeDialog.Close asChild>
-            <AnimeButton variant="danger" size="sm">Abort</AnimeButton>
+            <AnimeButton variant="danger" size="sm">Discard</AnimeButton>
           </AnimeDialog.Close>
         </div>
       </AnimeDialog.Content>
@@ -260,11 +260,11 @@ import 'sakura-ui/style.css'`,
       </AnimeSheet.Trigger>
       <AnimeSheet.Content
         side="right"
-        title="Mission notes"
+        title="Project notes"
         description="Keep the page in view while you edit."
       >
         <div className="panel-flat p-4 text-sm">
-          Cross before the bell. Keep the scroll dry.
+          Review the open issues and finish the onboarding checklist.
         </div>
         <div className="mt-4 flex justify-end">
           <AnimeSheet.Close asChild>
@@ -289,20 +289,20 @@ import 'sakura-ui/style.css'`,
     description:
       'A keyboard-friendly select with an ink trigger and a compact popup.',
     code: `export function SelectExample() {
-  const [rank, setRank] = useState('chunin')
+  const [plan, setPlan] = useState('team')
 
   return (
-    <AnimeSelect value={rank} onValueChange={setRank}>
-      <AnimeSelect.Trigger placeholder="Choose a rank" />
+    <AnimeSelect value={plan} onValueChange={setPlan}>
+      <AnimeSelect.Trigger placeholder="Choose a plan" />
       <AnimeSelect.Content>
         <AnimeSelect.Group>
-          <AnimeSelect.Label>Village registry</AnimeSelect.Label>
-          <AnimeSelect.Item value="genin">Genin</AnimeSelect.Item>
-          <AnimeSelect.Item value="chunin">Chunin</AnimeSelect.Item>
-          <AnimeSelect.Item value="jonin">Jonin</AnimeSelect.Item>
+          <AnimeSelect.Label>Plans</AnimeSelect.Label>
+          <AnimeSelect.Item value="starter">Starter</AnimeSelect.Item>
+          <AnimeSelect.Item value="team">Team</AnimeSelect.Item>
+          <AnimeSelect.Item value="business">Business</AnimeSelect.Item>
         </AnimeSelect.Group>
         <AnimeSelect.Separator />
-        <AnimeSelect.Item value="hokage">Hokage</AnimeSelect.Item>
+        <AnimeSelect.Item value="enterprise">Enterprise</AnimeSelect.Item>
       </AnimeSelect.Content>
     </AnimeSelect>
   )
@@ -327,19 +327,19 @@ import 'sakura-ui/style.css'`,
     <AnimeRadioGroup
       value={pace}
       onValueChange={setPace}
-      label="Mission tempo"
-      description="How much risk should the squad take?"
+      label="Release cadence"
+      description="How often should updates ship?"
     >
       <AnimeRadioGroup.Item value="quiet">
-        <span className="block font-bold">Quiet infiltration</span>
+        <span className="block font-bold">Weekly</span>
         <span className="mt-0.5 block text-xs text-ink-soft">
-          Slow and almost invisible.
+          Small, predictable releases every Friday.
         </span>
       </AnimeRadioGroup.Item>
       <AnimeRadioGroup.Item value="balanced">
-        <span className="block font-bold">Balanced run</span>
+        <span className="block font-bold">Every two weeks</span>
         <span className="mt-0.5 block text-xs text-ink-soft">
-          A little noise, a lot of progress.
+          More scope per release with a short review window.
         </span>
       </AnimeRadioGroup.Item>
     </AnimeRadioGroup>
@@ -415,13 +415,13 @@ import 'sakura-ui/style.css'`,
   <AnimeAccordion.Item value="one">
     <AnimeAccordion.Trigger>First panel</AnimeAccordion.Trigger>
     <AnimeAccordion.Content>
-      Spring-loaded details live here.
+      Each panel opens and closes with a spring animation.
     </AnimeAccordion.Content>
   </AnimeAccordion.Item>
   <AnimeAccordion.Item value="two">
     <AnimeAccordion.Trigger>Second panel</AnimeAccordion.Trigger>
     <AnimeAccordion.Content>
-      Another panel with a manga border.
+      Open one item at a time, or allow several.
     </AnimeAccordion.Content>
   </AnimeAccordion.Item>
 </AnimeAccordion>`,
@@ -451,9 +451,63 @@ import 'sakura-ui/style.css'`,
     jp: 'カード',
     tag: 'Surface',
     description: 'A manga panel surface with a hover lift and an accent stamp.',
-    code: `<AnimeCard title="Mission notes" description="Keep the page in view." interactive>
-  Cross before the bell. Keep the scroll dry.
+    code: `<AnimeCard title="Release notes" description="What changed in this version." interactive>
+  Version 0.2 adds sliders and progress indicators.
 </AnimeCard>`,
+  },
+  {
+    id: 'slider',
+    importCode: `import { AnimeSlider } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/slider/AnimeSlider.tsx',
+    sourceFiles: ['../components/slider/AnimeSlider.tsx'],
+    index: '16',
+    name: 'Slider',
+    jp: 'スライダー',
+    tag: 'Form',
+    description: 'A spring thumb that leaves ink speed lines and a シューッ on release.',
+    code: `export function SliderExample() {
+  const [volume, setVolume] = useState(64)
+
+  return (
+    <>
+      <AnimeSlider
+        label="Volume"
+        value={volume}
+        onValueChange={setVolume}
+        showValue
+        hint="Drag or use the arrow keys to adjust."
+      />
+      <AnimeSlider label="Zoom" size="sm" defaultValue={30} showValue />
+      <AnimeSlider label="Locked" defaultValue={40} disabled showValue />
+    </>
+  )
+}`,
+  },
+  {
+    id: 'progress',
+    importCode: `import { AnimeProgress } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/progress/AnimeProgress.tsx',
+    sourceFiles: ['../components/progress/AnimeProgress.tsx'],
+    index: '17',
+    name: 'Progress',
+    jp: 'プログレス',
+    tag: 'Feedback',
+    description: 'A hatched bar or ring that carves forward with chips and a ゴリゴリ.',
+    code: `export function ProgressExample() {
+  const [value, setValue] = useState(35)
+
+  return (
+    <>
+      <AnimeProgress label="Upload progress" value={value} hint="Processing your files." />
+      <AnimeProgress label="Storage" value={72} tone="sakura" size="sm" />
+      <AnimeProgress label="Syncing" indeterminate tone="gold" size="sm" />
+      <AnimeProgress variant="circular" label="Storage" value={72} tone="sakura" />
+      <AnimeProgress variant="circular" label="Syncing" indeterminate size="sm" />
+    </>
+  )
+}`,
   },
 ]
 

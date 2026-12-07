@@ -62,6 +62,8 @@ export function Root() {
 | `AnimeRadioGroup` | Card-like radio choices with a spring-loaded dot. |
 | `AnimeTooltip` | Small ink hint for hover, focus and touch. |
 | `AnimePopover` | Floating panel for contextual actions and short forms. |
+| `AnimeSlider` | Spring thumb with ink speed lines and a シューッ on release. |
+| `AnimeProgress` | Hatched bar or ring that carves forward with chips and a ゴリゴリ. |
 
 ```tsx
 import { AnimeButton, AnimeInput, AnimeToggle } from 'sakura-ui'

@@ -509,13 +509,11 @@
 .anime-card[data-interactive='true'] {
   transition:
     translate 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    scale 220ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 220ms ease;
 }
 
 .anime-card[data-interactive='true']:hover {
   translate: 0 -4px;
-  scale: 1.01;
   box-shadow: var(--shadow-manga-lg);
 }
 
@@ -610,6 +608,50 @@
   }
   to {
     scale: 1;
+  }
+}
+
+@keyframes anime-slider-shimmer {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.42;
+  }
+  82% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.anime-slider-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--paper) 62%, transparent) 50%,
+    transparent 100%
+  );
+  animation: anime-slider-shimmer 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.anime-slider-track:not([data-dragging='true']) .anime-slider-fill {
+  transition: width 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anime-slider-fill::after {
+    animation: none;
+  }
+  .anime-slider-track:not([data-dragging='true']) .anime-slider-fill {
+    transition: none;
   }
 }
 

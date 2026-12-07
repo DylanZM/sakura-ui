@@ -10,7 +10,7 @@ import { revealItem } from './revealVariants'
 import { motion } from 'motion/react'
 
 export function ExamplesPage() {
-  const [tab, setTab] = useState('briefing')
+  const [tab, setTab] = useState('overview')
   const [email, setEmail] = useState('')
   const [error, setError] = useState<string>()
   const [remember, setRemember] = useState(true)
@@ -25,8 +25,8 @@ export function ExamplesPage() {
     }
     setError(undefined)
     toast({
-      title: 'Welcome back',
-      description: 'Your scroll is ready. The mission board is open.',
+      title: 'Signed in',
+      description: 'Your dashboard is ready.',
       tone: 'accent',
     })
   }
@@ -48,56 +48,55 @@ export function ExamplesPage() {
         <motion.article variants={revealItem} className="panel p-5 sm:p-6">
           <div className="flex items-start justify-between gap-3 border-b-2 border-line pb-3">
             <div>
-              <h2 className="manga-title text-2xl">Mission briefing</h2>
-              <p className="jp text-[10px] tracking-[0.2em] text-ink-soft">任務</p>
+              <h2 className="manga-title text-2xl">Sprint overview</h2>
+              <p className="jp text-[10px] tracking-[0.2em] text-ink-soft">計画</p>
             </div>
             <span className="rounded-full border-2 border-line bg-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-              A-rank
+              On track
             </span>
           </div>
 
           <AnimeTabs value={tab} onValueChange={setTab} className="mt-4">
-            <AnimeTabs.List label="Briefing sections">
-              <AnimeTabs.Trigger value="briefing">Briefing</AnimeTabs.Trigger>
+            <AnimeTabs.List label="Overview sections">
+              <AnimeTabs.Trigger value="overview">Overview</AnimeTabs.Trigger>
               <AnimeTabs.Trigger value="team">Team</AnimeTabs.Trigger>
-              <AnimeTabs.Trigger value="reward">Reward</AnimeTabs.Trigger>
+              <AnimeTabs.Trigger value="budget">Budget</AnimeTabs.Trigger>
             </AnimeTabs.List>
 
-            <AnimeTabs.Content value="briefing">
+            <AnimeTabs.Content value="overview">
               <div className="panel-flat p-4 text-sm">
-                <p className="font-bold">The bridge at dawn</p>
+                <p className="font-bold">The launch checklist</p>
                 <p className="mt-1 text-xs leading-snug text-ink-soft">
-                  Cross the old bridge before the bell. Keep the scroll dry and the ink darker than
-                  the fog.
+                  Three tasks remain before the release. Review them before the end of the day.
                 </p>
               </div>
             </AnimeTabs.Content>
             <AnimeTabs.Content value="team">
               <div className="panel-flat p-4 text-sm">
-                <p className="font-bold">Three slots filled</p>
+                <p className="font-bold">Three seats filled</p>
                 <p className="mt-1 text-xs leading-snug text-ink-soft">
-                  Scout, blade and a very nervous cartographer. One slot still open.
+                  Design, engineering and support are covered. One seat is still open.
                 </p>
               </div>
             </AnimeTabs.Content>
-            <AnimeTabs.Content value="reward">
+            <AnimeTabs.Content value="budget">
               <div className="panel-flat flex items-center justify-between gap-3 p-4 text-sm">
                 <span>
-                  <span className="block font-bold">120 XP + rare sword</span>
-                  <span className="text-xs text-ink-soft">Payment on delivery.</span>
+                  <span className="block font-bold">98% of the monthly budget used</span>
+                  <span className="text-xs text-ink-soft">Spend resets on the first.</span>
                 </span>
                 <AnimeButton
                   size="sm"
                   onClick={() =>
                     toast({
-                      title: 'Mission accepted!',
-                      description: 'The bridge is yours. Try not to fall in.',
+                      title: 'Approved',
+                      description: 'The budget is locked in for this month.',
                       tone: 'gold',
                       icon: '★',
                     })
                   }
                 >
-                  Accept
+                  Approve
                 </AnimeButton>
               </div>
             </AnimeTabs.Content>
@@ -107,11 +106,11 @@ export function ExamplesPage() {
         <motion.article variants={revealItem} className="panel p-5 sm:p-6">
           <div className="flex items-start justify-between gap-3 border-b-2 border-line pb-3">
             <div>
-              <h2 className="manga-title text-2xl">Ninja login</h2>
-              <p className="jp text-[10px] tracking-[0.2em] text-ink-soft">入門</p>
+              <h2 className="manga-title text-2xl">Sign in</h2>
+              <p className="jp text-[10px] tracking-[0.2em] text-ink-soft">ログイン</p>
             </div>
             <span className="jp grid size-9 place-items-center rounded-lg border-2 border-line bg-accent text-lg font-black text-accent-ink shadow-manga-sm">
-              忍
+              桜
             </span>
           </div>
 
@@ -126,7 +125,7 @@ export function ExamplesPage() {
                 setEmail(event.target.value)
                 setError(undefined)
               }}
-              hint="We only use it for mission scrolls."
+              hint="We only use it for account updates."
             />
             <AnimeInput label="Password" type="password" placeholder="••••••" />
 
@@ -136,7 +135,7 @@ export function ExamplesPage() {
                 checked={remember}
                 onCheckedChange={setRemember}
               />
-              <AnimeButton type="submit">Enter the village</AnimeButton>
+              <AnimeButton type="submit">Sign in</AnimeButton>
             </div>
           </form>
         </motion.article>
@@ -144,7 +143,7 @@ export function ExamplesPage() {
         <motion.article variants={revealItem} className="panel p-5 sm:p-6 xl:col-span-2">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-line pb-3">
             <div>
-              <h2 className="manga-title text-2xl">Notification scroll</h2>
+              <h2 className="manga-title text-2xl">Notifications</h2>
               <p className="jp text-[10px] tracking-[0.2em] text-ink-soft">通知</p>
             </div>
             <AnimeToggle
@@ -160,8 +159,8 @@ export function ExamplesPage() {
               disabled={!alerts}
               onClick={() =>
                 toast({
-                  title: 'Mission complete!',
-                  description: 'You earned 120 XP and a rare sword.',
+                  title: 'Changes saved',
+                  description: 'Your profile is up to date.',
                   tone: 'accent',
                 })
               }
@@ -173,8 +172,8 @@ export function ExamplesPage() {
               disabled={!alerts}
               onClick={() =>
                 toast({
-                  title: 'Not enough chakra',
-                  description: 'Wait a few seconds before trying again.',
+                  title: 'Request failed',
+                  description: 'Check your connection and try again.',
                   tone: 'beni',
                 })
               }
@@ -186,27 +185,27 @@ export function ExamplesPage() {
               disabled={!alerts}
               onClick={() =>
                 toast({
-                  title: 'New rank',
-                  description: "You've been promoted to Jonin of the Leaf.",
+                  title: 'Plan upgraded',
+                  description: "You're now on the Team plan.",
                   tone: 'gold',
                   icon: '★',
                 })
               }
             >
-              Rank
+              Upgrade
             </AnimeButton>
             <AnimeButton
               variant="ghost"
               disabled={!alerts}
               onClick={() =>
                 toast({
-                  title: "Hokage's message",
-                  description: "The village trusts you. Don't mess it up.",
+                  title: 'Workspace update',
+                  description: 'The new dashboard is live for everyone.',
                   tone: 'lavender',
                 })
               }
             >
-              Message
+              Update
             </AnimeButton>
           </div>
         </motion.article>

@@ -19,12 +19,12 @@ export function DialogExample() {
           <AnimeButton>Open dialog</AnimeButton>
         </AnimeDialog.Trigger>
         <AnimeDialog.Content
-          title="Abort the mission?"
-          description="The bridge scroll will be lost, but the village keeps the ink."
+          title="Discard changes?"
+          description="Unsaved edits will be lost when you close this dialog."
           size="sm"
         >
           <AnimeCheckbox
-            label="Tell the team"
+            label="Notify the team"
             description="Send a quick note before closing."
             checked={notify}
             onCheckedChange={setNotify}
@@ -32,12 +32,12 @@ export function DialogExample() {
           <div className="mt-5 flex justify-end gap-2">
             <AnimeDialog.Close asChild>
               <AnimeButton variant="secondary" size="sm">
-                Stay
+                Keep editing
               </AnimeButton>
             </AnimeDialog.Close>
             <AnimeDialog.Close asChild>
               <AnimeButton variant="danger" size="sm">
-                Abort
+                Discard
               </AnimeButton>
             </AnimeDialog.Close>
           </div>
@@ -62,14 +62,14 @@ export function SheetExample() {
         </AnimeSheet.Trigger>
         <AnimeSheet.Content
           side="right"
-          title="Mission notes"
+          title="Project notes"
           description="Keep the page in view while you edit."
         >
           <div className="grid gap-3">
             {[
-              ['Bridge route', 'Cross before the bell.'],
-              ['Team', 'Scout, blade, cartographer.'],
-              ['Risk', 'Fog and one very slippery rope.'],
+              ['Summary', 'Review the open issues and finish the onboarding checklist.'],
+              ['Owner', 'Shared by design and engineering.'],
+              ['Due date', 'Friday, end of day.'],
             ].map(([title, text]) => (
               <div key={title} className="panel-flat p-3.5">
                 <p className="text-sm font-bold">{title}</p>
@@ -98,30 +98,30 @@ export function SheetExample() {
 }
 
 export function SelectExample() {
-  const [rank, setRank] = useState('chunin')
+  const [plan, setPlan] = useState('team')
 
   return (
     <div className="grid max-w-sm gap-4">
       <label className="grid gap-1.5">
         <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-soft">
-          Mission rank
+          Plan tier
         </span>
-        <AnimeSelect value={rank} onValueChange={setRank}>
-          <AnimeSelect.Trigger placeholder="Choose a rank" />
+        <AnimeSelect value={plan} onValueChange={setPlan}>
+          <AnimeSelect.Trigger placeholder="Choose a plan" />
           <AnimeSelect.Content>
             <AnimeSelect.Group>
-              <AnimeSelect.Label>Village registry</AnimeSelect.Label>
-              <AnimeSelect.Item value="genin">Genin · entry squad</AnimeSelect.Item>
-              <AnimeSelect.Item value="chunin">Chunin · field lead</AnimeSelect.Item>
-              <AnimeSelect.Item value="jonin">Jonin · solo blade</AnimeSelect.Item>
+              <AnimeSelect.Label>Plans</AnimeSelect.Label>
+              <AnimeSelect.Item value="starter">Starter · personal projects</AnimeSelect.Item>
+              <AnimeSelect.Item value="team">Team · shared workspaces</AnimeSelect.Item>
+              <AnimeSelect.Item value="business">Business · advanced controls</AnimeSelect.Item>
             </AnimeSelect.Group>
             <AnimeSelect.Separator />
-            <AnimeSelect.Item value="hokage">Hokage · final word</AnimeSelect.Item>
+            <AnimeSelect.Item value="enterprise">Enterprise · custom terms</AnimeSelect.Item>
           </AnimeSelect.Content>
         </AnimeSelect>
       </label>
       <p className="text-xs text-ink-soft">
-        Selected: <span className="font-bold text-ink">{rank}</span>
+        Selected: <span className="font-bold text-ink">{plan}</span>
       </p>
     </div>
   )
@@ -134,26 +134,26 @@ export function RadioGroupExample() {
     <AnimeRadioGroup
       value={pace}
       onValueChange={setPace}
-      label="Mission tempo"
-      description="How much risk should the squad take?"
+      label="Release cadence"
+      description="How often should updates ship?"
       className="max-w-md"
     >
       <AnimeRadioGroup.Item value="quiet">
-        <span className="block font-bold">Quiet infiltration</span>
+        <span className="block font-bold">Weekly</span>
         <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
-          Slow, clean and almost invisible.
+          Small, predictable releases every Friday.
         </span>
       </AnimeRadioGroup.Item>
       <AnimeRadioGroup.Item value="balanced">
-        <span className="block font-bold">Balanced run</span>
+        <span className="block font-bold">Every two weeks</span>
         <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
-          A little noise, a lot of progress.
+          More scope per release with a short review window.
         </span>
       </AnimeRadioGroup.Item>
       <AnimeRadioGroup.Item value="loud">
-        <span className="block font-bold">Full anime entrance</span>
+        <span className="block font-bold">Continuous</span>
         <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
-          Sparks, speed lines and no regrets.
+          Ship each change as soon as it passes review.
         </span>
       </AnimeRadioGroup.Item>
     </AnimeRadioGroup>
@@ -170,7 +170,7 @@ export function TooltipExample() {
           </AnimeButton>
         </AnimeTooltip.Trigger>
         <AnimeTooltip.Content side="top">
-          A small ink label. Keyboard and touch friendly.
+          A short label with extra context. Works with keyboard and touch.
         </AnimeTooltip.Content>
       </AnimeTooltip>
       <AnimeTooltip delayDuration={0}>
@@ -180,7 +180,7 @@ export function TooltipExample() {
           </AnimeButton>
         </AnimeTooltip.Trigger>
         <AnimeTooltip.Content side="right">
-          No delay for the impatient.
+          Opens immediately, with no delay.
         </AnimeTooltip.Content>
       </AnimeTooltip>
     </div>
@@ -200,9 +200,9 @@ export function PopoverExample() {
             A floating panel for contextual controls.
           </p>
           <div className="mt-4 grid gap-2">
-            <AnimeButton size="sm">Duplicate panel</AnimeButton>
+            <AnimeButton size="sm">Duplicate item</AnimeButton>
             <AnimeButton size="sm" variant="secondary">
-              Export ink
+              Download backup
             </AnimeButton>
             <AnimePopover.Close asChild>
               <AnimeButton size="sm" variant="ghost">

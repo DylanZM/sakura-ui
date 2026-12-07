@@ -1,4 +1,4 @@
-import type { FxApi } from '@/lib/fx'
+import type { FxApi } from '../../lib/fx'
 
 export function spawnTabFx(fx: FxApi, el: Element | null) {
   if (!el) return

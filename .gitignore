@@ -23,6 +23,14 @@ dist-ssr
 *.sln
 *.sw?
 
+# Agent and local tooling files
+AGENTS.md
+skills-lock.json
+scripts/
+.agents/
+.claude/
+.freebuff/
+
 # Environment
 .env
 .env.*

@@ -22,6 +22,8 @@ const registry = {
   'radio-group': 'RadioGroup',
   tooltip: 'Tooltip',
   popover: 'Popover',
+  slider: 'Slider',
+  progress: 'Progress',
 }
 
 const componentIds = Object.keys(registry)
