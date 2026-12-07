@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { motion } from 'motion/react'
 import { SquareTerminal } from 'lucide-react'
 import { AnimeTabs } from '../tabs/AnimeTabs'
@@ -285,28 +285,39 @@ export function AnimeCodeBlock({
         ) : null}
 
         {packageManagers && packageManagers.length > 0 ? (
-          <AnimeTabs
-            value={activePm}
-            onValueChange={(v) => setSelectedPm(v as PackageManagerName)}
-            defaultValue={packageManagers[0].name}
-            effects
-            className="dark w-auto"
+          <div
+            className="shrink-0"
+            style={
+              {
+                '--ink': '#ffffff',
+                '--ink-soft': 'rgba(255, 255, 255, 0.64)',
+                '--line': 'rgba(255, 255, 255, 0.24)',
+              } as CSSProperties
+            }
           >
-            <AnimeTabsList
-              label="Package manager"
-              className="gap-0.5 rounded-lg border-white/10 bg-white/[0.04] p-0.5 shadow-none"
+            <AnimeTabs
+              value={activePm}
+              onValueChange={(v) => setSelectedPm(v as PackageManagerName)}
+              defaultValue={packageManagers[0].name}
+              effects
+              className="dark w-auto"
             >
-              {packageManagers.map((pm) => (
-                <AnimeTabsTrigger
-                  key={pm.name}
-                  value={pm.name}
-                  className="rounded-md px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider"
-                >
-                  {pm.name}
-                </AnimeTabsTrigger>
-              ))}
-            </AnimeTabsList>
-          </AnimeTabs>
+              <AnimeTabsList
+                label="Package manager"
+                className="gap-0.5 rounded-lg border-white/10 bg-white/[0.04] p-0.5 shadow-none"
+              >
+                {packageManagers.map((pm) => (
+                  <AnimeTabsTrigger
+                    key={pm.name}
+                    value={pm.name}
+                    className="rounded-md px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider"
+                  >
+                    {pm.name}
+                  </AnimeTabsTrigger>
+                ))}
+              </AnimeTabsList>
+            </AnimeTabs>
+          </div>
         ) : null}
 
         <button
