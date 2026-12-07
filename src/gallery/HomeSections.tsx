@@ -74,7 +74,7 @@ export function FeatureGrid() {
               <span className="min-w-0">
                 <span className="flex items-center gap-2">
                   <span className="text-sm font-bold">{feature.title}</span>
-                  <span className="jp rounded-full border border-line/30 px-1.5 text-[9px] tracking-wider text-ink-soft">
+                  <span className="jp text-[9px] tracking-wider text-ink-soft">
                     {feature.jp}
                   </span>
                 </span>

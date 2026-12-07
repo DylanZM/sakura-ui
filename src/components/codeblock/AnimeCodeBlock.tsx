@@ -1,7 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
+import { SquareTerminal } from 'lucide-react'
+import { AnimeTabs } from '../tabs/AnimeTabs'
+import { AnimeTabsList } from '../tabs/AnimeTabsList'
+import { AnimeTabsTrigger } from '../tabs/AnimeTabsTrigger'
 import { cn } from '@/lib/cn'
 import { useReducedMotion } from '@/lib/reduced-motion'
+
+export type PackageManagerName = 'npm' | 'pnpm' | 'yarn' | 'bun'
+
+export interface PackageManagerOption {
+  name: PackageManagerName
+  command: string
+}
 
 export type AnimeCodeBlockLanguage =
   | 'tsx'
@@ -25,6 +36,8 @@ export interface AnimeCodeBlockProps {
   showLineNumbers?: boolean
   /** Wrap long lines instead of scrolling horizontally. Defaults to false. */
   wrap?: boolean
+  /** Package manager tabs with install commands. */
+  packageManagers?: PackageManagerOption[]
   className?: string
   'aria-label'?: string
 }
@@ -56,11 +69,6 @@ const tokenColor: Record<TokenKind, string> = {
 const keywordPattern =
   /\b(?:import|from|export|default|const|let|var|function|return|if|else|for|of|in|new|class|extends|async|await|true|false|null|undefined|type|interface|as|useState|useEffect)\b/
 
-/**
- * A small tokenizer that covers the constructs the docs actually use (JSX, TS,
- * CSS, shell). It is intentionally not a full parser: it only assigns a few
- * visual token kinds, so a slightly imperfect highlight beats plain text.
- */
 function tokenizeLine(
   line: string,
   state: { inBlockComment: boolean },
@@ -182,26 +190,43 @@ function tokenize(code: string, language: AnimeCodeBlockLanguage): Token[][] {
 
 export function AnimeCodeBlock({
   code,
-  label = 'code',
+  label,
   language = 'tsx',
   showLanguage = true,
   showLineNumbers = true,
   wrap = false,
+  packageManagers,
   className,
   'aria-label': ariaLabel,
 }: AnimeCodeBlockProps) {
   const [copied, setCopied] = useState(false)
+  const [selectedPm, setSelectedPm] = useState<PackageManagerName | undefined>(
+    packageManagers?.[0]?.name,
+  )
   const copyTimer = useRef<number | undefined>(undefined)
   const reduced = useReducedMotion()
+
+  const activePm =
+    packageManagers && packageManagers.length > 0
+      ? packageManagers.some((pm) => pm.name === selectedPm)
+        ? selectedPm
+        : packageManagers[0].name
+      : selectedPm
+
+  const activeCommand =
+    packageManagers && packageManagers.length > 0
+      ? (packageManagers.find((pm) => pm.name === activePm)?.command ??
+        packageManagers[0].command)
+      : code
 
   useEffect(() => () => window.clearTimeout(copyTimer.current), [])
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(code)
+      await navigator.clipboard.writeText(activeCommand)
     } catch {
       const textarea = document.createElement('textarea')
-      textarea.value = code
+      textarea.value = activeCommand
       textarea.setAttribute('readonly', '')
       textarea.style.position = 'fixed'
       textarea.style.opacity = '0'
@@ -215,8 +240,8 @@ export function AnimeCodeBlock({
     copyTimer.current = window.setTimeout(() => setCopied(false), 1800)
   }
 
-  const lines = code.split('\n').length
-  const highlighted = tokenize(code, language)
+  const lines = activeCommand.split('\n').length
+  const highlighted = tokenize(activeCommand, language)
 
   return (
     <div
@@ -224,39 +249,64 @@ export function AnimeCodeBlock({
         'overflow-hidden rounded-2xl border-2 border-line bg-code text-code-ink shadow-manga',
         className,
       )}
-      aria-label={ariaLabel ?? `${label}, ${lines} lines of code`}
+      aria-label={ariaLabel ?? (label ? `${label}, ${lines} lines of code` : `${lines} lines of code`)}
     >
       <div className="flex items-center gap-2.5 border-b border-white/10 bg-white/[0.045] px-3.5 py-2.5">
-        <span aria-hidden="true" className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-          <span className="size-2.5 rounded-full bg-[#febc2e]" />
-          <span className="size-2.5 rounded-full bg-[#28c840]" />
-        </span>
+        {packageManagers || language === 'bash' ? (
+          <SquareTerminal className="size-5 shrink-0 text-white/35" />
+        ) : (
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            className="size-3.5 shrink-0 text-white/35"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.9}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+            <path d="M14 3v5h5" />
+          </svg>
+        )}
 
         <span aria-hidden="true" className="mx-0.5 h-4 w-px bg-white/10" />
 
-        <svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          className="size-3.5 shrink-0 text-white/35"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.9}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
-          <path d="M14 3v5h5" />
-        </svg>
-
-        <span className="truncate font-mono text-[11px] font-semibold tracking-wide text-white/70">
-          {label}
-        </span>
+        {label ? (
+          <span className="truncate font-mono text-[11px] font-semibold tracking-wide text-white/70">
+            {label}
+          </span>
+        ) : null}
 
         {showLanguage ? (
           <span className="rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-white/45">
             {language}
           </span>
+        ) : null}
+
+        {packageManagers && packageManagers.length > 0 ? (
+          <AnimeTabs
+            value={activePm}
+            onValueChange={(v) => setSelectedPm(v as PackageManagerName)}
+            defaultValue={packageManagers[0].name}
+            effects
+            className="dark w-auto"
+          >
+            <AnimeTabsList
+              label="Package manager"
+              className="gap-0.5 rounded-lg border-white/10 bg-white/[0.04] p-0.5 shadow-none"
+            >
+              {packageManagers.map((pm) => (
+                <AnimeTabsTrigger
+                  key={pm.name}
+                  value={pm.name}
+                  className="rounded-md px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider"
+                >
+                  {pm.name}
+                </AnimeTabsTrigger>
+              ))}
+            </AnimeTabsList>
+          </AnimeTabs>
         ) : null}
 
         <button

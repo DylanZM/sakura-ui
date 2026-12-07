@@ -51,7 +51,6 @@ export function Section({
   index,
   title,
   jp,
-  tag,
   description,
   code,
   importCode,
@@ -72,9 +71,6 @@ export function Section({
             <h2 className="manga-title text-2xl sm:text-3xl">{title}</h2>
             <span className="jp text-[10px] font-bold tracking-[0.18em] text-ink-soft">
               {jp}
-            </span>
-            <span className="rounded-full bg-ink px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-paper">
-              {tag}
             </span>
           </div>
           <p className="mt-1.5 max-w-xl text-sm leading-snug text-ink-soft">{description}</p>
@@ -110,10 +106,15 @@ export function Section({
           >
             <AnimeCodeBlock
               code={`npx sakura-ui add ${id}`}
-              label="single component"
               language="bash"
               showLanguage={false}
               showLineNumbers={false}
+              packageManagers={[
+                { name: 'npm', command: `npx sakura-ui add ${id}` },
+                { name: 'pnpm', command: `pnpm dlx sakura-ui add ${id}` },
+                { name: 'yarn', command: `yarn dlx sakura-ui add ${id}` },
+                { name: 'bun', command: `bunx sakura-ui add ${id}` },
+              ]}
             />
             <AnimeCodeBlock
               code={importCode}
