@@ -53,6 +53,12 @@ export function Root() {
 | `AnimeInput` | Ink dust on every keystroke and a shake when it errors. |
 | `AnimeTabs` | Spring-sliding indicator with keyboard support. Pass `effects={false}` for quiet tabs. |
 | `AnimeToast` | Notifications with a seal, life bar and pause on hover. |
+| `AnimeDialog` | Modal panel with an ink overlay, focus trap and animated close. |
+| `AnimeSheet` | Side or bottom panel for tasks that keep the page in view. |
+| `AnimeSelect` | Keyboard-friendly select with a compact popper panel. |
+| `AnimeRadioGroup` | Card-like radio choices with a spring-loaded dot. |
+| `AnimeTooltip` | Small ink hint for hover, focus and touch. |
+| `AnimePopover` | Floating panel for contextual actions and short forms. |
 
 ```tsx
 import { AnimeButton, AnimeInput, AnimeToggle } from 'sakura-ui'
@@ -107,11 +113,21 @@ Copied components use `motion`, `clsx` and `tailwind-merge`:
 npm install motion clsx tailwind-merge
 ```
 
+The composition components also use Radix primitives:
+
+```bash
+npm install @radix-ui/react-dialog @radix-ui/react-select @radix-ui/react-radio-group @radix-ui/react-tooltip @radix-ui/react-popover
+```
+
 List available components:
 
 ```bash
 npx sakura-ui list
 ```
+
+## Figma kit
+
+The `figma/` folder ships a Tokens Studio file, a component manifest and import notes. Token names mirror the CSS variables in `src/styles/tokens.css`, so design handoff can use the same names as the code.
 
 ## Development
 

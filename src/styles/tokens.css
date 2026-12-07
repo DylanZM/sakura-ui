@@ -26,7 +26,13 @@
     ui-monospace, monospace;
   --font-jp-stack: 'Noto Sans CJK JP', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo',
     sans-serif;
+  --overlay: rgb(15 14 20 / 0.58);
   --z-header: 50;
+  --z-overlay: 70;
+  --z-dialog: 71;
+  --z-sheet: 72;
+  --z-popover: 73;
+  --z-tooltip: 74;
   --z-toast: 80;
   --z-fx: 90;
   --code: #1b1a22;
@@ -113,6 +119,7 @@
   --color-gold: var(--gold);
   --color-code: var(--code);
   --color-code-ink: var(--code-ink);
+  --color-overlay: var(--overlay);
 
   --font-display: var(--font-heading);
   --font-sans: var(--font-ui);

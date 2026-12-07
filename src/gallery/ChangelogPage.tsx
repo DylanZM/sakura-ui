@@ -3,8 +3,21 @@ import { revealItem } from './revealVariants'
 import { motion } from 'motion/react'
 const releases = [
   {
-    version: 'v0.1.0',
+    version: 'v0.2.0',
     label: 'Current',
+    title: 'More panels',
+    text: 'Composition arrives: overlays, selection and denser layouts share the same ink and springs.',
+    items: [
+      'AnimeDialog and AnimeSheet for interrupted tasks.',
+      'AnimeSelect and AnimeRadioGroup for longer forms.',
+      'AnimeTooltip and AnimePopover for contextual actions.',
+      'A Figma kit with token names that match the CSS variables.',
+      'Reduced-motion and keyboard support across every new overlay.',
+    ],
+  },
+  {
+    version: 'v0.1.0',
+    label: 'Previous',
     title: 'First ink',
     text: 'The first public pass: six primitives, one motion language and a CLI for single components.',
     items: [
@@ -13,18 +26,6 @@ const releases = [
       'Canvas VFX for slashes, shards, dust and onomatopoeia.',
       'npx sakura-ui add <component> copies a component and its helpers.',
       'Docs with package, single-component and manual installation paths.',
-    ],
-  },
-  {
-    version: 'v0.2.0',
-    label: 'Next',
-    title: 'More panels',
-    text: 'The next batch is about composition: overlays, selection and denser layouts.',
-    items: [
-      'AnimeDialog and AnimeSheet for interrupted tasks.',
-      'AnimeSelect and AnimeRadioGroup for longer forms.',
-      'AnimeTooltip and AnimePopover for contextual actions.',
-      'A Figma kit that mirrors the token names.',
     ],
   },
 ]
@@ -93,9 +94,9 @@ export function ChangelogPage() {
       <Reveal>
       <section className="mt-10 grid gap-3 sm:grid-cols-3">
         {[
-          ['Now', 'Six primitives, CLI, themes and docs.'],
-          ['Next', 'Overlays, selection controls and a Figma kit.'],
-          ['Later', 'More motion signatures, RTL and a block gallery.'],
+          ['Now', 'Twelve components, CLI, themes and docs.'],
+          ['Next', 'More motion signatures, RTL and a block gallery.'],
+          ['Later', 'More compositions, recipes and integrations.'],
         ].map(([title, text]) => (
           <div key={title} className="panel p-4">
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-soft">{title}</p>

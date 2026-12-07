@@ -1,7 +1,10 @@
-const sourceLoaders = import.meta.glob<string>('../components/**/*.{ts,tsx}', {
-  query: '?raw',
-  import: 'default',
-})
+const sourceLoaders = import.meta.glob<string>(
+  ['../components/**/*.{ts,tsx}', '../lib/icons.tsx'],
+  {
+    query: '?raw',
+    import: 'default',
+  },
+)
 
 const pending = new Map<string, Promise<string>>()
 const resolved = new Map<string, string>()

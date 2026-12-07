@@ -13,6 +13,12 @@ const registry = {
   input: 'Input',
   tabs: 'Tabs',
   toast: 'Toast',
+  dialog: 'Dialog',
+  sheet: 'Sheet',
+  select: 'Select',
+  'radio-group': 'RadioGroup',
+  tooltip: 'Tooltip',
+  popover: 'Popover',
 }
 
 const componentIds = Object.keys(registry)
@@ -166,6 +172,11 @@ const add = async (ids, options) => {
   console.log('')
   console.log('Install the peer dependencies if you do not have them:')
   console.log('  npm install motion clsx tailwind-merge')
+  console.log('')
+  console.log('Composition components also use Radix primitives:')
+  console.log(
+    '  npm install @radix-ui/react-dialog @radix-ui/react-select @radix-ui/react-radio-group @radix-ui/react-tooltip @radix-ui/react-popover',
+  )
 }
 
 const list = () => {

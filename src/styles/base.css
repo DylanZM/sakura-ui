@@ -121,3 +121,195 @@
   animation-timing-function: linear;
   animation-fill-mode: forwards;
 }
+
+@keyframes anime-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes anime-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes anime-dialog-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes anime-dialog-out {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes anime-sheet-right-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes anime-sheet-right-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes anime-sheet-left-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes anime-sheet-left-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes anime-sheet-bottom-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes anime-sheet-bottom-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes anime-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes anime-pop-out {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+.anime-overlay[data-state='open'] {
+  animation: anime-overlay-in 160ms ease-out both;
+}
+
+.anime-overlay[data-state='closed'] {
+  animation: anime-overlay-out 120ms ease-in both;
+}
+
+.anime-dialog-content[data-state='open'] {
+  animation: anime-dialog-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anime-dialog-content[data-state='closed'] {
+  animation: anime-dialog-out 140ms ease-in both;
+}
+
+.anime-sheet-content[data-side='right'][data-state='open'] {
+  animation: anime-sheet-right-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anime-sheet-content[data-side='right'][data-state='closed'] {
+  animation: anime-sheet-right-out 160ms ease-in both;
+}
+
+.anime-sheet-content[data-side='left'][data-state='open'] {
+  animation: anime-sheet-left-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anime-sheet-content[data-side='left'][data-state='closed'] {
+  animation: anime-sheet-left-out 160ms ease-in both;
+}
+
+.anime-sheet-content[data-side='bottom'][data-state='open'] {
+  animation: anime-sheet-bottom-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anime-sheet-content[data-side='bottom'][data-state='closed'] {
+  animation: anime-sheet-bottom-out 160ms ease-in both;
+}
+
+.anime-select-content {
+  transform-origin: var(--radix-select-content-transform-origin);
+}
+
+.anime-popover-content {
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+
+.anime-tooltip-content {
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+}
+
+.anime-select-content[data-state='open'],
+.anime-popover-content[data-state='open'],
+.anime-tooltip-content[data-state='open'] {
+  animation: anime-pop-in 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anime-select-content[data-state='closed'],
+.anime-popover-content[data-state='closed'],
+.anime-tooltip-content[data-state='closed'] {
+  animation: anime-pop-out 100ms ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anime-overlay,
+  .anime-dialog-content,
+  .anime-sheet-content,
+  .anime-select-content,
+  .anime-popover-content,
+  .anime-tooltip-content {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+  }
+}

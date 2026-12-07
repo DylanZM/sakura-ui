@@ -1,0 +1,66 @@
+{
+  "library": "Sakura UI",
+  "version": "0.2.0",
+  "components": [
+    {
+      "name": "Anime/Button",
+      "cssVariable": "--accent",
+      "variants": ["variant=primary|secondary|ghost|danger", "size=sm|md|lg", "state=default|hover|pressed|loading|success|disabled"]
+    },
+    {
+      "name": "Anime/Toggle",
+      "cssVariable": "--accent",
+      "variants": ["size=sm|md", "state=off|on|disabled"]
+    },
+    {
+      "name": "Anime/Checkbox",
+      "cssVariable": "--accent",
+      "variants": ["size=sm|md", "state=unchecked|checked|indeterminate|disabled"]
+    },
+    {
+      "name": "Anime/Input",
+      "cssVariable": "--line",
+      "variants": ["size=sm|md", "state=default|focus|error|disabled"]
+    },
+    {
+      "name": "Anime/Tabs",
+      "cssVariable": "--accent",
+      "variants": ["state=default|active|disabled"]
+    },
+    {
+      "name": "Anime/Toast",
+      "cssVariable": "--accent",
+      "variants": ["tone=accent|beni|gold|lavender", "state=visible|paused"]
+    },
+    {
+      "name": "Anime/Dialog",
+      "cssVariable": "--panel",
+      "variants": ["size=sm|md|lg", "state=open|closed"]
+    },
+    {
+      "name": "Anime/Sheet",
+      "cssVariable": "--panel",
+      "variants": ["side=right|left|bottom", "state=open|closed"]
+    },
+    {
+      "name": "Anime/Select",
+      "cssVariable": "--panel",
+      "variants": ["state=default|open|disabled", "item=default|highlighted|selected|disabled"]
+    },
+    {
+      "name": "Anime/RadioGroup",
+      "cssVariable": "--accent",
+      "variants": ["orientation=vertical|horizontal", "state=unchecked|checked|disabled"]
+    },
+    {
+      "name": "Anime/Tooltip",
+      "cssVariable": "--code",
+      "variants": ["side=top|right|bottom|left", "state=open|closed"]
+    },
+    {
+      "name": "Anime/Popover",
+      "cssVariable": "--panel",
+      "variants": ["side=top|right|bottom|left", "state=open|closed"]
+    }
+  ]
+}

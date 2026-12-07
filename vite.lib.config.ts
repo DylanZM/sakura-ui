@@ -20,7 +20,18 @@ export default defineConfig({
       cssFileName: 'style',
     },
     rollupOptions: {
-      external: ['react', 'react-dom', 'react/jsx-runtime', 'motion', 'motion/react'],
+      external: [
+        'react',
+        'react-dom',
+        'react/jsx-runtime',
+        'motion',
+        'motion/react',
+        '@radix-ui/react-dialog',
+        '@radix-ui/react-select',
+        '@radix-ui/react-radio-group',
+        '@radix-ui/react-tooltip',
+        '@radix-ui/react-popover',
+      ],
     },
   },
 })

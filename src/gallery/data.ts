@@ -200,6 +200,205 @@ import 'sakura-ui/style.css'`,
   )
 }`,
   },
+  {
+    id: 'dialog',
+    importCode: `import { AnimeDialog } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/dialog/AnimeDialog.tsx',
+    sourceFiles: ['../components/dialog/AnimeDialog.tsx', '../lib/icons.tsx'],
+    index: '07',
+    name: 'Dialog',
+    jp: 'ダイアログ',
+    tag: 'Overlay',
+    description:
+      'A focused interruption with a paper panel, an ink overlay and a clean exit.',
+    code: `export function DialogExample() {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <AnimeDialog open={open} onOpenChange={setOpen}>
+      <AnimeDialog.Trigger asChild>
+        <AnimeButton>Open dialog</AnimeButton>
+      </AnimeDialog.Trigger>
+      <AnimeDialog.Content
+        title="Abort the mission?"
+        description="The bridge scroll will be lost."
+        size="sm"
+      >
+        <div className="flex justify-end gap-2">
+          <AnimeDialog.Close asChild>
+            <AnimeButton variant="secondary" size="sm">Stay</AnimeButton>
+          </AnimeDialog.Close>
+          <AnimeDialog.Close asChild>
+            <AnimeButton variant="danger" size="sm">Abort</AnimeButton>
+          </AnimeDialog.Close>
+        </div>
+      </AnimeDialog.Content>
+    </AnimeDialog>
+  )
+}`,
+  },
+  {
+    id: 'sheet',
+    importCode: `import { AnimeSheet } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/sheet/AnimeSheet.tsx',
+    sourceFiles: ['../components/sheet/AnimeSheet.tsx', '../lib/icons.tsx'],
+    index: '08',
+    name: 'Sheet',
+    jp: 'シート',
+    tag: 'Overlay',
+    description:
+      'A side panel for tasks that need context without leaving the page.',
+    code: `export function SheetExample() {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <AnimeSheet open={open} onOpenChange={setOpen}>
+      <AnimeSheet.Trigger asChild>
+        <AnimeButton variant="secondary">Open sheet</AnimeButton>
+      </AnimeSheet.Trigger>
+      <AnimeSheet.Content
+        side="right"
+        title="Mission notes"
+        description="Keep the page in view while you edit."
+      >
+        <div className="panel-flat p-4 text-sm">
+          Cross before the bell. Keep the scroll dry.
+        </div>
+        <div className="mt-4 flex justify-end">
+          <AnimeSheet.Close asChild>
+            <AnimeButton size="sm">Save notes</AnimeButton>
+          </AnimeSheet.Close>
+        </div>
+      </AnimeSheet.Content>
+    </AnimeSheet>
+  )
+}`,
+  },
+  {
+    id: 'select',
+    importCode: `import { AnimeSelect } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/select/AnimeSelect.tsx',
+    sourceFiles: ['../components/select/AnimeSelect.tsx', '../lib/icons.tsx'],
+    index: '09',
+    name: 'Select',
+    jp: 'セレクト',
+    tag: 'Selection',
+    description:
+      'A keyboard-friendly select with an ink trigger and a compact popup.',
+    code: `export function SelectExample() {
+  const [rank, setRank] = useState('chunin')
+
+  return (
+    <AnimeSelect value={rank} onValueChange={setRank}>
+      <AnimeSelect.Trigger placeholder="Choose a rank" />
+      <AnimeSelect.Content>
+        <AnimeSelect.Group>
+          <AnimeSelect.Label>Village registry</AnimeSelect.Label>
+          <AnimeSelect.Item value="genin">Genin</AnimeSelect.Item>
+          <AnimeSelect.Item value="chunin">Chunin</AnimeSelect.Item>
+          <AnimeSelect.Item value="jonin">Jonin</AnimeSelect.Item>
+        </AnimeSelect.Group>
+        <AnimeSelect.Separator />
+        <AnimeSelect.Item value="hokage">Hokage</AnimeSelect.Item>
+      </AnimeSelect.Content>
+    </AnimeSelect>
+  )
+}`,
+  },
+  {
+    id: 'radio-group',
+    importCode: `import { AnimeRadioGroup } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/radio-group/AnimeRadioGroup.tsx',
+    sourceFiles: ['../components/radio-group/AnimeRadioGroup.tsx'],
+    index: '10',
+    name: 'Radio group',
+    jp: 'ラジオ',
+    tag: 'Selection',
+    description:
+      'Card-like radio choices for longer forms, with a spring-loaded dot.',
+    code: `export function RadioGroupExample() {
+  const [pace, setPace] = useState('balanced')
+
+  return (
+    <AnimeRadioGroup
+      value={pace}
+      onValueChange={setPace}
+      label="Mission tempo"
+      description="How much risk should the squad take?"
+    >
+      <AnimeRadioGroup.Item value="quiet">
+        <span className="block font-bold">Quiet infiltration</span>
+        <span className="mt-0.5 block text-xs text-ink-soft">
+          Slow and almost invisible.
+        </span>
+      </AnimeRadioGroup.Item>
+      <AnimeRadioGroup.Item value="balanced">
+        <span className="block font-bold">Balanced run</span>
+        <span className="mt-0.5 block text-xs text-ink-soft">
+          A little noise, a lot of progress.
+        </span>
+      </AnimeRadioGroup.Item>
+    </AnimeRadioGroup>
+  )
+}`,
+  },
+  {
+    id: 'tooltip',
+    importCode: `import { AnimeTooltip } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/tooltip/AnimeTooltip.tsx',
+    sourceFiles: ['../components/tooltip/AnimeTooltip.tsx'],
+    index: '11',
+    name: 'Tooltip',
+    jp: 'ツールチップ',
+    tag: 'Context',
+    description:
+      'A small ink label for contextual hints, with keyboard and touch support.',
+    code: `<AnimeTooltip>
+  <AnimeTooltip.Trigger asChild>
+    <AnimeButton variant="secondary" size="sm">
+      Hover or focus
+    </AnimeButton>
+  </AnimeTooltip.Trigger>
+  <AnimeTooltip.Content side="top">
+    A small ink label. Keyboard and touch friendly.
+  </AnimeTooltip.Content>
+</AnimeTooltip>`,
+  },
+  {
+    id: 'popover',
+    importCode: `import { AnimePopover } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/popover/AnimePopover.tsx',
+    sourceFiles: ['../components/popover/AnimePopover.tsx'],
+    index: '12',
+    name: 'Popover',
+    jp: 'ポップオーバー',
+    tag: 'Context',
+    description:
+      'A floating panel for contextual actions and short forms.',
+    code: `<AnimePopover>
+  <AnimePopover.Trigger asChild>
+    <AnimeButton variant="secondary">Open popover</AnimeButton>
+  </AnimePopover.Trigger>
+  <AnimePopover.Content>
+    <p className="manga-title text-xl">Quick actions</p>
+    <p className="mt-1 text-xs text-ink-soft">
+      A floating panel for contextual controls.
+    </p>
+    <div className="mt-4 grid gap-2">
+      <AnimeButton size="sm">Duplicate panel</AnimeButton>
+      <AnimePopover.Close asChild>
+        <AnimeButton size="sm" variant="ghost">Cancel</AnimeButton>
+      </AnimePopover.Close>
+    </div>
+  </AnimePopover.Content>
+</AnimePopover>`,
+  },
 ]
 
 export const installCode = `import {

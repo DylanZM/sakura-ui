@@ -1,0 +1,90 @@
+{
+  "$description": "Sakura UI tokens. Token names mirror the CSS variables in src/styles/tokens.css.",
+  "core": {
+    "paper": { "value": "#f7f2e8", "type": "color" },
+    "paper-2": { "value": "#efe7d6", "type": "color" },
+    "panel": { "value": "#fffdf8", "type": "color" },
+    "ink": { "value": "#16151a", "type": "color" },
+    "ink-soft": { "value": "#4a4756", "type": "color" },
+    "line": { "value": "#16151a", "type": "color" },
+    "sakura": { "value": "#ff4d8d", "type": "color" },
+    "beni": { "value": "#e8262f", "type": "color" },
+    "indigo": { "value": "#2b2a4c", "type": "color" },
+    "lavender": { "value": "#c9c4f2", "type": "color" },
+    "gold": { "value": "#f2c14e", "type": "color" },
+    "code": { "value": "#1b1a22", "type": "color" },
+    "code-ink": { "value": "#f7f2e8", "type": "color" },
+    "overlay": { "value": "rgba(15, 14, 20, 0.58)", "type": "color" },
+    "accent-sakura": { "value": "{core.sakura}", "type": "color" },
+    "accent-beni": { "value": "{core.beni}", "type": "color" },
+    "accent-indigo": { "value": "{core.indigo}", "type": "color" },
+    "accent-lavender": { "value": "{core.lavender}", "type": "color" },
+    "accent-gold": { "value": "{core.gold}", "type": "color" },
+    "accent-ink": { "value": "#ffffff", "type": "color" }
+  },
+  "theme": {
+    "light": {
+      "paper": { "value": "{core.paper}", "type": "color" },
+      "paper-2": { "value": "{core.paper-2}", "type": "color" },
+      "panel": { "value": "{core.panel}", "type": "color" },
+      "ink": { "value": "{core.ink}", "type": "color" },
+      "ink-soft": { "value": "{core.ink-soft}", "type": "color" },
+      "line": { "value": "{core.line}", "type": "color" },
+      "accent": { "value": "{core.accent-sakura}", "type": "color" },
+      "accent-ink": { "value": "{core.accent-ink}", "type": "color" },
+      "accent-soft": { "value": "#ffd9e6", "type": "color" }
+    },
+    "ink": {
+      "paper": { "value": "{core.ink}", "type": "color" },
+      "paper-2": { "value": "{core.code}", "type": "color" },
+      "panel": { "value": "{core.code}", "type": "color" },
+      "ink": { "value": "{core.paper}", "type": "color" },
+      "ink-soft": { "value": "#c9c4d6", "type": "color" },
+      "line": { "value": "{core.paper}", "type": "color" },
+      "accent": { "value": "#ff6aa1", "type": "color" },
+      "accent-ink": { "value": "{core.ink}", "type": "color" },
+      "accent-soft": { "value": "#5a2d40", "type": "color" }
+    }
+  },
+  "accent": {
+    "sakura": {
+      "accent": { "value": "{core.accent-sakura}", "type": "color" },
+      "accent-ink": { "value": "#ffffff", "type": "color" }
+    },
+    "beni": {
+      "accent": { "value": "{core.accent-beni}", "type": "color" },
+      "accent-ink": { "value": "#ffffff", "type": "color" }
+    },
+    "indigo": {
+      "accent": { "value": "{core.accent-indigo}", "type": "color" },
+      "accent-ink": { "value": "#ffffff", "type": "color" }
+    },
+    "lavender": {
+      "accent": { "value": "{core.accent-lavender}", "type": "color" },
+      "accent-ink": { "value": "{core.ink}", "type": "color" }
+    },
+    "gold": {
+      "accent": { "value": "{core.accent-gold}", "type": "color" },
+      "accent-ink": { "value": "{core.ink}", "type": "color" }
+    }
+  },
+  "radius": {
+    "panel": { "value": "16px", "type": "borderRadius" }
+  },
+  "font": {
+    "heading": { "value": "Dela Gothic One", "type": "fontFamilies" },
+    "ui": { "value": "Inter", "type": "fontFamilies" },
+    "mono": { "value": "JetBrains Mono", "type": "fontFamilies" },
+    "jp": { "value": "Noto Sans JP", "type": "fontFamilies" }
+  },
+  "z": {
+    "header": { "value": "50", "type": "other" },
+    "overlay": { "value": "70", "type": "other" },
+    "dialog": { "value": "71", "type": "other" },
+    "sheet": { "value": "72", "type": "other" },
+    "popover": { "value": "73", "type": "other" },
+    "tooltip": { "value": "74", "type": "other" },
+    "toast": { "value": "80", "type": "other" },
+    "fx": { "value": "90", "type": "other" }
+  }
+}

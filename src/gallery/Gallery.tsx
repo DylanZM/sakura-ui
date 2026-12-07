@@ -18,6 +18,14 @@ import { revealItem } from './revealVariants'
 import { motion } from 'motion/react'
 import { ThemesPage } from './ThemesPage'
 import { ExamplesPage } from './ExamplesPage'
+import {
+  DialogExample,
+  PopoverExample,
+  RadioGroupExample,
+  SelectExample,
+  SheetExample,
+  TooltipExample,
+} from './CompositionExamples'
 import { ChangelogPage } from './ChangelogPage'
 import { components, installCode, navSections, sectionIds, type ComponentMeta } from './data'
 import { ThemeProvider, useTheme } from '@/lib/theme'
@@ -91,7 +99,7 @@ function HomeOverview() {
             <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
               The library
             </p>
-            <h2 className="manga-title mt-1 text-4xl">Six primitives, one rhythm</h2>
+            <h2 className="manga-title mt-1 text-4xl">Twelve primitives, one rhythm</h2>
             <p className="mt-1.5 max-w-xl text-sm leading-snug text-ink-soft">
               Every control shares the same spring physics, ink accents and keyboard behaviour.
             </p>
@@ -205,7 +213,20 @@ function GalleryInner() {
   const { reduced, setOverride } = useReducedMotionControl()
   const { toast } = useAnimeToast()
 
-  const [buttonMeta, toggleMeta, checkboxMeta, inputMeta, tabsMeta, toastMeta] = components
+  const [
+    buttonMeta,
+    toggleMeta,
+    checkboxMeta,
+    inputMeta,
+    tabsMeta,
+    toastMeta,
+    dialogMeta,
+    sheetMeta,
+    selectMeta,
+    radioGroupMeta,
+    tooltipMeta,
+    popoverMeta,
+  ] = components
 
   const save = () => {
     setLoading(true)
@@ -415,7 +436,7 @@ function GalleryInner() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-line bg-panel px-3 py-1 text-xs font-bold shadow-manga-sm">
               <span className="size-2 rounded-full bg-accent" />
-              v0.1 · Component library
+              v0.2 · Component library
             </span>
 
             <h1 className="manga-title mt-6 text-6xl sm:text-7xl lg:text-8xl">
@@ -525,7 +546,7 @@ function GalleryInner() {
             </ul>
 
             <div className="mt-8 rounded-xl border-2 border-line bg-panel p-3 shadow-manga-sm">
-              <p className="manga-title text-lg">v0.1.0</p>
+              <p className="manga-title text-lg">v0.2.0</p>
               <p className="mt-1 text-[11px] leading-snug text-ink-soft">
                 Springs · Ink · Katakana
               </p>
@@ -750,6 +771,42 @@ function GalleryInner() {
                   Message
                 </AnimeButton>
               </div>
+            </ComponentSection>
+            ) : null}
+
+            {componentSlug === 'dialog' ? (
+            <ComponentSection meta={dialogMeta}>
+              <DialogExample />
+            </ComponentSection>
+            ) : null}
+
+            {componentSlug === 'sheet' ? (
+            <ComponentSection meta={sheetMeta}>
+              <SheetExample />
+            </ComponentSection>
+            ) : null}
+
+            {componentSlug === 'select' ? (
+            <ComponentSection meta={selectMeta}>
+              <SelectExample />
+            </ComponentSection>
+            ) : null}
+
+            {componentSlug === 'radio-group' ? (
+            <ComponentSection meta={radioGroupMeta}>
+              <RadioGroupExample />
+            </ComponentSection>
+            ) : null}
+
+            {componentSlug === 'tooltip' ? (
+            <ComponentSection meta={tooltipMeta}>
+              <TooltipExample />
+            </ComponentSection>
+            ) : null}
+
+            {componentSlug === 'popover' ? (
+            <ComponentSection meta={popoverMeta}>
+              <PopoverExample />
             </ComponentSection>
             ) : null}
 
