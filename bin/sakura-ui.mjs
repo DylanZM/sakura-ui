@@ -7,7 +7,10 @@ const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const sourceRoot = join(packageRoot, 'src')
 
 const registry = {
+  accordion: 'Accordion',
+  avatar: 'Avatar',
   button: 'Button',
+  card: 'Card',
   toggle: 'Toggle',
   checkbox: 'Checkbox',
   input: 'Input',

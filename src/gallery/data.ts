@@ -399,6 +399,62 @@ import 'sakura-ui/style.css'`,
   </AnimePopover.Content>
 </AnimePopover>`,
   },
+  {
+    id: 'accordion',
+    importCode: `import { AnimeAccordion } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/accordion/AnimeAccordion.tsx',
+    sourceFiles: ['../components/accordion/AnimeAccordion.tsx'],
+    index: '13',
+    name: 'Accordion',
+    jp: 'アコーディオン',
+    tag: 'Disclosure',
+    description:
+      'Collapsible panels with a spring-loaded chevron and a manga panel.',
+    code: `<AnimeAccordion defaultValue="one">
+  <AnimeAccordion.Item value="one">
+    <AnimeAccordion.Trigger>First panel</AnimeAccordion.Trigger>
+    <AnimeAccordion.Content>
+      Spring-loaded details live here.
+    </AnimeAccordion.Content>
+  </AnimeAccordion.Item>
+  <AnimeAccordion.Item value="two">
+    <AnimeAccordion.Trigger>Second panel</AnimeAccordion.Trigger>
+    <AnimeAccordion.Content>
+      Another panel with a manga border.
+    </AnimeAccordion.Content>
+  </AnimeAccordion.Item>
+</AnimeAccordion>`,
+  },
+  {
+    id: 'avatar',
+    importCode: `import { AnimeAvatar } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/avatar/AnimeAvatar.tsx',
+    sourceFiles: ['../components/avatar/AnimeAvatar.tsx'],
+    index: '14',
+    name: 'Avatar',
+    jp: 'アバター',
+    tag: 'Display',
+    description: 'A rounded portrait with a spring entrance and status dot.',
+    code: `<AnimeAvatar src="/me.png" alt="Dylan" size="lg" status="online" />
+<AnimeAvatar fallback="桜" size="md" />`,
+  },
+  {
+    id: 'card',
+    importCode: `import { AnimeCard } from 'sakura-ui'
+import 'sakura-ui/style.css'`,
+    sourceFile: 'src/components/card/AnimeCard.tsx',
+    sourceFiles: ['../components/card/AnimeCard.tsx'],
+    index: '15',
+    name: 'Card',
+    jp: 'カード',
+    tag: 'Surface',
+    description: 'A manga panel surface with a hover lift and an accent stamp.',
+    code: `<AnimeCard title="Mission notes" description="Keep the page in view." interactive>
+  Cross before the bell. Keep the scroll dry.
+</AnimeCard>`,
+  },
 ]
 
 export const installCode = `import {

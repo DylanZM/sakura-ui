@@ -1,4 +1,7 @@
+export * from './components/accordion'
+export * from './components/avatar'
 export * from './components/button'
+export * from './components/card'
 export * from './components/checkbox'
 export * from './components/input'
 export * from './components/tabs'

@@ -1,6 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { AnimeAccordion } from '@/components/accordion'
+import { AnimeAvatar } from '@/components/avatar'
 import { AnimeButton } from '@/components/button'
+import { AnimeCard } from '@/components/card'
 import { AnimeCheckbox } from '@/components/checkbox'
 import { AnimeInput } from '@/components/input'
 import { AnimeTabs } from '@/components/tabs'
@@ -99,7 +102,7 @@ function HomeOverview() {
             <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
               The library
             </p>
-            <h2 className="manga-title mt-1 text-4xl">Twelve primitives, one rhythm</h2>
+            <h2 className="manga-title mt-1 text-4xl">Fifteen primitives, one rhythm</h2>
             <p className="mt-1.5 max-w-xl text-sm leading-snug text-ink-soft">
               Every control shares the same spring physics, ink accents and keyboard behaviour.
             </p>
@@ -226,6 +229,9 @@ function GalleryInner() {
     radioGroupMeta,
     tooltipMeta,
     popoverMeta,
+    accordionMeta,
+    avatarMeta,
+    cardMeta,
   ] = components
 
   const save = () => {
@@ -431,8 +437,21 @@ function GalleryInner() {
       <section className="relative overflow-hidden border-b-2 border-line">
         <div aria-hidden="true" className="speedlines absolute inset-0 opacity-60" />
         <div aria-hidden="true" className="halftone absolute inset-0 opacity-20" />
+        <div className="sakura-rain" aria-hidden="true">
+          <span className="sakura-petal" />
+          <span className="sakura-petal" />
+          <span className="sakura-petal" />
+          <span className="sakura-petal" />
+          <span className="sakura-petal" />
+          <span className="sakura-petal" />
+          <span className="sakura-petal" />
+          <span className="sakura-petal" />
+          <span className="sakura-petal" />
+          <span className="sakura-petal" />
+        </div>
+        <div aria-hidden="true" className="seigaiha-wave" />
 
-        <Reveal className="relative mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
+        <Reveal className="relative z-10 mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-line bg-panel px-3 py-1 text-xs font-bold shadow-manga-sm">
               <span className="size-2 rounded-full bg-accent" />
@@ -807,6 +826,49 @@ function GalleryInner() {
             {componentSlug === 'popover' ? (
             <ComponentSection meta={popoverMeta}>
               <PopoverExample />
+            </ComponentSection>
+            ) : null}
+
+            {componentSlug === 'accordion' ? (
+            <ComponentSection meta={accordionMeta}>
+              <AnimeAccordion defaultValue="one">
+                <AnimeAccordion.Item value="one">
+                  <AnimeAccordion.Trigger>First panel</AnimeAccordion.Trigger>
+                  <AnimeAccordion.Content>
+                    Spring-loaded details live here.
+                  </AnimeAccordion.Content>
+                </AnimeAccordion.Item>
+                <AnimeAccordion.Item value="two">
+                  <AnimeAccordion.Trigger>Second panel</AnimeAccordion.Trigger>
+                  <AnimeAccordion.Content>
+                    Another panel with a manga border.
+                  </AnimeAccordion.Content>
+                </AnimeAccordion.Item>
+              </AnimeAccordion>
+            </ComponentSection>
+            ) : null}
+
+            {componentSlug === 'avatar' ? (
+            <ComponentSection meta={avatarMeta}>
+              <div className="flex flex-wrap items-center gap-4">
+                <AnimeAvatar size="sm" fallback="桜" />
+                <AnimeAvatar size="md" fallback="AK" status="online" />
+                <AnimeAvatar size="lg" fallback="ME" status="busy" />
+                <AnimeAvatar size="xl" fallback="UI" status="offline" />
+              </div>
+            </ComponentSection>
+            ) : null}
+
+            {componentSlug === 'card' ? (
+            <ComponentSection meta={cardMeta}>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <AnimeCard title="Mission notes" description="Keep the page in view." interactive>
+                  Cross before the bell. Keep the scroll dry.
+                </AnimeCard>
+                <AnimeCard title="Rank up" variant="accent">
+                  You earned 120 XP and a rare sword.
+                </AnimeCard>
+              </div>
             </ComponentSection>
             ) : null}
 

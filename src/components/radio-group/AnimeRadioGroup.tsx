@@ -74,9 +74,9 @@ export const AnimeRadioGroupItem = forwardRef<
     >
       <span
         aria-hidden="true"
-        className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-line bg-panel transition-colors group-data-[state=checked]:border-accent"
+        className="relative mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-line bg-panel transition-colors group-data-[state=checked]:border-accent"
       >
-        <RadioGroup.Indicator className="grid place-items-center">
+        <RadioGroup.Indicator className="anime-radio-indicator absolute inset-0 grid place-items-center">
           <motion.span
             initial={reduced ? false : { scale: 0 }}
             animate={{ scale: 1 }}
@@ -85,7 +85,7 @@ export const AnimeRadioGroupItem = forwardRef<
                 ? { duration: 0 }
                 : { type: 'spring', stiffness: 660, damping: 24, mass: 0.6 }
             }
-            className="size-2.5 rounded-full bg-accent"
+            className="anime-radio-dot block size-2.5 rounded-full bg-accent"
           />
         </RadioGroup.Indicator>
       </span>

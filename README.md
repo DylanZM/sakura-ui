@@ -47,10 +47,13 @@ export function Root() {
 
 | Component | What it does |
 | --- | --- |
+| `AnimeAccordion` | Collapsible panels with a spring-loaded chevron. |
+| `AnimeAvatar` | Portrait with a spring entrance and status dot. |
 | `AnimeButton` | Squash on press, particle burst and an onomatopoeia. Variants: `primary`, `secondary`, `ghost`, `danger`. |
 | `AnimeToggle` | Spring-loaded switch with an ink splash. |
 | `AnimeCheckbox` | Hand-drawn tick, crystal shards and an indeterminate state. |
 | `AnimeInput` | Ink dust on every keystroke and a shake when it errors. |
+| `AnimeCard` | Manga panel surface with a hover lift and accent stamp. |
 | `AnimeTabs` | Spring-sliding indicator with keyboard support. Pass `effects={false}` for quiet tabs. |
 | `AnimeToast` | Notifications with a seal, life bar and pause on hover. |
 | `AnimeDialog` | Modal panel with an ink overlay, focus trap and animated close. |

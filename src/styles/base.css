@@ -239,6 +239,23 @@
   }
 }
 
+@keyframes anime-sheet-smoke {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.28) rotate(-10deg);
+  }
+  16% {
+    opacity: 0.88;
+  }
+  56% {
+    opacity: 0.52;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 84px), var(--dy, -14px), 0) scale(1.55) rotate(9deg);
+  }
+}
+
 @keyframes anime-radio-check {
   0% {
     scale: 1;
@@ -432,6 +449,159 @@
   animation-delay: 80ms;
 }
 
+.anime-radio-indicator {
+  pointer-events: none;
+}
+
+.anime-radio-dot {
+  transform-origin: center;
+}
+
+.anime-sheet-smoke {
+  border-radius: inherit;
+}
+
+.anime-sheet-smoke i {
+  position: absolute;
+  display: block;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--panel) 52%, #fff) 0 16%,
+    color-mix(in srgb, var(--ink-soft) 30%, var(--panel)) 50%,
+    transparent 73%
+  );
+  opacity: 0;
+  filter: blur(2.4px);
+  transform-origin: center;
+  animation: anime-sheet-smoke 1150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anime-sheet-smoke i::before,
+.anime-sheet-smoke i::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.anime-sheet-smoke i::before {
+  left: -26%;
+  top: -32%;
+  width: 62%;
+  height: 62%;
+}
+
+.anime-sheet-smoke i::after {
+  right: -24%;
+  bottom: -28%;
+  width: 52%;
+  height: 52%;
+}
+
+.anime-sheet-smoke i:nth-child(1) {
+  left: -22px;
+  top: 10%;
+  --dx: 88px;
+  --dy: -18px;
+  animation-delay: 80ms;
+}
+
+.anime-sheet-smoke i:nth-child(2) {
+  left: -14px;
+  top: 26%;
+  width: 64px;
+  height: 64px;
+  --dx: 112px;
+  --dy: 8px;
+  animation-delay: 130ms;
+}
+
+.anime-sheet-smoke i:nth-child(3) {
+  left: -28px;
+  top: 42%;
+  width: 104px;
+  height: 104px;
+  --dx: 74px;
+  --dy: 18px;
+  animation-delay: 170ms;
+}
+
+.anime-sheet-smoke i:nth-child(4) {
+  left: -10px;
+  top: 60%;
+  width: 58px;
+  height: 58px;
+  --dx: 118px;
+  --dy: -8px;
+  animation-delay: 210ms;
+}
+
+.anime-sheet-smoke i:nth-child(5) {
+  left: -24px;
+  top: 76%;
+  width: 78px;
+  height: 78px;
+  --dx: 96px;
+  --dy: 12px;
+  animation-delay: 250ms;
+}
+
+.anime-sheet-content[data-side='left'] .anime-sheet-smoke i {
+  left: auto;
+  right: -22px;
+  --dx: -88px;
+}
+
+.anime-sheet-content[data-side='left'] .anime-sheet-smoke i:nth-child(2) {
+  right: -14px;
+  --dx: -112px;
+}
+
+.anime-sheet-content[data-side='left'] .anime-sheet-smoke i:nth-child(3) {
+  right: -28px;
+  --dx: -74px;
+}
+
+.anime-sheet-content[data-side='left'] .anime-sheet-smoke i:nth-child(4) {
+  right: -10px;
+  --dx: -118px;
+}
+
+.anime-sheet-content[data-side='left'] .anime-sheet-smoke i:nth-child(5) {
+  right: -24px;
+  --dx: -96px;
+}
+
+.anime-sheet-content[data-side='bottom'] .anime-sheet-smoke i {
+  top: -26px;
+  left: 10%;
+  --dx: 0px;
+  --dy: -92px;
+}
+
+.anime-sheet-content[data-side='bottom'] .anime-sheet-smoke i:nth-child(2) {
+  top: -18px;
+  left: 28%;
+}
+
+.anime-sheet-content[data-side='bottom'] .anime-sheet-smoke i:nth-child(3) {
+  top: -30px;
+  left: 47%;
+}
+
+.anime-sheet-content[data-side='bottom'] .anime-sheet-smoke i:nth-child(4) {
+  top: -14px;
+  left: 66%;
+}
+
+.anime-sheet-content[data-side='bottom'] .anime-sheet-smoke i:nth-child(5) {
+  top: -24px;
+  left: 84%;
+}
+
 .anime-radio-item::before {
   content: '';
   position: absolute;
@@ -464,6 +634,148 @@
   animation: anime-pop-out 100ms ease-in both;
 }
 
+/* Accordion, avatar and card */
+.anime-accordion-arrow {
+  transition: rotate 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.anime-accordion-arrow[data-open='true'] {
+  rotate: 180deg;
+}
+
+.anime-accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms ease;
+}
+
+.anime-accordion-content[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.anime-accordion-inner {
+  overflow: hidden;
+}
+
+.anime-avatar {
+  animation: anime-avatar-in 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.anime-avatar-image {
+  animation: anime-avatar-image-in 320ms ease-out both;
+}
+
+.anime-card[data-interactive='true'] {
+  transition:
+    translate 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.anime-card[data-interactive='true']:hover {
+  translate: 0 -4px;
+  scale: 1.01;
+  box-shadow: var(--shadow-manga-lg);
+}
+
+/* Sakura petals + seigaiha tide on the home hero */
+.sakura-rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sakura-petal {
+  position: absolute;
+  top: -12%;
+  width: 12px;
+  height: 16px;
+  border-radius: 12px 2px 12px 2px;
+  background: linear-gradient(135deg, #ffe2ec 0%, #ffb1c9 52%, #ff7da7 100%);
+  box-shadow: 0 2px 5px color-mix(in srgb, var(--sakura) 22%, transparent);
+  opacity: 0;
+  animation: sakura-fall 13s linear infinite;
+}
+
+.sakura-petal:nth-child(1) { left: 5%; animation-delay: -2s; animation-duration: 14s; scale: 0.75; }
+.sakura-petal:nth-child(2) { left: 16%; animation-delay: -7s; animation-duration: 17s; scale: 0.55; }
+.sakura-petal:nth-child(3) { left: 28%; animation-delay: -4s; animation-duration: 12s; scale: 1; }
+.sakura-petal:nth-child(4) { left: 42%; animation-delay: -10s; animation-duration: 19s; scale: 0.65; }
+.sakura-petal:nth-child(5) { left: 57%; animation-delay: -6s; animation-duration: 15s; scale: 0.9; }
+.sakura-petal:nth-child(6) { left: 69%; animation-delay: -1s; animation-duration: 13s; scale: 0.7; }
+.sakura-petal:nth-child(7) { left: 81%; animation-delay: -8s; animation-duration: 18s; scale: 1.05; }
+.sakura-petal:nth-child(8) { left: 92%; animation-delay: -3s; animation-duration: 16s; scale: 0.6; }
+.sakura-petal:nth-child(9) { left: 12%; animation-delay: -12s; animation-duration: 20s; scale: 0.5; }
+.sakura-petal:nth-child(10) { left: 74%; animation-delay: -5s; animation-duration: 14s; scale: 0.8; }
+
+.seigaiha-wave {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -1px;
+  height: 74px;
+  opacity: 0.42;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 50% 100%, transparent 32%, color-mix(in srgb, var(--line) 15%, transparent) 33% 34%, transparent 35%),
+    radial-gradient(circle at 100% 100%, transparent 32%, color-mix(in srgb, var(--line) 15%, transparent) 33% 34%, transparent 35%),
+    radial-gradient(circle at 0% 100%, transparent 32%, color-mix(in srgb, var(--line) 15%, transparent) 33% 34%, transparent 35%);
+  background-size: 76px 38px;
+  mask-image: linear-gradient(to top, black 10%, transparent 90%);
+  animation: seigaiha-drift 24s linear infinite;
+}
+
+@keyframes sakura-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+  }
+  8% {
+    opacity: 0.82;
+  }
+  82% {
+    opacity: 0.48;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(8vw, 92vh, 0) rotate(420deg);
+  }
+}
+
+@keyframes seigaiha-drift {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 152px 0, 152px 0, 152px 0;
+  }
+}
+
+@keyframes anime-avatar-in {
+  from {
+    opacity: 0;
+    scale: 0.86;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes anime-avatar-image-in {
+  from {
+    scale: 1.08;
+  }
+  to {
+    scale: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anime-overlay,
   .anime-dialog-content,
@@ -474,8 +786,23 @@
   .anime-title-in,
   .anime-stamp,
   .anime-select-item,
-  .anime-radio-item {
+  .anime-radio-item,
+  .anime-avatar,
+  .anime-avatar-image {
     animation-duration: 1ms !important;
     animation-delay: 0ms !important;
+  }
+
+  .sakura-petal,
+  .anime-sheet-smoke {
+    display: none;
+  }
+
+  .seigaiha-wave {
+    animation: none;
+  }
+
+  .anime-accordion-content {
+    transition-duration: 1ms !important;
   }
 }

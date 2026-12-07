@@ -94,7 +94,7 @@ export function ChangelogPage() {
       <Reveal>
       <section className="mt-10 grid gap-3 sm:grid-cols-3">
         {[
-          ['Now', 'Twelve components, CLI, themes and docs.'],
+          ['Now', 'Fifteen components, CLI, themes and docs.'],
           ['Next', 'More motion signatures, RTL and a block gallery.'],
           ['Later', 'More compositions, recipes and integrations.'],
         ].map(([title, text]) => (
