@@ -89,16 +89,6 @@ export const AnimeSheetContent = forwardRef<HTMLDivElement, AnimeSheetContentPro
             aria-hidden="true"
             className="anime-sheet-lines halftone pointer-events-none absolute inset-0"
           />
-          <span
-            aria-hidden="true"
-            className="anime-sheet-smoke pointer-events-none absolute inset-0 overflow-hidden"
-          >
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
           {title ? (
             <Dialog.Title className="anime-title-in manga-title text-2xl">{title}</Dialog.Title>
           ) : null}
