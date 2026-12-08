@@ -581,10 +581,15 @@ const add = async (registry, ids, options) => {
   if (styled?.changed) {
     console.log(`Wired styles into ${relative(cwd, styled.cssFile)}`)
   } else if (!styled) {
+    const exampleCssDir = dirname(join(cwd, 'src/index.css'))
+    const importPath = toPosix(relativeImport(exampleCssDir, indexCss))
+    const sourcePath = toPosix(relativeImport(exampleCssDir, target))
     console.log('')
-    console.log('Could not find a Tailwind CSS entry. Add this to your global CSS:')
-    console.log(`  @import '${toPosix(relative(cwd, indexCss))}';`)
-    console.log(`  @source '${toPosix(relative(cwd, target))}';`)
+    console.log('Could not find a Tailwind CSS entry.')
+    console.log('Install Tailwind and add this to your CSS entry, e.g. src/index.css:')
+    console.log("  @import 'tailwindcss';")
+    console.log(`  @import '${importPath}';`)
+    console.log(`  @source '${sourcePath}';`)
   }
 
   if (cssVarsApplied) {
@@ -634,7 +639,9 @@ const init = async (options) => {
 
   console.log(`Created ${relative(cwd, configPath)}`)
   console.log(`  install target: ${uiAlias}`)
-  console.log(`  tailwind css: ${cssRel || 'not found (set it manually)'}`)
+  console.log(
+    `  tailwind css: ${cssRel || 'not found (install Tailwind and configure your CSS entry)'}`,
+  )
   console.log('')
   console.log('Next: npx @dylanzm/sakura-ui add button')
 }
