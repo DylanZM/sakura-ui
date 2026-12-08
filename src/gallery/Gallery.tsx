@@ -31,7 +31,14 @@ import {
   SheetExample,
   TooltipExample,
 } from './CompositionExamples'
-import { components, installCode, navSections, sectionIds, type ComponentMeta } from './data'
+import {
+  components,
+  installCode,
+  navSections,
+  requirementsCode,
+  sectionIds,
+  type ComponentMeta,
+} from './data'
 import { ThemeProvider, useTheme } from '@/lib/theme'
 
 function HeroPanel() {
@@ -268,6 +275,7 @@ function GalleryInner() {
   const [email, setEmail] = useState('')
   const [emailError, setEmailError] = useState<string>()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [componentQuery, setComponentQuery] = useState('')
   const location = useLocation()
   const navigate = useNavigate()
   const pathname = location.pathname
@@ -336,13 +344,29 @@ function GalleryInner() {
     pathname === '/examples' ||
     (page === 'components' && componentSlug !== undefined && sectionIds.includes(componentSlug))
 
-  const linkClass = (id: string) =>
+  const sideLinkClass = (isActive: boolean) =>
     cn(
-      'flex items-center gap-2 rounded-lg border-2 px-3 py-1.5 text-sm font-semibold transition-colors',
-      active === id
+      'group flex items-center justify-between gap-2 rounded-lg border-2 px-2.5 py-1.5 text-sm font-semibold transition-colors',
+      isActive
         ? 'border-line bg-accent text-accent-ink shadow-manga-sm'
         : 'border-transparent text-ink-soft hover:border-line hover:bg-panel hover:text-ink',
     )
+
+  const sidebarQuery = componentQuery.trim().toLowerCase()
+  const sidebarItems = components.filter(
+    (component) =>
+      !sidebarQuery ||
+      [component.name, component.id, component.jp, component.tag].some((value) =>
+        value.toLowerCase().includes(sidebarQuery),
+      ),
+  )
+  const sidebarCount = sidebarItems.length
+
+  const guideLinks = [
+    { label: 'Overview', to: '/components', current: active === 'components' && !componentSlug },
+    { label: 'Docs', to: '/components/get-started', current: active === 'get-started' },
+    { label: 'Examples', to: '/examples', current: page === 'examples' },
+  ]
 
   if (!isKnownPath) {
     return <Navigate to={page === 'components' ? '/components' : '/'} replace />
@@ -363,6 +387,8 @@ function GalleryInner() {
       current: pathname === '/components/get-started',
     },
   ]
+
+  const desktopNavItems = navItems
 
   return (
     <div id="top">
@@ -385,7 +411,7 @@ function GalleryInner() {
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-            {navItems.map((item) => (
+            {desktopNavItems.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
@@ -519,8 +545,8 @@ function GalleryInner() {
         </div>
         <div aria-hidden="true" className="seigaiha-wave" />
 
-        <Reveal className="relative z-10 mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
-          <div>
+        <Reveal className="relative z-10 mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[1.08fr_0.92fr] lg:items-center [&>*]:min-w-0">
+          <div className="min-w-0">
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-line bg-panel px-3 py-1 text-xs font-bold shadow-manga-sm">
               <span className="size-2 rounded-full bg-accent" />
               v0.2 · Component library
@@ -543,12 +569,35 @@ function GalleryInner() {
               that refuse to blend in.
             </p>
 
-            <div className="mt-4 max-w-xl">
+            <div className="mt-4 max-w-xl min-w-0">
               <AnimeCodeBlock
-                code={'npx @dylanzm/sakura-ui init\nnpx @dylanzm/sakura-ui add button'}
+                code={`npx @dylanzm/sakura-ui init
+npx @dylanzm/sakura-ui add button`}
                 language="bash"
                 showLanguage={false}
                 showLineNumbers={false}
+                packageManagers={[
+                  {
+                    name: 'npm',
+                    command: `npx @dylanzm/sakura-ui init
+npx @dylanzm/sakura-ui add button`,
+                  },
+                  {
+                    name: 'pnpm',
+                    command: `pnpm dlx @dylanzm/sakura-ui init
+pnpm dlx @dylanzm/sakura-ui add button`,
+                  },
+                  {
+                    name: 'yarn',
+                    command: `yarn dlx @dylanzm/sakura-ui init
+yarn dlx @dylanzm/sakura-ui add button`,
+                  },
+                  {
+                    name: 'bun',
+                    command: `bunx @dylanzm/sakura-ui init
+bunx @dylanzm/sakura-ui add button`,
+                  },
+                ]}
               />
             </div>
 
@@ -593,43 +642,90 @@ function GalleryInner() {
           <ClosingCta />
         </>
       ) : page === 'components' ? (
-      <div className="mx-auto max-w-7xl px-5 lg:grid lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-10">
+      <div className="mx-auto max-w-7xl px-5 lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10">
         <aside className="hidden lg:block">
-          <div className="sticky top-24 py-12">
-            <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
-              Components
-            </p>
-            <ul className="flex flex-col gap-1">
-              <li>
-                <Link to="/components" className={linkClass('components')}>
-                  Overview
-                </Link>
-              </li>
-              {components.map((component) => (
-                <li key={component.id}>
-                  <Link to={`/components/${component.id}`} className={linkClass(component.id)}>
-                    <span className="text-[10px] font-bold opacity-60">{component.index}</span>
-                    {component.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div className="no-scrollbar sticky top-24 max-h-[calc(100dvh-12rem)] overflow-y-auto overscroll-contain py-12 pr-2">
+            <div className="px-2">
+              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
+                Documentation
+              </p>
+              <p className="manga-title mt-1 text-xl leading-none">Components</p>
+            </div>
 
-            <p className="mb-2 mt-7 px-3 text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
-              Guides
-            </p>
-            <ul className="flex flex-col gap-1">
-              <li>
-                <Link to="/components/get-started" className={linkClass('get-started')}>
-                  Setup
-                </Link>
-              </li>
-            </ul>
+            <div className="relative mt-4">
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-ink-soft"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.2}
+                strokeLinecap="round"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                type="search"
+                value={componentQuery}
+                onChange={(event) => setComponentQuery(event.target.value)}
+                placeholder="Search components"
+                aria-label="Search components"
+                className="w-full rounded-lg border-2 border-line bg-panel py-1.5 pl-8 pr-2 text-xs font-semibold text-ink shadow-manga-sm outline-none transition-colors placeholder:text-ink-soft/70 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sakura"
+              />
+            </div>
+
+            <nav aria-label="Documentation" className="mt-5 flex flex-col gap-5">
+              <div>
+                <p className="mb-1.5 px-2 text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
+                  Get started
+                </p>
+                <ul className="flex flex-col gap-0.5">
+                  {guideLinks.map((link) => (
+                    <li key={link.to}>
+                      <Link to={link.to} className={sideLinkClass(link.current)}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <p className="mb-1.5 px-2 text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
+                  Components
+                </p>
+
+                <ul className="flex flex-col gap-0.5">
+                  {sidebarItems.map((component) => (
+                    <li key={component.id}>
+                      <Link
+                        to={`/components/${component.id}`}
+                        className={sideLinkClass(active === component.id)}
+                      >
+                        <span className="flex min-w-0 items-center gap-2">
+                          <span className="text-[10px] font-bold opacity-50">
+                            {component.index}
+                          </span>
+                          <span className="truncate">{component.name}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+
+                {sidebarCount === 0 ? (
+                  <p className="px-2 py-3 text-xs leading-snug text-ink-soft">
+                    No components match “{componentQuery}”.
+                  </p>
+                ) : null}
+              </div>
+            </nav>
 
             <div className="mt-8 rounded-xl border-2 border-line bg-panel p-3 shadow-manga-sm">
-              <p className="manga-title text-lg">v0.2.0</p>
+              <p className="manga-title text-base">Open code</p>
               <p className="mt-1 text-[11px] leading-snug text-ink-soft">
-                Springs · Ink · Katakana
+                Copy the source, then edit it like your own.
               </p>
               <a
                 href="https://github.com/DylanZM/sakura-ui"
@@ -973,10 +1069,109 @@ export function Save() {
                   <h2 className="manga-title mt-1 text-3xl">Setup</h2>
                   <p className="jp text-[11px] tracking-[0.24em] text-ink-soft">はじめよう</p>
                 </div>
-                <p className="max-w-xs text-sm leading-snug text-ink-soft">
-                  Three providers and the whole app gets ink, springs and katakana.
-                </p>
               </div>
+
+              <Reveal>
+              <div className="mt-6 rounded-2xl border-2 border-line bg-paper-2/50 p-4 sm:p-5">
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
+                      Before you start
+                    </p>
+                    <h3 className="manga-title mt-1 text-xl">Requirements</h3>
+                  </div>
+                </div>
+
+                <div className="mt-4 grid gap-3 md:grid-cols-3">
+                  {[
+                    ['Runtime', 'React 18.3+ or 19 with react-dom already installed.'],
+                    ['Styling', 'Tailwind CSS v4 connected to a global CSS entry.'],
+                    ['Tooling', 'Node.js 18+ and npm, pnpm, yarn or bun.'],
+                  ].map(([title, text]) => (
+                    <div key={title} className="rounded-xl border-2 border-line bg-panel p-3">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-soft">
+                        {title}
+                      </p>
+                      <p className="mt-1 text-xs leading-snug">{text}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] xl:items-start">
+                  <div className="rounded-xl border-2 border-line bg-panel p-4">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-soft">
+                      Vite setup checklist
+                    </p>
+                    <ol className="mt-3 grid gap-2.5">
+                      {[
+                        <span key="install">
+                          Install Tailwind v4 with the command on the right.
+                        </span>,
+                        <span key="vite">
+                          Add{' '}
+                          <code className="font-mono font-bold text-ink">tailwindcss()</code> to{' '}
+                          <code className="font-mono font-bold text-ink">vite.config.ts</code>.
+                        </span>,
+                        <span key="css">
+                          Import Tailwind in your CSS entry with{' '}
+                          <code className="font-mono font-bold text-ink">
+                            @import 'tailwindcss';
+                          </code>
+                        </span>,
+                        <span key="cli">
+                          Run{' '}
+                          <code className="font-mono font-bold text-ink">
+                            npx @dylanzm/sakura-ui init
+                          </code>{' '}
+                          once, then add components.
+                        </span>,
+                      ].map((step, index) => (
+                        <li
+                          key={index}
+                          className="flex gap-2.5 text-xs leading-snug text-ink-soft"
+                        >
+                          <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 border-line bg-accent text-[9px] font-black text-accent-ink">
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ol>
+                    <p className="mt-3 border-t-2 border-line pt-3 text-[11px] leading-snug text-ink-soft">
+                      Not using Vite? Keep your existing Tailwind v4 setup and skip steps 1–2.
+                    </p>
+                  </div>
+
+                  <div className="grid gap-3">
+                    <AnimeCodeBlock
+                      code={requirementsCode}
+                      label="terminal"
+                      language="bash"
+                      showLanguage={false}
+                      showLineNumbers={false}
+                      packageManagers={[
+                        { name: 'npm', command: 'npm install tailwindcss @tailwindcss/vite' },
+                        { name: 'pnpm', command: 'pnpm add tailwindcss @tailwindcss/vite' },
+                        { name: 'yarn', command: 'yarn add tailwindcss @tailwindcss/vite' },
+                        { name: 'bun', command: 'bun add tailwindcss @tailwindcss/vite' },
+                      ]}
+                    />
+                    <div className="rounded-xl border-2 border-line bg-panel p-3 text-[11px] leading-snug text-ink-soft">
+                      <p className="font-bold text-ink">The CLI handles runtime packages.</p>
+                      <p className="mt-1">
+                        <code className="font-mono font-bold text-ink">motion</code>,{' '}
+                        <code className="font-mono font-bold text-ink">clsx</code>,{' '}
+                        <code className="font-mono font-bold text-ink">tailwind-merge</code>,{' '}
+                        <code className="font-mono font-bold text-ink">lucide</code> and the Radix
+                        primitives are installed automatically. Components ship as{' '}
+                        <code className="font-mono font-bold text-ink">.tsx</code>, so TypeScript is
+                        recommended.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </Reveal>
 
               <Reveal>
               <div className="mt-6 grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
@@ -1028,11 +1223,13 @@ export function Save() {
                 <div>
                   <p className="text-sm font-bold">Only need one component?</p>
                   <p className="mt-1 text-xs leading-snug text-ink-soft">
-                    The CLI copies the component into{' '}
-                    <code className="font-mono font-bold text-ink">src/components</code> and its
-                    helpers into{' '}
-                    <code className="font-mono font-bold text-ink">src/components/sakura-ui</code>,
-                    so you can edit it like your own code.
+                    <code className="font-mono font-bold text-ink">init</code> sets up the shared
+                    helpers and styles in{' '}
+                    <code className="font-mono font-bold text-ink">src/components/sakura-ui</code>{' '}
+                    once; each <code className="font-mono font-bold text-ink">add</code> drops just
+                    that component into{' '}
+                    <code className="font-mono font-bold text-ink">src/components</code>, so you can
+                    edit it like your own code.
                   </p>
                   <p className="mt-2 font-mono text-[11px] text-ink-soft">
                     npx @dylanzm/sakura-ui add button

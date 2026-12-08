@@ -10,14 +10,15 @@ const registryPath = join(packageRoot, 'registry.json')
 const help = `Sakura UI CLI
 
 Usage:
-  npx @dylanzm/sakura-ui init [--force]
+  npx @dylanzm/sakura-ui init [--dir <path>] [--force] [--no-install]
   npx @dylanzm/sakura-ui add <component...> [--dir <path>] [--force] [--no-install]
   npx @dylanzm/sakura-ui list
   npx @dylanzm/sakura-ui --help
 
 Commands:
-  init               Create components.json for this project
-  add                Copy components, install dependencies and wire the CSS
+  init               Prepare the project once: config, shared helpers, providers,
+                     styles, base dependencies and CSS wiring
+  add                Copy components and install the packages they need
   list               Show available components
 
 Options:
@@ -506,14 +507,94 @@ const wireStyles = async (cwd, target, configuredCss, layout) => {
   return { cssFile, changed: true }
 }
 
-const add = async (registry, ids, options) => {
-  const cwd = process.cwd()
-  const config = await readComponentsConfig(cwd)
+const unique = (list) => [...new Set(list)]
+
+const resolveTarget = async (cwd, config, options) => {
   const layout = layoutFor(config)
   let target = resolve(cwd, await resolveTargetDir(cwd, config, options.dir))
 
   if (layout === 'components' && options.dir && basename(target) !== 'sakura-ui') {
     target = join(target, 'sakura-ui')
+  }
+
+  return { layout, target }
+}
+
+const copyItems = async (items, target, layout, force) => {
+  const copied = []
+  const skipped = []
+
+  for (const item of items) {
+    let copiedAny = false
+
+    for (const file of item.files) {
+      const source = join(packageRoot, file.path)
+      const destination = fileDestination(item, file, target, layout)
+      const written = await copyFile(source, destination, force)
+
+      if (!written) continue
+
+      copiedAny = true
+      await rewriteImports(dirname(destination), target, layout)
+    }
+
+    if (copiedAny) copied.push(item.name)
+    else skipped.push(item.name)
+  }
+
+  return { copied, skipped }
+}
+
+const ensureIndexCss = async (target) => {
+  const indexCss = join(target, 'index.css')
+  if (await exists(indexCss)) return false
+
+  await writeFile(indexCss, "@import './styles/tokens.css';\n@import './styles/base.css';\n")
+  return true
+}
+
+const printStyleWiring = async (cwd, target, config, layout, items) => {
+  const styled = await wireStyles(cwd, target, config?.tailwind?.css, layout)
+
+  if (!styled) {
+    const exampleCssDir = dirname(join(cwd, 'src/index.css'))
+    const sourceRoot = layout === 'components' ? dirname(target) : target
+    const importPath = toPosix(relativeImport(exampleCssDir, join(target, 'index.css')))
+    const sourcePath = toPosix(relativeImport(exampleCssDir, sourceRoot))
+
+    console.log('')
+    console.log('Could not find a Tailwind CSS entry.')
+    console.log('Install Tailwind and add this to your CSS entry, e.g. src/index.css:')
+    console.log("  @import 'tailwindcss';")
+    console.log(`  @import '${importPath}';`)
+    console.log(`  @source '${sourcePath}';`)
+    return
+  }
+
+  if (styled.changed) console.log(`Wired styles into ${relative(cwd, styled.cssFile)}`)
+
+  const cssVarsApplied = await applyCssVars(styled.cssFile, items)
+  if (cssVarsApplied) console.log(`Injected theme variables into ${relative(cwd, styled.cssFile)}`)
+}
+
+const printDependencies = (result, options) => {
+  if (result.installed.length > 0) console.log(`Installed: ${result.installed.join(', ')}`)
+  if (result.skipped.length > 0) console.log(`Already available: ${result.skipped.join(', ')}`)
+  if (!options.install && result.missing.length > 0) {
+    const manager = result.manager ?? 'npm'
+    const verb = manager === 'npm' ? 'install' : 'add'
+    console.log(`Install manually: ${manager} ${verb} ${result.missing.join(' ')}`)
+  }
+}
+
+const add = async (registry, ids, options) => {
+  const cwd = process.cwd()
+  const config = await readComponentsConfig(cwd)
+
+  if (!config) {
+    console.error('No components.json found. Run `npx @dylanzm/sakura-ui init` first.')
+    process.exitCode = 1
+    return
   }
 
   const { unknown, items } = resolveItems(registry, ids)
@@ -530,136 +611,102 @@ const add = async (registry, ids, options) => {
     return
   }
 
-  const added = []
-  const skipped = []
+  const { layout, target } = await resolveTarget(cwd, config, options)
+  const shared = items.filter((item) => item.type === 'registry:lib')
+  const components = items.filter((item) => item.type === 'registry:ui')
 
-  for (const item of items) {
-    let copiedAny = false
+  await copyItems(shared, target, layout, options.force)
+  await ensureIndexCss(target)
 
-    for (const file of item.files) {
-      const source = join(packageRoot, file.path)
-      const destination = fileDestination(item, file, target, layout)
-      const copied = await copyFile(source, destination, options.force)
-      if (copied) {
-        copiedAny = true
-        if (item.type === 'registry:ui') {
-          await rewriteImports(dirname(destination), target, layout)
-        }
-      }
-    }
+  const { copied, skipped } = await copyItems(components, target, layout, options.force)
 
-    if (item.type !== 'registry:ui') continue
-    if (copiedAny) added.push(item.name)
-    else skipped.push(item.name)
-  }
-
-  const indexCss = join(target, 'index.css')
-  if (!(await exists(indexCss))) {
-    await writeFile(indexCss, "@import './styles/tokens.css';\n@import './styles/base.css';\n")
-  }
-
-  const dependencies = [
-    ...new Set(items.flatMap((item) => item.dependencies ?? [])),
-  ].sort()
-
+  const dependencies = unique(components.flatMap((item) => item.dependencies ?? [])).sort()
   const result = await installDependencies(cwd, dependencies, { install: options.install })
-
-  const styled = await wireStyles(cwd, target, config?.tailwind?.css, layout)
-  const cssVarsApplied = styled ? await applyCssVars(styled.cssFile, items) : false
 
   console.log(`Prepared ${relative(cwd, target)}.`)
 
-  if (added.length > 0) {
-    const unique = [...new Set(added)]
-    console.log(`Added ${unique.join(', ')}`)
-  }
-
+  if (copied.length > 0) console.log(`Added ${unique(copied).join(', ')}`)
   if (skipped.length > 0) {
-    const unique = [...new Set(skipped)]
-    console.warn(`Skipped ${unique.join(', ')} (already present, use --force to overwrite)`)
+    console.warn(
+      `Skipped ${unique(skipped).join(', ')} (already present, use --force to overwrite)`,
+    )
   }
 
-  if (dependencies.length > 0) {
-    if (result.installed.length > 0) console.log(`Installed: ${result.installed.join(', ')}`)
-    if (result.skipped.length > 0) {
-      console.log(`Already available: ${result.skipped.join(', ')}`)
-    }
-    if (!options.install && result.missing.length > 0) {
-      const manager = result.manager ?? 'npm'
-      const verb = manager === 'npm' ? 'install' : 'add'
-      console.log(`Install manually: ${manager} ${verb} ${result.missing.join(' ')}`)
-    }
-  }
-
-  if (styled?.changed) {
-    console.log(`Wired styles into ${relative(cwd, styled.cssFile)}`)
-  } else if (!styled) {
-    const exampleCssDir = dirname(join(cwd, 'src/index.css'))
-    const sourceRoot = layout === 'components' ? dirname(target) : target
-    const importPath = toPosix(relativeImport(exampleCssDir, indexCss))
-    const sourcePath = toPosix(relativeImport(exampleCssDir, sourceRoot))
-    console.log('')
-    console.log('Could not find a Tailwind CSS entry.')
-    console.log('Install Tailwind and add this to your CSS entry, e.g. src/index.css:')
-    console.log("  @import 'tailwindcss';")
-    console.log(`  @import '${importPath}';`)
-    console.log(`  @source '${sourcePath}';`)
-  }
-
-  if (cssVarsApplied) {
-    console.log(`Injected theme variables into ${relative(cwd, styled.cssFile)}`)
-  }
+  printDependencies(result, options)
+  await printStyleWiring(cwd, target, config, layout, components)
 }
 
 const init = async (options) => {
   const cwd = process.cwd()
   const configPath = join(cwd, 'components.json')
+  const existing = await readComponentsConfig(cwd)
+  let config = existing
 
-  if ((await exists(configPath)) && !options.force) {
-    console.log('components.json already exists. Use --force to overwrite it.')
-    return
+  if (existing && !options.force) {
+    console.log('components.json already exists, keeping it (use --force to regenerate).')
+  } else {
+    const aliasMap = await detectAliasMap(cwd)
+    const cssFile = await findTailwindCss(cwd)
+    const cssRel = cssFile ? toPosix(relative(cwd, cssFile)) : ''
+
+    const componentsDir = toPosix(aliasMap ? join(aliasMap.base, 'components') : 'src/components')
+    const sharedDir = toPosix(join(componentsDir, 'sakura-ui'))
+    const componentsAlias =
+      toAliasPath(componentsDir, aliasMap) ?? `@/${componentsDir.replace(/^src\//, '')}`
+    const uiAlias = toAliasPath(sharedDir, aliasMap) ?? `@/${sharedDir.replace(/^src\//, '')}`
+
+    config = {
+      $schema: 'https://ui.shadcn.com/schema.json',
+      style: 'sakura',
+      rsc: false,
+      tsx: true,
+      tailwind: {
+        config: '',
+        css: cssRel,
+        baseColor: 'neutral',
+        cssVariables: true,
+      },
+      aliases: {
+        components: componentsAlias,
+        ui: uiAlias,
+        lib: `${uiAlias}/lib`,
+        utils: `${uiAlias}/lib/cn`,
+      },
+      sakura: {
+        layout: 'components',
+      },
+    }
+
+    await writeFile(configPath, `${JSON.stringify(config, null, 2)}\n`)
+
+    console.log(`Created ${relative(cwd, configPath)}`)
+    console.log(`  components: ${componentsAlias}`)
+    console.log(`  shared code: ${uiAlias}`)
+    console.log(
+      `  tailwind css: ${cssRel || 'not found (install Tailwind and configure your CSS entry)'}`,
+    )
+    console.log('')
   }
 
-  const aliasMap = await detectAliasMap(cwd)
-  const cssFile = await findTailwindCss(cwd)
-  const cssRel = cssFile ? toPosix(relative(cwd, cssFile)) : ''
+  const registry = await loadRegistry()
+  const { layout, target } = await resolveTarget(cwd, config, options)
+  const shared = registry.items.filter((item) => item.type === 'registry:lib')
 
-  const componentsDir = toPosix(aliasMap ? join(aliasMap.base, 'components') : 'src/components')
-  const sharedDir = toPosix(join(componentsDir, 'sakura-ui'))
-  const componentsAlias =
-    toAliasPath(componentsDir, aliasMap) ?? `@/${componentsDir.replace(/^src\//, '')}`
-  const uiAlias = toAliasPath(sharedDir, aliasMap) ?? `@/${sharedDir.replace(/^src\//, '')}`
+  const { copied, skipped } = await copyItems(shared, target, layout, options.force)
+  await ensureIndexCss(target)
 
-  const config = {
-    $schema: 'https://ui.shadcn.com/schema.json',
-    style: 'sakura',
-    rsc: false,
-    tsx: true,
-    tailwind: {
-      config: '',
-      css: cssRel,
-      baseColor: 'neutral',
-      cssVariables: true,
-    },
-    aliases: {
-      components: componentsAlias,
-      ui: uiAlias,
-      lib: `${uiAlias}/lib`,
-      utils: `${uiAlias}/lib/cn`,
-    },
-    sakura: {
-      layout: 'components',
-    },
+  const dependencies = unique(shared.flatMap((item) => item.dependencies ?? [])).sort()
+  const result = await installDependencies(cwd, dependencies, { install: options.install })
+
+  console.log(`Prepared ${relative(cwd, target)} (shared helpers, styles and providers).`)
+
+  if (skipped.length > 0 && copied.length === 0) {
+    console.log('Shared helpers already present (use --force to rewrite them).')
   }
 
-  await writeFile(configPath, `${JSON.stringify(config, null, 2)}\n`)
+  printDependencies(result, options)
+  await printStyleWiring(cwd, target, config, layout, shared)
 
-  console.log(`Created ${relative(cwd, configPath)}`)
-  console.log(`  components: ${componentsAlias}`)
-  console.log(`  shared code: ${uiAlias}`)
-  console.log(
-    `  tailwind css: ${cssRel || 'not found (install Tailwind and configure your CSS entry)'}`,
-  )
   console.log('')
   console.log('Next: npx @dylanzm/sakura-ui add button')
 }

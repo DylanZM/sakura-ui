@@ -109,6 +109,12 @@ export function Section({
               language="bash"
               showLanguage={false}
               showLineNumbers={false}
+              packageManagers={[
+                { name: 'npm', command: `npx @dylanzm/sakura-ui add ${id}` },
+                { name: 'pnpm', command: `pnpm dlx @dylanzm/sakura-ui add ${id}` },
+                { name: 'yarn', command: `yarn dlx @dylanzm/sakura-ui add ${id}` },
+                { name: 'bun', command: `bunx @dylanzm/sakura-ui add ${id}` },
+              ]}
             />
             <AnimeCodeBlock
               code={importCode}

@@ -246,12 +246,12 @@ export function AnimeCodeBlock({
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-2xl border-2 border-line bg-code text-code-ink shadow-manga',
+        'w-full min-w-0 overflow-hidden rounded-2xl border-2 border-line bg-code text-code-ink shadow-manga',
         className,
       )}
       aria-label={ariaLabel ?? (label ? `${label}, ${lines} lines of code` : `${lines} lines of code`)}
     >
-      <div className="flex items-center gap-2.5 border-b border-white/10 bg-white/[0.045] px-3.5 py-2.5">
+      <div className="flex min-w-0 flex-wrap items-center gap-2.5 border-b border-white/10 bg-white/[0.045] px-3.5 py-2.5">
         {packageManagers || language === 'bash' ? (
           <SquareTerminal className="size-5 shrink-0 text-white/35" />
         ) : (
@@ -286,7 +286,7 @@ export function AnimeCodeBlock({
 
         {packageManagers && packageManagers.length > 0 ? (
           <div
-            className="shrink-0"
+            className="order-last w-full min-w-0 sm:order-none sm:w-auto"
             style={
               {
                 '--ink': '#ffffff',
@@ -310,7 +310,7 @@ export function AnimeCodeBlock({
                   <AnimeTabsTrigger
                     key={pm.name}
                     value={pm.name}
-                    className="rounded-md px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider"
+                    className="rounded-md px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider [&>span]:px-1.5 sm:[&>span]:px-2"
                   >
                     {pm.name}
                   </AnimeTabsTrigger>
@@ -324,7 +324,8 @@ export function AnimeCodeBlock({
           type="button"
           onClick={copy}
           aria-label={copied ? 'Code copied to clipboard' : 'Copy code'}
-          className="ml-auto inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.04] px-2 text-[10px] font-semibold tracking-wide text-white/55 transition-all hover:border-white/25 hover:bg-white/[0.08] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sakura"
+          title={copied ? 'Copied' : 'Copy'}
+          className="ml-auto inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] text-white/55 transition-all hover:border-white/25 hover:bg-white/[0.08] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sakura"
         >
           {copied ? (
             <motion.svg
@@ -358,11 +359,13 @@ export function AnimeCodeBlock({
               <path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5" />
             </svg>
           )}
-          <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
+          <span aria-live="polite" className="sr-only">
+            {copied ? 'Copied' : 'Copy'}
+          </span>
         </button>
       </div>
 
-      <div className="flex max-h-[28rem] overflow-auto bg-code">
+      <div className="flex max-h-[28rem] w-full min-w-0 overflow-auto bg-code">
         {showLineNumbers ? (
           <div
             aria-hidden="true"

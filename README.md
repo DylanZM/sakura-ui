@@ -2,6 +2,37 @@
 
 Manga-flavored React components with springs, ink and Japanese onomatopoeia. Squash on press, canvas bursts, ink dust, カチッ and ドン.
 
+## Requirements
+
+- Node.js 18+ and npm, pnpm, yarn or bun.
+- React 18.3+ or 19 with `react-dom`.
+- Tailwind CSS v4 configured before adding components. The CLI looks for a CSS entry that imports Tailwind.
+- TypeScript is recommended, but not required.
+
+For Vite, install Tailwind and add it to `vite.config.ts`:
+
+```bash
+npm install tailwindcss @tailwindcss/vite
+```
+
+```ts
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+})
+```
+
+Your CSS entry must include:
+
+```css
+@import 'tailwindcss';
+```
+
+The CLI installs the runtime dependencies each component needs (`motion`, `clsx`, `tailwind-merge`, `lucide`, `lucide-react`, `morphicons` and the Radix packages).
+
 ## Install with npx
 
 Sakura copies its source into your project, the way shadcn does. Configure the project once, then add the components you need:
@@ -13,7 +44,7 @@ npx @dylanzm/sakura-ui add button toggle checkbox
 npx @dylanzm/sakura-ui list
 ```
 
-`init` writes a `components.json` and wires your Tailwind entry. `add` copies each component into `src/components/<component>`, puts the shared providers, hooks and styles in `src/components/sakura-ui`, rewrites imports to relative paths, detects your package manager and installs the missing dependencies (`motion`, Radix, icons).
+`init` prepares the environment once: writes a `components.json`, copies the shared providers, hooks and styles into `src/components/sakura-ui`, installs the base dependencies (`motion`, `clsx`, `tailwind-merge`) and wires your Tailwind entry. `add` then copies only the component you ask for into `src/components/<component>`, installs the extra packages that component needs (Radix primitives, icons) and rewrites imports to relative paths. Both detect your package manager and skip whatever is already installed, so run `init` once per project and `add` as many times as you need.
 
 ## Setup
 
@@ -104,7 +135,7 @@ Built-in presets: `sakura`, `beni`, `indigo`, `lavender`, `gold`. Switch them wi
 
 ## How the CLI works
 
-`init` writes a `components.json` like shadcn's, detecting your aliases from `tsconfig.json`/`jsconfig.json`, your Tailwind CSS entry and your package manager:
+`init` prepares the whole environment in one shot. It writes a `components.json` like shadcn's, detecting your aliases from `tsconfig.json`/`jsconfig.json`, your Tailwind CSS entry and your package manager:
 
 ```json
 {
@@ -122,7 +153,9 @@ Built-in presets: `sakura`, `beni`, `indigo`, `lavender`, `gold`. Switch them wi
 }
 ```
 
-`add` copies components into `aliases.components` and the shared code into `aliases.ui`. With `~/*` mapped to `app/*` that means `app/components/<component>` and `app/components/sakura-ui`. Without `components.json` it falls back to `src/components`; `--dir` always wins. Existing files are skipped unless you pass `--force`.
+It then copies the `shared` item (providers, hooks, tokens and base styles) into `aliases.ui`, installs its base dependencies and wires your Tailwind entry, so the project is ready to receive components.
+
+`add` requires that `components.json` and copies only the requested components into `aliases.components`. With `~/*` mapped to `app/*` that means `app/components/<component>` for components and `app/components/sakura-ui` for the shared code. `--dir` always wins. Existing files are skipped unless you pass `--force`.
 
 ```bash
 npx @dylanzm/sakura-ui add button --dir src/components
@@ -131,8 +164,8 @@ npx @dylanzm/sakura-ui add button --no-install
 
 The CLI reads a `registry.json` that ships with the package. Each entry declares its files, its npm dependencies, its `registryDependencies` (every component pulls in `shared`: the providers, hooks, tokens and base styles) and optional `cssVars`. From that it will:
 
-- Copy each component into the components folder, put the shared helpers in `sakura-ui`, and rewrite `@/lib` and `@/components` imports to relative paths.
-- Detect your package manager (`package-lock.json` → npm, `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`) and install the missing dependencies, pinned to the versions the library was tested with (`motion@^12`, `lucide-react@^1.88`, …). Use `--no-install` to skip this and get the command instead.
+- Copy each component into the components folder, put the shared helpers in `sakura-ui` on `init`, and rewrite `@/lib` and `@/components` imports to relative paths.
+- Detect your package manager (`package-lock.json` → npm, `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`) and install the missing dependencies, pinned to the versions the library was tested with (`motion@^15`, `lucide-react@^1.88`, …). `init` installs the base packages, `add` only what the new component needs. Use `--no-install` to skip this and get the command instead.
 - Find your Tailwind entry CSS and add the imports for you:
 
 ```css

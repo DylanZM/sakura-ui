@@ -520,7 +520,7 @@ import './components/sakura-ui/index.css'`,
     jp: 'コード',
     tag: 'Display',
     description:
-      'A terminal panel with syntax colour and a copy stamp.',
+      'A terminal panel with syntax colour, package-manager tabs and a copy stamp.',
     code: `<AnimeCodeBlock
   label="save.tsx"
   code={source}
@@ -535,6 +535,8 @@ import './components/sakura-ui/index.css'`,
 />`,
   },
 ]
+
+export const requirementsCode = `npm install tailwindcss @tailwindcss/vite`
 
 export const installCode = `import { AnimeButton } from './components/button'
 import { AnimeCheckbox } from './components/checkbox'
