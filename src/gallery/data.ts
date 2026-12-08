@@ -546,8 +546,8 @@ export const installCode = `import {
   FxProvider,
   ReducedMotionProvider,
   ThemeProvider,
-} from '@dylanzm/sakura-ui'
-import '@dylanzm/sakura-ui/style.css'
+} from './sakura-ui'
+import './sakura-ui/index.css'
 
 export function Root() {
   return (

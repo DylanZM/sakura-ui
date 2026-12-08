@@ -545,16 +545,10 @@ function GalleryInner() {
 
             <div className="mt-4 max-w-xl">
               <AnimeCodeBlock
-                code="npm install @dylanzm/sakura-ui"
+                code={'npx @dylanzm/sakura-ui init\nnpx @dylanzm/sakura-ui add button'}
                 language="bash"
                 showLanguage={false}
                 showLineNumbers={false}
-                packageManagers={[
-                  { name: 'npm', command: 'npm install @dylanzm/sakura-ui' },
-                  { name: 'pnpm', command: 'pnpm add @dylanzm/sakura-ui' },
-                  { name: 'yarn', command: 'yarn add @dylanzm/sakura-ui' },
-                  { name: 'bun', command: 'bun add @dylanzm/sakura-ui' },
-                ]}
               />
             </div>
 
@@ -1049,6 +1043,9 @@ export function Save() {
                     The CLI copies the source and its helpers into{' '}
                     <code className="font-mono font-bold text-ink">src/sakura-ui</code>, so you can
                     edit it like your own code.
+                  </p>
+                  <p className="mt-2 font-mono text-[11px] text-ink-soft">
+                    npx @dylanzm/sakura-ui add button
                   </p>
                 </div>
               </div>

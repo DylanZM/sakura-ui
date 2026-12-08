@@ -2,17 +2,22 @@
 
 Manga-flavored React components with springs, ink and Japanese onomatopoeia. Squash on press, canvas bursts, ink dust, カチッ and ドン.
 
-## Install
+## Install with npx
+
+Sakura copies its source into your project, the way shadcn does. Configure the project once, then add the components you need:
 
 ```bash
-npm install @dylanzm/sakura-ui
+npx @dylanzm/sakura-ui init
+npx @dylanzm/sakura-ui add button
+npx @dylanzm/sakura-ui add button toggle checkbox
+npx @dylanzm/sakura-ui list
 ```
 
-`react` and `react-dom` (18.3+ or 19) are peer dependencies.
+`init` writes a `components.json` and wires your Tailwind entry. `add` copies the component plus the shared providers, hooks and styles into `src/sakura-ui`, rewrites imports to relative paths, detects your package manager and installs the missing dependencies (`motion`, Radix, icons).
 
 ## Setup
 
-Import the styles once and wrap your app with the providers:
+Import the styles once and wrap your app with the providers. These paths are for the copied source; if you installed the npm package instead, import from `@dylanzm/sakura-ui` and `@dylanzm/sakura-ui/style.css`.
 
 ```tsx
 import {
@@ -20,8 +25,8 @@ import {
   FxProvider,
   ReducedMotionProvider,
   ThemeProvider,
-} from '@dylanzm/sakura-ui'
-import '@dylanzm/sakura-ui/style.css'
+} from './sakura-ui'
+import './sakura-ui/index.css'
 
 export function Root() {
   return (
@@ -42,6 +47,21 @@ export function Root() {
 - `ReducedMotionProvider` respects `prefers-reduced-motion`.
 - `FxProvider` mounts the canvas that draws the particles.
 - `AnimeToastProvider` enables `useAnimeToast()` anywhere in the tree.
+
+### Optional: install the package
+
+The compiled package is still published if you prefer a dependency over copied source:
+
+```bash
+npm install @dylanzm/sakura-ui
+```
+
+```tsx
+import { AnimeButton } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'
+```
+
+`react` and `react-dom` (18.3+ or 19) are peer dependencies. Both modes ship the same components; the `npx` path is the supported one, and the package exists so you can add Sakura as a normal dependency when that fits your project.
 
 ## Components
 
@@ -67,7 +87,7 @@ export function Root() {
 | `AnimeCodeBlock` | Terminal-styled code panel with a copy button and a カチッ. |
 
 ```tsx
-import { AnimeButton, AnimeInput, AnimeToggle } from '@dylanzm/sakura-ui'
+import { AnimeButton, AnimeInput, AnimeToggle } from './sakura-ui'
 
 <AnimeButton onClick={save}>Confirm</AnimeButton>
 
@@ -97,16 +117,7 @@ Built-in presets: `sakura`, `beni`, `indigo`, `lavender`, `gold`. Switch them wi
 </ThemeProvider>
 ```
 
-## Copy one component
-
-Prefer to own the source? Configure the project once, then copy components:
-
-```bash
-npx @dylanzm/sakura-ui init
-npx @dylanzm/sakura-ui add button
-npx @dylanzm/sakura-ui add button toggle checkbox
-npx @dylanzm/sakura-ui add button --dir src/components/sakura-ui
-```
+## How the CLI works
 
 `init` writes a `components.json` like shadcn's, detecting your aliases from `tsconfig.json`/`jsconfig.json`, your Tailwind CSS entry and your package manager:
 
@@ -124,6 +135,11 @@ npx @dylanzm/sakura-ui add button --dir src/components/sakura-ui
 ```
 
 `add` reads `aliases.ui` to know where to install, so with `~/*` mapped to `app/*` it writes to `app/sakura-ui`. Without `components.json` it falls back to `src/sakura-ui`; `--dir` always wins. Existing files are skipped unless you pass `--force`.
+
+```bash
+npx @dylanzm/sakura-ui add button --dir src/components/sakura-ui
+npx @dylanzm/sakura-ui add button --no-install
+```
 
 The CLI reads a `registry.json` that ships with the package. Each entry declares its files, its npm dependencies, its `registryDependencies` (every component pulls in `shared`: the providers, hooks, tokens and base styles) and optional `cssVars`. From that it will:
 
@@ -162,12 +178,6 @@ Registry items may declare `cssVars` exactly like shadcn. The CLI merges them in
 ```
 
 `theme` and `light` go into `:root`; `dark` goes into `[data-theme='ink']`, which is the selector Sakura's `ThemeProvider` uses for dark mode. Existing declarations are never overwritten. Sakura's own tokens (`tokens.css`) stay in CSS because they rely on `@theme inline` and `[data-accent]` selectors that `cssVars` cannot express.
-
-List available components:
-
-```bash
-npx @dylanzm/sakura-ui list
-```
 
 ## Figma kit
 

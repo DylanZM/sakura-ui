@@ -102,9 +102,9 @@ export function QuickStart() {
           <p className="jp mt-1 text-[11px] tracking-[0.24em] text-ink-soft">はじめよう</p>
           <ol className="mt-5 grid gap-3">
             {[
-              ['Install the package', 'npm install @dylanzm/sakura-ui'],
+              ['Configure with npx', 'npx @dylanzm/sakura-ui init'],
+              ['Copy a component', 'npx @dylanzm/sakura-ui add button'],
               ['Wrap the providers', 'ReducedMotion, Fx and Toast'],
-              ['Import the styles', "import '@dylanzm/sakura-ui/style.css'"],
             ].map(([title, detail]) => (
               <li key={title} className="flex items-start gap-3">
                 <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 border-line bg-accent text-[10px] font-black text-accent-ink">
