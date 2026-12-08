@@ -959,18 +959,6 @@ export function Save() {
   return <AnimeButton onClick={save}>Save</AnimeButton>
 }`}
                 />
-                <AnimeCodeBlock
-                  code="npm install @dylanzm/sakura-ui"
-                  language="bash"
-                  showLanguage={false}
-                  showLineNumbers={false}
-                  packageManagers={[
-                    { name: 'npm', command: 'npm install @dylanzm/sakura-ui' },
-                    { name: 'pnpm', command: 'pnpm add @dylanzm/sakura-ui' },
-                    { name: 'yarn', command: 'yarn add @dylanzm/sakura-ui' },
-                    { name: 'bun', command: 'bun add @dylanzm/sakura-ui' },
-                  ]}
-                />
               </div>
             </ComponentSection>
             ) : null}

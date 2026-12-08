@@ -30,7 +30,7 @@ scripts/
 .agents/
 .claude/
 .freebuff/
-
+3
 # Environment
 .env
 .env.*

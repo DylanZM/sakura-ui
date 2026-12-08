@@ -522,16 +522,16 @@ import '@dylanzm/sakura-ui/style.css'`,
     description:
       'A terminal panel with syntax colour, package-manager tabs and a copy stamp.',
     code: `<AnimeCodeBlock
-  code="npm install @dylanzm/sakura-ui"
-  language="bash"
-  showLanguage={false}
-/>
-
-<AnimeCodeBlock
   label="save.tsx"
   code={source}
   showLineNumbers
   wrap
+/>
+
+<AnimeCodeBlock
+  code="const mission = 'ready'"
+  language="ts"
+  showLineNumbers={false}
 />`,
   },
 ]
