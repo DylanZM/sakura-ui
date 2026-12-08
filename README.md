@@ -99,33 +99,37 @@ Built-in presets: `sakura`, `beni`, `indigo`, `lavender`, `gold`. Switch them wi
 
 ## Copy one component
 
-Prefer to own the source? The CLI copies a component and its helpers into your project:
+Prefer to own the source? Configure the project once, then copy components:
 
 ```bash
+npx @dylanzm/sakura-ui init
 npx @dylanzm/sakura-ui add button
 npx @dylanzm/sakura-ui add button toggle checkbox
 npx @dylanzm/sakura-ui add button --dir src/components/sakura-ui
 ```
 
-Default target is `src/sakura-ui`. Existing files are skipped unless you pass `--force`. The command also creates `index.css`:
+`init` writes a `components.json` like shadcn's, detecting your aliases from `tsconfig.json`/`jsconfig.json`, your Tailwind CSS entry and your package manager:
 
-```css
-@import './sakura-ui/index.css';
+```json
+{
+  "style": "sakura",
+  "tailwind": { "css": "src/index.css", "cssVariables": true },
+  "aliases": {
+    "components": "@/components",
+    "ui": "@/sakura-ui",
+    "lib": "@/sakura-ui/lib",
+    "utils": "@/sakura-ui/lib/cn"
+  }
+}
 ```
 
-Copied components need these runtime dependencies:
+`add` reads `aliases.ui` to know where to install, so with `~/*` mapped to `app/*` it writes to `app/sakura-ui`. Without `components.json` it falls back to `src/sakura-ui`; `--dir` always wins. Existing files are skipped unless you pass `--force`.
 
-```bash
-npm install motion clsx tailwind-merge lucide lucide-react morphicons
-```
+The CLI reads a `registry.json` that ships with the package. Each entry declares its files, its npm dependencies, its `registryDependencies` (every component pulls in `shared`: the providers, hooks, tokens and base styles) and optional `cssVars`. From that it will:
 
-The composition components also use Radix primitives:
-
-```bash
-npm install @radix-ui/react-dialog @radix-ui/react-select @radix-ui/react-radio-group @radix-ui/react-tooltip @radix-ui/react-popover
-```
-
-Copied components use Tailwind utility classes, so the project needs Tailwind and must scan the copied folder. For Tailwind v4, add a `@source` for the target directory in your global CSS:
+- Copy the component files plus the shared helpers into the target directory and rewrite `@/lib` and `@/components` imports to relative paths.
+- Detect your package manager (`package-lock.json` → npm, `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`) and install the missing dependencies, pinned to the versions the library was tested with (`motion@^12`, `lucide-react@^1.88`, …). Use `--no-install` to skip this and get the command instead.
+- Find your Tailwind entry CSS and add the imports for you:
 
 ```css
 @import 'tailwindcss';
@@ -133,7 +137,31 @@ Copied components use Tailwind utility classes, so the project needs Tailwind an
 @source './sakura-ui';
 ```
 
-Without that, the components render unstyled.
+If it cannot find a Tailwind entry, it prints the two lines to add. Copied components use Tailwind utility classes, so the project still needs Tailwind installed; without it they render unstyled.
+
+The CLI also creates `index.css` inside the target directory, so you can import it yourself:
+
+```css
+@import './sakura-ui/index.css';
+```
+
+No manual dependency list is needed. For reference, the registry installs what each component imports: `motion`, `clsx`, `tailwind-merge`, `lucide`, `lucide-react`, `morphicons` and the Radix packages used by the composition components.
+
+### Theme variables in the registry
+
+Registry items may declare `cssVars` exactly like shadcn. The CLI merges them into your Tailwind entry:
+
+```json
+{
+  "cssVars": {
+    "theme": { "brand": "#ff4d8d" },
+    "light": { "brand-soft": "#ffd7e6" },
+    "dark": { "brand": "#f7f2e8" }
+  }
+}
+```
+
+`theme` and `light` go into `:root`; `dark` goes into `[data-theme='ink']`, which is the selector Sakura's `ThemeProvider` uses for dark mode. Existing declarations are never overwritten. Sakura's own tokens (`tokens.css`) stay in CSS because they rely on `@theme inline` and `[data-accent]` selectors that `cssVars` cannot express.
 
 List available components:
 

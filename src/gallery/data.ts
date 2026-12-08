@@ -509,6 +509,31 @@ import '@dylanzm/sakura-ui/style.css'`,
   )
 }`,
   },
+  {
+    id: 'codeblock',
+    importCode: `import { AnimeCodeBlock } from '@dylanzm/sakura-ui'
+import '@dylanzm/sakura-ui/style.css'`,
+    sourceFile: 'src/components/codeblock/AnimeCodeBlock.tsx',
+    sourceFiles: ['../components/codeblock/AnimeCodeBlock.tsx'],
+    index: '18',
+    name: 'Code block',
+    jp: 'コード',
+    tag: 'Display',
+    description:
+      'A terminal panel with syntax colour, package-manager tabs and a copy stamp.',
+    code: `<AnimeCodeBlock
+  code="npm install @dylanzm/sakura-ui"
+  language="bash"
+  showLanguage={false}
+/>
+
+<AnimeCodeBlock
+  label="save.tsx"
+  code={source}
+  showLineNumbers
+  wrap
+/>`,
+  },
 ]
 
 export const installCode = `import {

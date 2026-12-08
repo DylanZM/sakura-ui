@@ -301,6 +301,7 @@ function GalleryInner() {
     cardMeta,
     sliderMeta,
     progressMeta,
+    codeblockMeta,
   ] = components
 
   const save = () => {
@@ -948,6 +949,35 @@ function GalleryInner() {
             {componentSlug === 'progress' ? (
             <ComponentSection meta={progressMeta}>
               <ProgressExample />
+            </ComponentSection>
+            ) : null}
+
+            {componentSlug === 'codeblock' ? (
+            <ComponentSection meta={codeblockMeta}>
+              <div className="flex flex-col gap-5">
+                <AnimeCodeBlock
+                  label="save.tsx"
+                  language="tsx"
+                  showLineNumbers
+                  code={`import { AnimeButton } from '@dylanzm/sakura-ui'
+
+export function Save() {
+  return <AnimeButton onClick={save}>Save</AnimeButton>
+}`}
+                />
+                <AnimeCodeBlock
+                  code="npm install @dylanzm/sakura-ui"
+                  language="bash"
+                  showLanguage={false}
+                  showLineNumbers={false}
+                  packageManagers={[
+                    { name: 'npm', command: 'npm install @dylanzm/sakura-ui' },
+                    { name: 'pnpm', command: 'pnpm add @dylanzm/sakura-ui' },
+                    { name: 'yarn', command: 'yarn add @dylanzm/sakura-ui' },
+                    { name: 'bun', command: 'bun add @dylanzm/sakura-ui' },
+                  ]}
+                />
+              </div>
             </ComponentSection>
             ) : null}
 

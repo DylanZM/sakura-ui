@@ -1,0 +1,541 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "sakura-ui",
+  "homepage": "https://www.npmjs.com/package/@dylanzm/sakura-ui",
+  "items": [
+    {
+      "name": "shared",
+      "type": "registry:lib",
+      "title": "Shared helpers",
+      "description": "Providers, hooks, tokens and base styles used by every component.",
+      "dependencies": [
+        "motion@^12.34.4",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.4.0"
+      ],
+      "files": [
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/fx/FxProvider.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/fx/context.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/fx/engine.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/fx/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/fx/palette.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/fx/types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/fx/useFx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/motion/springs.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/motion/useSquash.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/reduced-motion/ReducedMotionProvider.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/reduced-motion/context.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/reduced-motion/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/reduced-motion/useReducedMotion.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/theme/ThemeProvider.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/theme/context.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/theme/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/theme/types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/theme/useTheme.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "styles/tokens.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "styles/base.css"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "accordion",
+      "description": "Collapsible panels with a spring-loaded chevron.",
+      "dependencies": [],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/accordion/AnimeAccordion.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/accordion/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "avatar",
+      "description": "Portrait with a spring entrance and status dot.",
+      "dependencies": [],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/avatar/AnimeAvatar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/avatar/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "button",
+      "description": "Squash on press, particle burst and an onomatopoeia.",
+      "dependencies": [
+        "motion@^12.34.4"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/button/AnimeButton.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/button/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "card",
+      "description": "Manga panel surface with a hover lift and accent stamp.",
+      "dependencies": [],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/card/AnimeCard.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/card/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "checkbox",
+      "description": "Hand-drawn tick, crystal shards and an indeterminate state.",
+      "dependencies": [
+        "motion@^12.34.4"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/checkbox/AnimeCheckbox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/checkbox/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "codeblock",
+      "type": "registry:ui",
+      "title": "codeblock",
+      "description": "Terminal-styled code panel with a copy button and a カチッ.",
+      "dependencies": [
+        "motion@^12.34.4",
+        "lucide-react@^1.88.0"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/codeblock/AnimeCodeBlock.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/codeblock/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "dialog",
+      "description": "Modal panel with an ink overlay, focus trap and animated close.",
+      "dependencies": [
+        "@radix-ui/react-dialog@^1.3.3"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/dialog/AnimeDialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/dialog/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "input",
+      "description": "Ink dust on every keystroke and a shake when it errors.",
+      "dependencies": [
+        "motion@^12.34.4",
+        "lucide@^1.88.0",
+        "morphicons@^2.0.2"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/input/AnimeInput.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/input/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "popover",
+      "description": "Floating panel for contextual actions and short forms.",
+      "dependencies": [
+        "@radix-ui/react-popover@^1.3.3"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/popover/AnimePopover.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/popover/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "progress",
+      "description": "Hatched bar or ring that carves forward with chips and a ゴリゴリ.",
+      "dependencies": [
+        "motion@^12.34.4"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/progress/AnimeProgress.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/progress/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "radio-group",
+      "description": "Card-like radio choices with a spring-loaded dot.",
+      "dependencies": [
+        "motion@^12.34.4",
+        "@radix-ui/react-radio-group@^1.5.3"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/radio-group/AnimeRadioGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/radio-group/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "select",
+      "description": "Keyboard-friendly select with a compact popper panel.",
+      "dependencies": [
+        "motion@^12.34.4",
+        "@radix-ui/react-select@^2.4.3"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/select/AnimeSelect.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/select/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "sheet",
+      "description": "Side or bottom panel for tasks that keep the page in view.",
+      "dependencies": [
+        "@radix-ui/react-dialog@^1.3.3"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/sheet/AnimeSheet.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/sheet/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "slider",
+      "description": "Spring thumb with ink speed lines and a シューッ on release.",
+      "dependencies": [
+        "motion@^12.34.4"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/slider/AnimeSlider.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/slider/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "tabs",
+      "description": "Spring-sliding indicator with keyboard support.",
+      "dependencies": [
+        "motion@^12.34.4"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/tabs/AnimeTabs.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/tabs/AnimeTabsContent.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/tabs/AnimeTabsList.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/tabs/AnimeTabsTrigger.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/tabs/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/tabs/fx.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/tabs/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "toast",
+      "description": "Notifications with a seal, life bar and pause on hover.",
+      "dependencies": [
+        "motion@^12.34.4"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/toast/AnimeToastCard.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/toast/AnimeToastProvider.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/toast/AnimeToastViewport.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/toast/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/toast/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/toast/tone.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "toggle",
+      "description": "Spring-loaded switch with an ink splash.",
+      "dependencies": [
+        "motion@^12.34.4"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/toggle/AnimeToggle.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/toggle/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "tooltip",
+      "description": "Small ink hint for hover, focus and touch.",
+      "dependencies": [
+        "@radix-ui/react-tooltip@^1.4.3"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/tooltip/AnimeTooltip.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/tooltip/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

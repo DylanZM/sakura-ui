@@ -1,45 +1,32 @@
 #!/usr/bin/env node
-import { access, cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
-import { dirname, join, relative, resolve } from 'node:path'
+import { spawn } from 'node:child_process'
+import { access, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { basename, dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const sourceRoot = join(packageRoot, 'src')
-
-const registry = {
-  accordion: 'Accordion',
-  avatar: 'Avatar',
-  button: 'Button',
-  card: 'Card',
-  toggle: 'Toggle',
-  checkbox: 'Checkbox',
-  input: 'Input',
-  tabs: 'Tabs',
-  toast: 'Toast',
-  dialog: 'Dialog',
-  sheet: 'Sheet',
-  select: 'Select',
-  'radio-group': 'RadioGroup',
-  tooltip: 'Tooltip',
-  popover: 'Popover',
-  slider: 'Slider',
-  progress: 'Progress',
-  codeblock: 'CodeBlock',
-}
-
-const componentIds = Object.keys(registry)
+const registryPath = join(packageRoot, 'registry.json')
 
 const help = `Sakura UI CLI
 
 Usage:
-  npx @dylanzm/sakura-ui add <component...> [--dir src/sakura-ui] [--force]
+  npx @dylanzm/sakura-ui init [--force]
+  npx @dylanzm/sakura-ui add <component...> [--dir <path>] [--force] [--no-install]
   npx @dylanzm/sakura-ui list
   npx @dylanzm/sakura-ui --help
 
-Components:
-  ${componentIds.join(', ')}
+Commands:
+  init               Create components.json for this project
+  add                Copy components, install dependencies and wire the CSS
+  list               Show available components
+
+Options:
+  -d, --dir <path>   Where to copy the source (overrides components.json)
+  -f, --force        Overwrite existing files
+  --no-install       Skip installing npm dependencies
 
 Examples:
+  npx @dylanzm/sakura-ui init
   npx @dylanzm/sakura-ui add button
   npx @dylanzm/sakura-ui add button toggle checkbox --dir src/components/sakura-ui
 `
@@ -53,8 +40,15 @@ const exists = async (path) => {
   }
 }
 
+const toPosix = (path) => path.split(sep).join('/')
+
+const relativeImport = (from, to) => {
+  const path = toPosix(relative(from, to))
+  return path.startsWith('.') ? path : `./${path}`
+}
+
 const parseArgs = (args) => {
-  const options = { dir: 'src/sakura-ui', force: false, help: false }
+  const options = { dir: null, force: false, install: true, help: false }
   const rest = []
 
   for (let index = 0; index < args.length; index += 1) {
@@ -64,6 +58,8 @@ const parseArgs = (args) => {
       index += 1
     } else if (arg === '--force' || arg === '-f') {
       options.force = true
+    } else if (arg === '--no-install') {
+      options.install = false
     } else if (arg === '--help' || arg === '-h') {
       options.help = true
     } else {
@@ -74,19 +70,46 @@ const parseArgs = (args) => {
   return { options, rest }
 }
 
-const copyDir = async (source, destination, force) => {
-  if (!force && (await exists(destination))) return false
-  if (force) await rm(destination, { recursive: true, force: true })
-  await mkdir(dirname(destination), { recursive: true })
-  await cp(source, destination, { recursive: true })
-  return true
+const loadRegistry = async () => {
+  const raw = await readFile(registryPath, 'utf8')
+  return JSON.parse(raw)
 }
 
-const copyFile = async (source, destination, force) => {
-  if (!force && (await exists(destination))) return false
-  await mkdir(dirname(destination), { recursive: true })
-  await cp(source, destination, { force: true })
-  return true
+const resolveItems = (registry, ids) => {
+  const byName = new Map(registry.items.map((item) => [item.name, item]))
+  const unknown = ids.filter((id) => !byName.has(id))
+
+  if (unknown.length > 0) {
+    return { unknown, items: [] }
+  }
+
+  const resolved = []
+  const seen = new Set()
+
+  const visit = (name) => {
+    if (seen.has(name)) return
+    seen.add(name)
+    const item = byName.get(name)
+    if (!item) return
+    for (const dependency of item.registryDependencies ?? []) visit(dependency)
+    resolved.push(item)
+  }
+
+  for (const id of ids) visit(id)
+  return { unknown: [], items: resolved }
+}
+
+const fileDestination = (item, file, target) => {
+  if (item.type === 'registry:lib') {
+    const libRoot = join(packageRoot, 'src/lib')
+    return join(target, 'lib', relative(libRoot, join(packageRoot, file.path)))
+  }
+
+  if (file.type === 'registry:file') {
+    return join(target, file.target)
+  }
+
+  return join(target, 'components', item.name, basename(file.path))
 }
 
 const rewriteImports = async (directory, target) => {
@@ -102,11 +125,8 @@ const rewriteImports = async (directory, target) => {
 
     if (!/\.(ts|tsx)$/.test(entry.name)) continue
 
-    const libPath = relative(dirname(full), join(target, 'lib')).replaceAll('\\', '/')
-    const componentsPath = relative(dirname(full), join(target, 'components')).replaceAll(
-      '\\',
-      '/',
-    )
+    const libPath = toPosix(relative(dirname(full), join(target, 'lib')))
+    const componentsPath = toPosix(relative(dirname(full), join(target, 'components')))
     const source = await readFile(full, 'utf8')
     const next = source
       .replaceAll("'@/lib/", `'${libPath}/`)
@@ -118,81 +138,512 @@ const rewriteImports = async (directory, target) => {
   }
 }
 
-const add = async (ids, options) => {
-  const unknown = ids.filter((id) => !registry[id])
+const copyFile = async (source, destination, force) => {
+  if (!force && (await exists(destination))) return false
+  await mkdir(dirname(destination), { recursive: true })
+  await rm(destination, { force: true })
+  const content = await readFile(source)
+  await writeFile(destination, content)
+  return true
+}
+
+const lockfiles = [
+  ['pnpm-lock.yaml', 'pnpm'],
+  ['yarn.lock', 'yarn'],
+  ['bun.lockb', 'bun'],
+  ['bun.lock', 'bun'],
+  ['package-lock.json', 'npm'],
+  ['npm-shrinkwrap.json', 'npm'],
+]
+
+const detectPackageManager = async (cwd) => {
+  const agent = process.env.npm_config_user_agent ?? ''
+  for (const [lockfile, manager] of lockfiles) {
+    if (await exists(join(cwd, lockfile))) return manager
+  }
+  if (agent.startsWith('pnpm')) return 'pnpm'
+  if (agent.startsWith('yarn')) return 'yarn'
+  if (agent.startsWith('bun')) return 'bun'
+  return 'npm'
+}
+
+const dependencyName = (spec) => {
+  const index = spec.lastIndexOf('@')
+  return index > 0 ? spec.slice(0, index) : spec
+}
+
+const readProjectManifest = async (cwd) => {
+  try {
+    return JSON.parse(await readFile(join(cwd, 'package.json'), 'utf8'))
+  } catch {
+    return null
+  }
+}
+
+const hasDependency = async (cwd, manifest, name) => {
+  const declared = { ...manifest?.dependencies, ...manifest?.devDependencies }
+  if (declared[name]) return true
+  return exists(join(cwd, 'node_modules', name, 'package.json'))
+}
+
+const installCommand = (manager, dependencies) =>
+  manager === 'npm' ? ['npm', 'install', ...dependencies] : [manager, 'add', ...dependencies]
+
+const installDependencies = async (cwd, dependencies, { install }) => {
+  if (dependencies.length === 0) return { installed: [], skipped: [], missing: [], manager: null }
+
+  const manager = await detectPackageManager(cwd)
+  const manifest = await readProjectManifest(cwd)
+  const missing = []
+
+  for (const dependency of dependencies) {
+    if (await hasDependency(cwd, manifest, dependencyName(dependency))) continue
+    missing.push(dependency)
+  }
+
+  const skipped = dependencies.filter((dependency) => !missing.includes(dependency))
+
+  if (!install) {
+    return { installed: [], skipped, missing, manager }
+  }
+
+  if (missing.length === 0) {
+    return { installed: [], skipped, missing, manager }
+  }
+
+  const [command, ...args] = installCommand(manager, missing)
+  const printable = `${command} ${args.join(' ')}`
+  console.log(`Installing with ${manager}: ${printable}`)
+
+  const code = await new Promise((resolvePromise) => {
+    const child = spawn(command, args, {
+      cwd,
+      stdio: 'inherit',
+      shell: process.platform === 'win32',
+    })
+    child.on('error', () => resolvePromise(1))
+    child.on('close', (exitCode) => resolvePromise(exitCode ?? 1))
+  })
+
+  if (code !== 0) {
+    console.warn('')
+    console.warn(`Could not install dependencies. Run this yourself:`)
+    console.warn(`  ${printable}`)
+    return { installed: [], skipped, missing, manager, failed: printable }
+  }
+
+  return { installed: missing, skipped, missing: [], manager }
+}
+
+const stripJsonComments = (text) => {
+  let output = ''
+  let inString = false
+  let escaped = false
+  let inLineComment = false
+  let inBlockComment = false
+
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index]
+    const next = text[index + 1]
+
+    if (inLineComment) {
+      if (char === '\n') {
+        inLineComment = false
+        output += char
+      }
+      continue
+    }
+
+    if (inBlockComment) {
+      if (char === '*' && next === '/') {
+        inBlockComment = false
+        index += 1
+      }
+      continue
+    }
+
+    if (inString) {
+      output += char
+      if (escaped) escaped = false
+      else if (char === '\\') escaped = true
+      else if (char === '"') inString = false
+      continue
+    }
+
+    if (char === '"') {
+      inString = true
+      output += char
+    } else if (char === '/' && next === '/') {
+      inLineComment = true
+      index += 1
+    } else if (char === '/' && next === '*') {
+      inBlockComment = true
+      index += 1
+    } else {
+      output += char
+    }
+  }
+
+  return output
+}
+
+const parseJsonc = (text) =>
+  JSON.parse(stripJsonComments(text).replace(/,\s*([}\]])/g, '$1'))
+
+const readJsonc = async (path) => {
+  try {
+    return parseJsonc(await readFile(path, 'utf8'))
+  } catch {
+    return null
+  }
+}
+
+const detectAliasMap = async (cwd) => {
+  for (const name of ['tsconfig.json', 'jsconfig.json']) {
+    const file = join(cwd, name)
+    if (!(await exists(file))) continue
+
+    const config = await readJsonc(file)
+    const compilerOptions = config?.compilerOptions ?? {}
+    const baseUrl = compilerOptions.baseUrl ?? './'
+
+    for (const [pattern, targets] of Object.entries(compilerOptions.paths ?? {})) {
+      if (!pattern.endsWith('/*') || !Array.isArray(targets)) continue
+      const target = targets.find(Boolean)
+      if (!target) continue
+
+      const prefix = pattern.slice(0, -2)
+      const base = toPosix(join(baseUrl, target.replace(/^\.\//, '').replace(/\/\*$/, ''))).replace(/\/$/, '')
+      return { prefix, base: base === '.' ? '' : base }
+    }
+  }
+
+  return null
+}
+
+const toAliasPath = (directory, aliasMap) => {
+  if (!aliasMap) return null
+  const path = toPosix(directory).replace(/\/$/, '')
+  if (path === aliasMap.base) return aliasMap.prefix
+  if (path.startsWith(`${aliasMap.base}/`)) return `${aliasMap.prefix}/${path.slice(aliasMap.base.length + 1)}`
+  return null
+}
+
+const resolveAliasPath = (alias, aliasMap) => {
+  if (aliasMap && (alias === aliasMap.prefix || alias.startsWith(`${aliasMap.prefix}/`))) {
+    const rest = alias.slice(aliasMap.prefix.length + 1)
+    return toPosix(join(aliasMap.base, rest))
+  }
+  if (alias.startsWith('@/')) return `src/${alias.slice(2)}`
+  return null
+}
+
+const readComponentsConfig = async (cwd) => readJsonc(join(cwd, 'components.json'))
+
+const resolveTargetDir = async (cwd, config, dirFlag) => {
+  if (dirFlag) return dirFlag
+
+  const alias = config?.aliases?.ui
+  if (alias) {
+    const aliasMap = await detectAliasMap(cwd)
+    const resolved = resolveAliasPath(alias, aliasMap)
+    if (resolved) return resolved
+  }
+
+  return 'src/sakura-ui'
+}
+
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+const declarationsFrom = (variables) =>
+  Object.entries(variables ?? {}).map(([key, value]) => `  --${key.replace(/^--/, '')}: ${value};`)
+
+const upsertBlock = (source, selector, declarations) => {
+  if (declarations.length === 0) return source
+
+  const pattern = new RegExp(`(^|\\n)${escapeRegExp(selector)}\\s*\\{`)
+  const match = pattern.exec(source)
+
+  if (!match) {
+    return `${source.trimEnd()}\n\n${selector} {\n${declarations.join('\n')}\n}\n`
+  }
+
+  const open = source.indexOf('{', match.index + match[1].length)
+  const close = source.indexOf('}', open)
+  const block = source.slice(open + 1, close)
+  const missing = declarations.filter((line) => {
+    const name = line.trim().split(':')[0]
+    return !new RegExp(`${escapeRegExp(name)}\\s*:`).test(block)
+  })
+
+  if (missing.length === 0) return source
+
+  const padded = block.replace(/\s*$/, '')
+  const insertion = `${padded}${padded.trim() ? '\n' : ''}${missing.join('\n')}\n`
+  return source.slice(0, open + 1) + insertion + source.slice(close)
+}
+
+const applyCssVars = async (cssFile, items) => {
+  const theme = {}
+  const light = {}
+  const dark = {}
+
+  for (const item of items) {
+    Object.assign(theme, item.cssVars?.theme)
+    Object.assign(light, item.cssVars?.light)
+    Object.assign(dark, item.cssVars?.dark)
+  }
+
+  const rootDeclarations = [...declarationsFrom(theme), ...declarationsFrom(light)]
+  const darkDeclarations = declarationsFrom(dark)
+  if (rootDeclarations.length === 0 && darkDeclarations.length === 0) return false
+
+  const source = await readFile(cssFile, 'utf8')
+  let next = upsertBlock(source, ':root', rootDeclarations)
+  next = upsertBlock(next, "[data-theme='ink']", darkDeclarations)
+
+  if (next === source) return false
+  await writeFile(cssFile, next)
+  return true
+}
+
+const ignoredCssDirs = new Set([
+  'node_modules',
+  '.git',
+  '.next',
+  '.nuxt',
+  '.svelte-kit',
+  'dist',
+  'build',
+  'out',
+  'coverage',
+  '.turbo',
+  '.output',
+])
+
+const findTailwindCss = async (cwd) => {
+  const isTailwindEntry = (source) =>
+    /@import\s+['"]tailwindcss['"]/.test(source) || /@tailwind\s+(base|components|utilities)/.test(source)
+
+  const walk = async (directory, depth) => {
+    if (depth > 4) return null
+
+    let entries
+    try {
+      entries = await readdir(directory, { withFileTypes: true })
+    } catch {
+      return null
+    }
+
+    for (const entry of entries) {
+      const full = join(directory, entry.name)
+      if (entry.isDirectory()) {
+        if (ignoredCssDirs.has(entry.name) || entry.name.startsWith('.')) continue
+        const found = await walk(full, depth + 1)
+        if (found) return found
+      } else if (entry.name.endsWith('.css')) {
+        const source = await readFile(full, 'utf8').catch(() => '')
+        if (isTailwindEntry(source)) return full
+      }
+    }
+
+    return null
+  }
+
+  const preferred = [
+    'src/index.css',
+    'src/app/globals.css',
+    'app/globals.css',
+    'src/styles/globals.css',
+    'src/globals.css',
+    'styles/globals.css',
+  ]
+
+  for (const candidate of preferred) {
+    const full = join(cwd, candidate)
+    if (await exists(full)) {
+      const source = await readFile(full, 'utf8')
+      if (isTailwindEntry(source)) return full
+    }
+  }
+
+  return walk(cwd, 0)
+}
+
+const wireStyles = async (cwd, target, configuredCss) => {
+  let cssFile = null
+
+  if (configuredCss) {
+    const candidate = join(cwd, configuredCss)
+    if (await exists(candidate)) cssFile = candidate
+  }
+
+  if (!cssFile) cssFile = await findTailwindCss(cwd)
+  if (!cssFile) return null
+
+  const source = await readFile(cssFile, 'utf8')
+  const cssDir = dirname(cssFile)
+  const importPath = relativeImport(cssDir, join(target, 'index.css'))
+  const sourcePath = relativeImport(cssDir, target)
+
+  const additions = []
+  if (!source.includes(importPath)) additions.push(`@import '${importPath}';`)
+  if (!source.includes(`@source '${sourcePath}'`) && !source.includes(`@source "${sourcePath}"`)) {
+    additions.push(`@source '${sourcePath}';`)
+  }
+
+  if (additions.length === 0) return { cssFile, changed: false }
+
+  const next = `${source.trimEnd()}\n\n${additions.join('\n')}\n`
+  await writeFile(cssFile, next)
+  return { cssFile, changed: true }
+}
+
+const add = async (registry, ids, options) => {
+  const cwd = process.cwd()
+  const config = await readComponentsConfig(cwd)
+  const target = resolve(cwd, await resolveTargetDir(cwd, config, options.dir))
+  const { unknown, items } = resolveItems(registry, ids)
+
   if (unknown.length > 0) {
     console.error(`Unknown component${unknown.length > 1 ? 's' : ''}: ${unknown.join(', ')}`)
-    console.error(`Available: ${componentIds.join(', ')}`)
+    console.error(
+      `Available: ${registry.items
+        .filter((item) => item.type === 'registry:ui')
+        .map((item) => item.name)
+        .join(', ')}`,
+    )
     process.exitCode = 1
     return
   }
 
-  const target = resolve(process.cwd(), options.dir)
-  const sharedLib = await copyDir(join(sourceRoot, 'lib'), join(target, 'lib'), options.force)
-  const sharedTokens = await copyFile(
-    join(sourceRoot, 'styles/tokens.css'),
-    join(target, 'styles/tokens.css'),
-    options.force,
-  )
-  const sharedBase = await copyFile(
-    join(sourceRoot, 'styles/base.css'),
-    join(target, 'styles/base.css'),
-    options.force,
-  )
+  const added = []
+  const skipped = []
 
-  if (!(await exists(join(target, 'index.css')))) {
-    await writeFile(
-      join(target, 'index.css'),
-      "@import './styles/tokens.css';\n@import './styles/base.css';\n",
-    )
+  for (const item of items) {
+    let copiedAny = false
+
+    for (const file of item.files) {
+      const source = join(packageRoot, file.path)
+      const destination = fileDestination(item, file, target)
+      const copied = await copyFile(source, destination, options.force)
+      if (copied) {
+        copiedAny = true
+        if (item.type === 'registry:ui') {
+          await rewriteImports(dirname(destination), target)
+        }
+      }
+    }
+
+    if (item.type !== 'registry:ui') continue
+    if (copiedAny) added.push(item.name)
+    else skipped.push(item.name)
   }
 
-  const added = []
+  const indexCss = join(target, 'index.css')
+  if (!(await exists(indexCss))) {
+    await writeFile(indexCss, "@import './styles/tokens.css';\n@import './styles/base.css';\n")
+  }
 
-  for (const id of ids) {
-    const destination = join(target, 'components', id)
-    const copied = await copyDir(
-      join(sourceRoot, 'components', id),
-      destination,
-      options.force,
-    )
+  const dependencies = [
+    ...new Set(items.flatMap((item) => item.dependencies ?? [])),
+  ].sort()
 
-    if (copied) {
-      await rewriteImports(destination, target)
-      added.push(id)
-    } else {
-      console.warn(`Skipped ${id}: ${relative(process.cwd(), destination)} already exists (use --force to overwrite).`)
+  const result = await installDependencies(cwd, dependencies, { install: options.install })
+
+  const styled = await wireStyles(cwd, target, config?.tailwind?.css)
+  const cssVarsApplied = styled ? await applyCssVars(styled.cssFile, items) : false
+
+  console.log(`Prepared ${relative(cwd, target)}.`)
+
+  if (added.length > 0) {
+    const unique = [...new Set(added)]
+    console.log(`Added ${unique.join(', ')}`)
+  }
+
+  if (skipped.length > 0) {
+    const unique = [...new Set(skipped)]
+    console.warn(`Skipped ${unique.join(', ')} (already present, use --force to overwrite)`)
+  }
+
+  if (dependencies.length > 0) {
+    if (result.installed.length > 0) console.log(`Installed: ${result.installed.join(', ')}`)
+    if (result.skipped.length > 0) {
+      console.log(`Already available: ${result.skipped.join(', ')}`)
+    }
+    if (!options.install && result.missing.length > 0) {
+      const manager = result.manager ?? 'npm'
+      const verb = manager === 'npm' ? 'install' : 'add'
+      console.log(`Install manually: ${manager} ${verb} ${result.missing.join(' ')}`)
     }
   }
 
-  if (sharedLib || sharedTokens || sharedBase) {
-    console.log(`Prepared shared helpers in ${relative(process.cwd(), target)}.`)
+  if (styled?.changed) {
+    console.log(`Wired styles into ${relative(cwd, styled.cssFile)}`)
+  } else if (!styled) {
+    console.log('')
+    console.log('Could not find a Tailwind CSS entry. Add this to your global CSS:')
+    console.log(`  @import '${toPosix(relative(cwd, indexCss))}';`)
+    console.log(`  @source '${toPosix(relative(cwd, target))}';`)
   }
 
-  if (added.length === 0) return
-
-  console.log(`Added ${added.join(', ')} to ${relative(process.cwd(), target)}.`)
-  console.log('')
-  console.log('Add this to your global CSS (path relative to your global CSS file):')
-  console.log("  @import './sakura-ui/index.css';")
-  console.log('')
-  console.log('Install the runtime dependencies if you do not have them:')
-  console.log('  npm install motion clsx tailwind-merge lucide lucide-react morphicons')
-  console.log('')
-  console.log('Composition components also use Radix primitives:')
-  console.log(
-    '  npm install @radix-ui/react-dialog @radix-ui/react-select @radix-ui/react-radio-group @radix-ui/react-tooltip @radix-ui/react-popover',
-  )
-  console.log('')
-  console.log('Tailwind is required: copied components use Tailwind utilities.')
-  console.log('Make sure your Tailwind CSS scans the copied folder, for example:')
-  console.log(`  @source '${options.dir}';`)
+  if (cssVarsApplied) {
+    console.log(`Injected theme variables into ${relative(cwd, styled.cssFile)}`)
+  }
 }
 
-const list = () => {
+const init = async (options) => {
+  const cwd = process.cwd()
+  const configPath = join(cwd, 'components.json')
+
+  if ((await exists(configPath)) && !options.force) {
+    console.log('components.json already exists. Use --force to overwrite it.')
+    return
+  }
+
+  const aliasMap = await detectAliasMap(cwd)
+  const cssFile = await findTailwindCss(cwd)
+  const cssRel = cssFile ? toPosix(relative(cwd, cssFile)) : ''
+
+  const uiDir = aliasMap ? toPosix(join(aliasMap.base, 'sakura-ui')) : 'src/sakura-ui'
+  const uiAlias = toAliasPath(uiDir, aliasMap) ?? `@/${uiDir.replace(/^src\//, '')}`
+  const componentsAlias =
+    toAliasPath(aliasMap ? toPosix(join(aliasMap.base, 'components')) : 'src/components', aliasMap) ??
+    '@/components'
+
+  const config = {
+    $schema: 'https://ui.shadcn.com/schema.json',
+    style: 'sakura',
+    rsc: false,
+    tsx: true,
+    tailwind: {
+      config: '',
+      css: cssRel,
+      baseColor: 'neutral',
+      cssVariables: true,
+    },
+    aliases: {
+      components: componentsAlias,
+      ui: uiAlias,
+      lib: `${uiAlias}/lib`,
+      utils: `${uiAlias}/lib/cn`,
+    },
+  }
+
+  await writeFile(configPath, `${JSON.stringify(config, null, 2)}\n`)
+
+  console.log(`Created ${relative(cwd, configPath)}`)
+  console.log(`  install target: ${uiAlias}`)
+  console.log(`  tailwind css: ${cssRel || 'not found (set it manually)'}`)
+  console.log('')
+  console.log('Next: npx @dylanzm/sakura-ui add button')
+}
+
+const list = (registry) => {
   console.log('Sakura UI components')
-  for (const [id, name] of Object.entries(registry)) {
-    console.log(`  ${id.padEnd(10)} ${name}`)
+  for (const item of registry.items) {
+    if (item.type !== 'registry:ui') continue
+    console.log(`  ${item.name.padEnd(12)} ${item.description ?? ''}`)
   }
   console.log('')
   console.log('Add one with: npx @dylanzm/sakura-ui add button')
@@ -205,13 +656,15 @@ if (options.help || !command) {
   console.log(help)
   process.exitCode = command ? 0 : 1
 } else if (command === 'list') {
-  list()
+  list(await loadRegistry())
+} else if (command === 'init') {
+  await init(options)
 } else if (command === 'add') {
   if (ids.length === 0) {
     console.error('Pick at least one component. Run `npx @dylanzm/sakura-ui list` to see them.')
     process.exitCode = 1
   } else {
-    await add(ids, options)
+    await add(await loadRegistry(), ids, options)
   }
 } else {
   console.error(`Unknown command: ${command}`)

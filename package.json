@@ -34,6 +34,7 @@
     "src/components",
     "src/lib",
     "src/styles",
+    "registry.json",
     "figma",
     "README.md",
     "LICENSE"
