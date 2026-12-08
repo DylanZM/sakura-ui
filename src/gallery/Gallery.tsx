@@ -953,7 +953,7 @@ function GalleryInner() {
                   label="save.tsx"
                   language="tsx"
                   showLineNumbers
-                  code={`import { AnimeButton } from '@dylanzm/sakura-ui'
+                  code={`import { AnimeButton } from './sakura-ui/components/button'
 
 export function Save() {
   return <AnimeButton onClick={save}>Save</AnimeButton>

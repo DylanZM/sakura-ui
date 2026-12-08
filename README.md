@@ -17,15 +17,13 @@ npx @dylanzm/sakura-ui list
 
 ## Setup
 
-Import the styles once and wrap your app with the providers. These paths are for the copied source; if you installed the npm package instead, import from `@dylanzm/sakura-ui` and `@dylanzm/sakura-ui/style.css`.
+Import the styles once and wrap your app with the providers. These paths are for the copied source.
 
 ```tsx
-import {
-  AnimeToastProvider,
-  FxProvider,
-  ReducedMotionProvider,
-  ThemeProvider,
-} from './sakura-ui'
+import { AnimeToastProvider } from './sakura-ui/components/toast'
+import { FxProvider } from './sakura-ui/lib/fx'
+import { ReducedMotionProvider } from './sakura-ui/lib/reduced-motion'
+import { ThemeProvider } from './sakura-ui/lib/theme'
 import './sakura-ui/index.css'
 
 export function Root() {
@@ -47,21 +45,6 @@ export function Root() {
 - `ReducedMotionProvider` respects `prefers-reduced-motion`.
 - `FxProvider` mounts the canvas that draws the particles.
 - `AnimeToastProvider` enables `useAnimeToast()` anywhere in the tree.
-
-### Optional: install the package
-
-The compiled package is still published if you prefer a dependency over copied source:
-
-```bash
-npm install @dylanzm/sakura-ui
-```
-
-```tsx
-import { AnimeButton } from '@dylanzm/sakura-ui'
-import '@dylanzm/sakura-ui/style.css'
-```
-
-`react` and `react-dom` (18.3+ or 19) are peer dependencies. Both modes ship the same components; the `npx` path is the supported one, and the package exists so you can add Sakura as a normal dependency when that fits your project.
 
 ## Components
 
@@ -87,7 +70,9 @@ import '@dylanzm/sakura-ui/style.css'
 | `AnimeCodeBlock` | Terminal-styled code panel with a copy button and a カチッ. |
 
 ```tsx
-import { AnimeButton, AnimeInput, AnimeToggle } from './sakura-ui'
+import { AnimeButton } from './sakura-ui/components/button'
+import { AnimeInput } from './sakura-ui/components/input'
+import { AnimeToggle } from './sakura-ui/components/toggle'
 
 <AnimeButton onClick={save}>Confirm</AnimeButton>
 
