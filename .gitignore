@@ -28,6 +28,8 @@ AGENTS.md
 skills-lock.json
 scripts/
 .agents/
+bin/
+disk/
 .claude/
 .freebuff/
 3
