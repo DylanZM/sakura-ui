@@ -200,7 +200,7 @@ export const AnimeProgress = forwardRef<HTMLDivElement, AnimeProgressProps>(func
                 <motion.g
                   animate={reduced ? undefined : { rotate: 360 }}
                   transition={{ duration: 1.5, ease: 'linear', repeat: Infinity }}
-                  style={{ transformOrigin: `${center}px ${center}px` }}
+                  style={{ transformOrigin: `${center}px ${center}px`, transformBox: 'view-box' }}
                 >
                   <circle
                     cx={center}
