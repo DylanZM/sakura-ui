@@ -953,7 +953,7 @@ function GalleryInner() {
                   label="save.tsx"
                   language="tsx"
                   showLineNumbers
-                  code={`import { AnimeButton } from './sakura-ui/components/button'
+                  code={`import { AnimeButton } from './components/button'
 
 export function Save() {
   return <AnimeButton onClick={save}>Save</AnimeButton>
@@ -1028,9 +1028,11 @@ export function Save() {
                 <div>
                   <p className="text-sm font-bold">Only need one component?</p>
                   <p className="mt-1 text-xs leading-snug text-ink-soft">
-                    The CLI copies the source and its helpers into{' '}
-                    <code className="font-mono font-bold text-ink">src/sakura-ui</code>, so you can
-                    edit it like your own code.
+                    The CLI copies the component into{' '}
+                    <code className="font-mono font-bold text-ink">src/components</code> and its
+                    helpers into{' '}
+                    <code className="font-mono font-bold text-ink">src/components/sakura-ui</code>,
+                    so you can edit it like your own code.
                   </p>
                   <p className="mt-2 font-mono text-[11px] text-ink-soft">
                     npx @dylanzm/sakura-ui add button

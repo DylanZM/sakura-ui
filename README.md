@@ -13,18 +13,18 @@ npx @dylanzm/sakura-ui add button toggle checkbox
 npx @dylanzm/sakura-ui list
 ```
 
-`init` writes a `components.json` and wires your Tailwind entry. `add` copies the component plus the shared providers, hooks and styles into `src/sakura-ui`, rewrites imports to relative paths, detects your package manager and installs the missing dependencies (`motion`, Radix, icons).
+`init` writes a `components.json` and wires your Tailwind entry. `add` copies each component into `src/components/<component>`, puts the shared providers, hooks and styles in `src/components/sakura-ui`, rewrites imports to relative paths, detects your package manager and installs the missing dependencies (`motion`, Radix, icons).
 
 ## Setup
 
 Import the styles once and wrap your app with the providers. These paths are for the copied source.
 
 ```tsx
-import { AnimeToastProvider } from './sakura-ui/components/toast'
-import { FxProvider } from './sakura-ui/lib/fx'
-import { ReducedMotionProvider } from './sakura-ui/lib/reduced-motion'
-import { ThemeProvider } from './sakura-ui/lib/theme'
-import './sakura-ui/index.css'
+import { AnimeToastProvider } from './components/toast'
+import { FxProvider } from './components/sakura-ui/lib/fx'
+import { ReducedMotionProvider } from './components/sakura-ui/lib/reduced-motion'
+import { ThemeProvider } from './components/sakura-ui/lib/theme'
+import './components/sakura-ui/index.css'
 
 export function Root() {
   return (
@@ -70,9 +70,9 @@ export function Root() {
 | `AnimeCodeBlock` | Terminal-styled code panel with a copy button and a カチッ. |
 
 ```tsx
-import { AnimeButton } from './sakura-ui/components/button'
-import { AnimeInput } from './sakura-ui/components/input'
-import { AnimeToggle } from './sakura-ui/components/toggle'
+import { AnimeButton } from './components/button'
+import { AnimeInput } from './components/input'
+import { AnimeToggle } from './components/toggle'
 
 <AnimeButton onClick={save}>Confirm</AnimeButton>
 
@@ -112,38 +112,41 @@ Built-in presets: `sakura`, `beni`, `indigo`, `lavender`, `gold`. Switch them wi
   "tailwind": { "css": "src/index.css", "cssVariables": true },
   "aliases": {
     "components": "@/components",
-    "ui": "@/sakura-ui",
-    "lib": "@/sakura-ui/lib",
-    "utils": "@/sakura-ui/lib/cn"
+    "ui": "@/components/sakura-ui",
+    "lib": "@/components/sakura-ui/lib",
+    "utils": "@/components/sakura-ui/lib/cn"
+  },
+  "sakura": {
+    "layout": "components"
   }
 }
 ```
 
-`add` reads `aliases.ui` to know where to install, so with `~/*` mapped to `app/*` it writes to `app/sakura-ui`. Without `components.json` it falls back to `src/sakura-ui`; `--dir` always wins. Existing files are skipped unless you pass `--force`.
+`add` copies components into `aliases.components` and the shared code into `aliases.ui`. With `~/*` mapped to `app/*` that means `app/components/<component>` and `app/components/sakura-ui`. Without `components.json` it falls back to `src/components`; `--dir` always wins. Existing files are skipped unless you pass `--force`.
 
 ```bash
-npx @dylanzm/sakura-ui add button --dir src/components/sakura-ui
+npx @dylanzm/sakura-ui add button --dir src/components
 npx @dylanzm/sakura-ui add button --no-install
 ```
 
 The CLI reads a `registry.json` that ships with the package. Each entry declares its files, its npm dependencies, its `registryDependencies` (every component pulls in `shared`: the providers, hooks, tokens and base styles) and optional `cssVars`. From that it will:
 
-- Copy the component files plus the shared helpers into the target directory and rewrite `@/lib` and `@/components` imports to relative paths.
+- Copy each component into the components folder, put the shared helpers in `sakura-ui`, and rewrite `@/lib` and `@/components` imports to relative paths.
 - Detect your package manager (`package-lock.json` → npm, `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`) and install the missing dependencies, pinned to the versions the library was tested with (`motion@^12`, `lucide-react@^1.88`, …). Use `--no-install` to skip this and get the command instead.
 - Find your Tailwind entry CSS and add the imports for you:
 
 ```css
 @import 'tailwindcss';
-@import './sakura-ui/index.css';
-@source './sakura-ui';
+@import './components/sakura-ui/index.css';
+@source './components';
 ```
 
-If it cannot find a Tailwind entry, it prints the two lines to add. Copied components use Tailwind utility classes, so the project still needs Tailwind installed; without it they render unstyled.
+If it cannot find a Tailwind entry, it prints the three lines to add. Copied components use Tailwind utility classes, so the project still needs Tailwind installed; without it they render unstyled.
 
-The CLI also creates `index.css` inside the target directory, so you can import it yourself:
+The CLI also creates `index.css` inside `components/sakura-ui`, so you can import it yourself:
 
 ```css
-@import './sakura-ui/index.css';
+@import './components/sakura-ui/index.css';
 ```
 
 No manual dependency list is needed. For reference, the registry installs what each component imports: `motion`, `clsx`, `tailwind-merge`, `lucide`, `lucide-react`, `morphicons` and the Radix packages used by the composition components.

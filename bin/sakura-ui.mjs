@@ -28,7 +28,7 @@ Options:
 Examples:
   npx @dylanzm/sakura-ui init
   npx @dylanzm/sakura-ui add button
-  npx @dylanzm/sakura-ui add button toggle checkbox --dir src/components/sakura-ui
+  npx @dylanzm/sakura-ui add button toggle checkbox --dir src/components
 `
 
 const exists = async (path) => {
@@ -99,7 +99,13 @@ const resolveItems = (registry, ids) => {
   return { unknown: [], items: resolved }
 }
 
-const fileDestination = (item, file, target) => {
+const layoutFor = (config) =>
+  !config || config.sakura?.layout === 'components' ? 'components' : 'legacy'
+
+const componentsRoot = (target, layout) =>
+  layout === 'components' ? dirname(target) : join(target, 'components')
+
+const fileDestination = (item, file, target, layout) => {
   if (item.type === 'registry:lib') {
     const libRoot = join(packageRoot, 'src/lib')
     return join(target, 'lib', relative(libRoot, join(packageRoot, file.path)))
@@ -109,24 +115,24 @@ const fileDestination = (item, file, target) => {
     return join(target, file.target)
   }
 
-  return join(target, 'components', item.name, basename(file.path))
+  return join(componentsRoot(target, layout), item.name, basename(file.path))
 }
 
-const rewriteImports = async (directory, target) => {
+const rewriteImports = async (directory, target, layout) => {
   const entries = await readdir(directory, { withFileTypes: true })
 
   for (const entry of entries) {
     const full = join(directory, entry.name)
 
     if (entry.isDirectory()) {
-      await rewriteImports(full, target)
+      await rewriteImports(full, target, layout)
       continue
     }
 
     if (!/\.(ts|tsx)$/.test(entry.name)) continue
 
     const libPath = toPosix(relative(dirname(full), join(target, 'lib')))
-    const componentsPath = toPosix(relative(dirname(full), join(target, 'components')))
+    const componentsPath = toPosix(relative(dirname(full), componentsRoot(target, layout)))
     const source = await readFile(full, 'utf8')
     const next = source
       .replaceAll("'@/lib/", `'${libPath}/`)
@@ -350,7 +356,7 @@ const resolveTargetDir = async (cwd, config, dirFlag) => {
     if (resolved) return resolved
   }
 
-  return 'src/sakura-ui'
+  return layoutFor(config) === 'legacy' ? 'src/sakura-ui' : 'src/components/sakura-ui'
 }
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -470,7 +476,7 @@ const findTailwindCss = async (cwd) => {
   return walk(cwd, 0)
 }
 
-const wireStyles = async (cwd, target, configuredCss) => {
+const wireStyles = async (cwd, target, configuredCss, layout) => {
   let cssFile = null
 
   if (configuredCss) {
@@ -484,7 +490,8 @@ const wireStyles = async (cwd, target, configuredCss) => {
   const source = await readFile(cssFile, 'utf8')
   const cssDir = dirname(cssFile)
   const importPath = relativeImport(cssDir, join(target, 'index.css'))
-  const sourcePath = relativeImport(cssDir, target)
+  const sourceRoot = layout === 'components' ? dirname(target) : target
+  const sourcePath = relativeImport(cssDir, sourceRoot)
 
   const additions = []
   if (!source.includes(importPath)) additions.push(`@import '${importPath}';`)
@@ -502,7 +509,13 @@ const wireStyles = async (cwd, target, configuredCss) => {
 const add = async (registry, ids, options) => {
   const cwd = process.cwd()
   const config = await readComponentsConfig(cwd)
-  const target = resolve(cwd, await resolveTargetDir(cwd, config, options.dir))
+  const layout = layoutFor(config)
+  let target = resolve(cwd, await resolveTargetDir(cwd, config, options.dir))
+
+  if (layout === 'components' && options.dir && basename(target) !== 'sakura-ui') {
+    target = join(target, 'sakura-ui')
+  }
+
   const { unknown, items } = resolveItems(registry, ids)
 
   if (unknown.length > 0) {
@@ -525,12 +538,12 @@ const add = async (registry, ids, options) => {
 
     for (const file of item.files) {
       const source = join(packageRoot, file.path)
-      const destination = fileDestination(item, file, target)
+      const destination = fileDestination(item, file, target, layout)
       const copied = await copyFile(source, destination, options.force)
       if (copied) {
         copiedAny = true
         if (item.type === 'registry:ui') {
-          await rewriteImports(dirname(destination), target)
+          await rewriteImports(dirname(destination), target, layout)
         }
       }
     }
@@ -551,7 +564,7 @@ const add = async (registry, ids, options) => {
 
   const result = await installDependencies(cwd, dependencies, { install: options.install })
 
-  const styled = await wireStyles(cwd, target, config?.tailwind?.css)
+  const styled = await wireStyles(cwd, target, config?.tailwind?.css, layout)
   const cssVarsApplied = styled ? await applyCssVars(styled.cssFile, items) : false
 
   console.log(`Prepared ${relative(cwd, target)}.`)
@@ -582,8 +595,9 @@ const add = async (registry, ids, options) => {
     console.log(`Wired styles into ${relative(cwd, styled.cssFile)}`)
   } else if (!styled) {
     const exampleCssDir = dirname(join(cwd, 'src/index.css'))
+    const sourceRoot = layout === 'components' ? dirname(target) : target
     const importPath = toPosix(relativeImport(exampleCssDir, indexCss))
-    const sourcePath = toPosix(relativeImport(exampleCssDir, target))
+    const sourcePath = toPosix(relativeImport(exampleCssDir, sourceRoot))
     console.log('')
     console.log('Could not find a Tailwind CSS entry.')
     console.log('Install Tailwind and add this to your CSS entry, e.g. src/index.css:')
@@ -610,11 +624,11 @@ const init = async (options) => {
   const cssFile = await findTailwindCss(cwd)
   const cssRel = cssFile ? toPosix(relative(cwd, cssFile)) : ''
 
-  const uiDir = aliasMap ? toPosix(join(aliasMap.base, 'sakura-ui')) : 'src/sakura-ui'
-  const uiAlias = toAliasPath(uiDir, aliasMap) ?? `@/${uiDir.replace(/^src\//, '')}`
+  const componentsDir = toPosix(aliasMap ? join(aliasMap.base, 'components') : 'src/components')
+  const sharedDir = toPosix(join(componentsDir, 'sakura-ui'))
   const componentsAlias =
-    toAliasPath(aliasMap ? toPosix(join(aliasMap.base, 'components')) : 'src/components', aliasMap) ??
-    '@/components'
+    toAliasPath(componentsDir, aliasMap) ?? `@/${componentsDir.replace(/^src\//, '')}`
+  const uiAlias = toAliasPath(sharedDir, aliasMap) ?? `@/${sharedDir.replace(/^src\//, '')}`
 
   const config = {
     $schema: 'https://ui.shadcn.com/schema.json',
@@ -633,12 +647,16 @@ const init = async (options) => {
       lib: `${uiAlias}/lib`,
       utils: `${uiAlias}/lib/cn`,
     },
+    sakura: {
+      layout: 'components',
+    },
   }
 
   await writeFile(configPath, `${JSON.stringify(config, null, 2)}\n`)
 
   console.log(`Created ${relative(cwd, configPath)}`)
-  console.log(`  install target: ${uiAlias}`)
+  console.log(`  components: ${componentsAlias}`)
+  console.log(`  shared code: ${uiAlias}`)
   console.log(
     `  tailwind css: ${cssRel || 'not found (install Tailwind and configure your CSS entry)'}`,
   )
