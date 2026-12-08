@@ -165,7 +165,7 @@ npx @dylanzm/sakura-ui add button --no-install
 The CLI reads a `registry.json` that ships with the package. Each entry declares its files, its npm dependencies, its `registryDependencies` (every component pulls in `shared`: the providers, hooks, tokens and base styles) and optional `cssVars`. From that it will:
 
 - Copy each component into the components folder, put the shared helpers in `sakura-ui` on `init`, and rewrite `@/lib` and `@/components` imports to relative paths.
-- Detect your package manager (`package-lock.json` → npm, `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`) and install the missing dependencies, pinned to the versions the library was tested with (`motion@^15`, `lucide-react@^1.88`, …). `init` installs the base packages, `add` only what the new component needs. Use `--no-install` to skip this and get the command instead.
+- Detect your package manager (`package-lock.json` → npm, `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`) and install the missing dependencies, pinned to the versions the library was tested with (`motion@^15`, `lucide-react@^1.89`, …). `init` installs the base packages, `add` only what the new component needs. Use `--no-install` to skip this and get the command instead.
 - Find your Tailwind entry CSS and add the imports for you:
 
 ```css

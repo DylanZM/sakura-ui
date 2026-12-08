@@ -9,7 +9,7 @@
       "title": "Shared helpers",
       "description": "Providers, hooks, tokens and base styles used by every component.",
       "dependencies": [
-        "motion@^15.0.1",
+        "motion@^15.0.2",
         "clsx@^2.1.1",
         "tailwind-merge@^3.7.3"
       ],
@@ -152,7 +152,7 @@
       "title": "button",
       "description": "Squash on press, particle burst and an onomatopoeia.",
       "dependencies": [
-        "motion@^15.0.1"
+        "motion@^15.0.2"
       ],
       "registryDependencies": [
         "shared"
@@ -194,7 +194,7 @@
       "title": "checkbox",
       "description": "Hand-drawn tick, crystal shards and an indeterminate state.",
       "dependencies": [
-        "motion@^15.0.1"
+        "motion@^15.0.2"
       ],
       "registryDependencies": [
         "shared"
@@ -216,8 +216,8 @@
       "title": "codeblock",
       "description": "Terminal-styled code panel with a copy button and a カチッ.",
       "dependencies": [
-        "motion@^15.0.1",
-        "lucide-react@^1.88.0"
+        "motion@^15.0.2",
+        "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
         "shared"
@@ -261,8 +261,8 @@
       "title": "input",
       "description": "Ink dust on every keystroke and a shake when it errors.",
       "dependencies": [
-        "motion@^15.0.1",
-        "lucide@^1.88.0",
+        "motion@^15.0.2",
+        "lucide@^1.89.0",
         "morphicons@^2.0.2"
       ],
       "registryDependencies": [
@@ -307,7 +307,7 @@
       "title": "progress",
       "description": "Hatched bar or ring that carves forward with chips and a ゴリゴリ.",
       "dependencies": [
-        "motion@^15.0.1"
+        "motion@^15.0.2"
       ],
       "registryDependencies": [
         "shared"
@@ -329,7 +329,7 @@
       "title": "radio-group",
       "description": "Card-like radio choices with a spring-loaded dot.",
       "dependencies": [
-        "motion@^15.0.1",
+        "motion@^15.0.2",
         "@radix-ui/react-radio-group@^1.5.4"
       ],
       "registryDependencies": [
@@ -352,7 +352,7 @@
       "title": "select",
       "description": "Keyboard-friendly select with a compact popper panel.",
       "dependencies": [
-        "motion@^15.0.1",
+        "motion@^15.0.2",
         "@radix-ui/react-select@^2.4.4"
       ],
       "registryDependencies": [
@@ -397,7 +397,7 @@
       "title": "slider",
       "description": "Spring thumb with ink speed lines and a シューッ on release.",
       "dependencies": [
-        "motion@^15.0.1"
+        "motion@^15.0.2"
       ],
       "registryDependencies": [
         "shared"
@@ -419,7 +419,7 @@
       "title": "tabs",
       "description": "Spring-sliding indicator with keyboard support.",
       "dependencies": [
-        "motion@^15.0.1"
+        "motion@^15.0.2"
       ],
       "registryDependencies": [
         "shared"
@@ -461,7 +461,7 @@
       "title": "toast",
       "description": "Notifications with a seal, life bar and pause on hover.",
       "dependencies": [
-        "motion@^15.0.1"
+        "motion@^15.0.2"
       ],
       "registryDependencies": [
         "shared"
@@ -499,7 +499,7 @@
       "title": "toggle",
       "description": "Spring-loaded switch with an ink splash.",
       "dependencies": [
-        "motion@^15.0.1"
+        "motion@^15.0.2"
       ],
       "registryDependencies": [
         "shared"

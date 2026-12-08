@@ -477,6 +477,30 @@ const findTailwindCss = async (cwd) => {
   return walk(cwd, 0)
 }
 
+const insertCssAdditions = (source, additions) => {
+  const newline = source.includes('\r\n') ? '\r\n' : '\n'
+  const lines = source.split(/\r?\n/)
+  const importLine = /^\s*@import\b[^;]*;\s*$/
+  const legacyTailwind = /^\s*@tailwind\s+(?:base|components|utilities)\b[^;]*;\s*$/
+  let insertAt = -1
+
+  for (let index = 0; index < lines.length; index += 1) {
+    if (importLine.test(lines[index])) insertAt = index
+  }
+
+  if (insertAt === -1) {
+    for (let index = 0; index < lines.length; index += 1) {
+      if (legacyTailwind.test(lines[index])) insertAt = index
+    }
+  }
+
+  const block = additions.join(newline)
+
+  if (insertAt === -1) return `${block}${newline}${newline}${source}`
+
+  return [...lines.slice(0, insertAt + 1), block, ...lines.slice(insertAt + 1)].join(newline)
+}
+
 const wireStyles = async (cwd, target, configuredCss, layout) => {
   let cssFile = null
 
@@ -502,7 +526,7 @@ const wireStyles = async (cwd, target, configuredCss, layout) => {
 
   if (additions.length === 0) return { cssFile, changed: false }
 
-  const next = `${source.trimEnd()}\n\n${additions.join('\n')}\n`
+  const next = insertCssAdditions(source, additions)
   await writeFile(cssFile, next)
   return { cssFile, changed: true }
 }
