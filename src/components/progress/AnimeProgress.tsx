@@ -94,7 +94,7 @@ export const AnimeProgress = forwardRef<HTMLDivElement, AnimeProgressProps>(func
   const circle = circularSizes[size]
   const outline = circle.stroke + 4
   const knobRadius = circle.stroke * 0.78
-  const inset = Math.max(outline / 2, knobRadius + 1) + 1
+  const inset = Math.max(outline / 2, knobRadius + 1) + 5
   const radius = circle.size / 2 - inset
   const center = circle.size / 2
   const tipAngle = (percent / 100) * Math.PI * 2
@@ -172,7 +172,7 @@ export const AnimeProgress = forwardRef<HTMLDivElement, AnimeProgressProps>(func
           <div
             ref={trackRef}
             aria-hidden="true"
-            className="relative"
+            className="relative overflow-hidden"
             style={{ width: circle.size, height: circle.size }}
           >
             <svg
@@ -248,9 +248,9 @@ export const AnimeProgress = forwardRef<HTMLDivElement, AnimeProgressProps>(func
               )}
             </svg>
 
-            <div className="absolute inset-0 grid place-content-center text-center leading-tight">
+            <div className="absolute inset-0 grid place-content-center overflow-hidden rounded-full text-center leading-tight">
               {indeterminate ? (
-                <span className="text-sm font-bold tracking-[0.2em] text-ink-soft">···</span>
+                <span className="text-[10px] font-bold tracking-normal text-ink-soft">···</span>
               ) : showValue ? (
                 <span className={cn('manga-title tabular-nums', readoutSizes[size])}>{readout}</span>
               ) : null}
@@ -259,7 +259,8 @@ export const AnimeProgress = forwardRef<HTMLDivElement, AnimeProgressProps>(func
           {label ? (
             <span
               id={labelId}
-              className="block max-w-[12rem] text-balance text-center text-[10px] font-bold uppercase leading-tight tracking-[0.14em] text-ink-soft [overflow-wrap:anywhere]"
+              className="block text-balance text-center text-[10px] font-bold uppercase leading-tight tracking-[0.14em] text-ink-soft [overflow-wrap:anywhere]"
+              style={{ maxWidth: circle.size }}
             >
               {label}
             </span>

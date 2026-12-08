@@ -1,21 +1,12 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { AnimeAccordion } from '@/components/accordion'
-import { AnimeAvatar } from '@/components/avatar'
 import { AnimeButton } from '@/components/button'
-import { AnimeCard } from '@/components/card'
-import { AnimeCheckbox } from '@/components/checkbox'
-import { AnimeInput } from '@/components/input'
-import { AnimeSlider } from '@/components/slider'
-import { AnimeProgress } from '@/components/progress'
-import { AnimeTabs } from '@/components/tabs'
 import { AnimeToggle } from '@/components/toggle'
 import { useAnimeToast } from '@/components/toast'
 import { cn } from '@/lib/cn'
 import { useReducedMotionControl } from '@/lib/reduced-motion'
 import { AnimeCodeBlock } from '@/components/codeblock'
 import { FiGithub } from 'react-icons/fi'
-import { Section } from './Section'
 import { AccentDropdown, AccentPicker, ThemeToggle } from './ThemeControls'
 import { ClosingCta, FeatureGrid, QuickStart, ThemeStrip } from './HomeSections'
 import { Reveal, RevealStagger } from './Reveal'
@@ -23,21 +14,13 @@ import { revealItem } from './revealVariants'
 import { motion } from 'motion/react'
 import { ThemesPage } from './ThemesPage'
 import { ExamplesPage } from './ExamplesPage'
-import {
-  DialogExample,
-  PopoverExample,
-  RadioGroupExample,
-  SelectExample,
-  SheetExample,
-  TooltipExample,
-} from './CompositionExamples'
+import { GallerySidebar } from './GallerySidebar'
+import { SetupGuide } from './SetupGuide'
+import { ComponentDemo } from './ComponentDemos'
 import {
   components,
-  installCode,
   navSections,
-  requirementsCode,
   sectionIds,
-  type ComponentMeta,
 } from './data'
 import { ThemeProvider, useTheme } from '@/lib/theme'
 
@@ -152,119 +135,6 @@ function HomeOverview() {
   )
 }
 
-function ComponentSection({ meta, children }: { meta: ComponentMeta; children: ReactNode }) {
-  return (
-    <Section
-      id={meta.id}
-      index={meta.index}
-      title={meta.name}
-      jp={meta.jp}
-      tag={meta.tag}
-      description={meta.description}
-      code={meta.code}
-      importCode={meta.importCode}
-      sourceFile={meta.sourceFile}
-      sourceFiles={meta.sourceFiles}
-    >
-      {children}
-    </Section>
-  )
-}
-
-function TabsExample() {
-  const [tab, setTab] = useState('home')
-  return (
-    <AnimeTabs value={tab} onValueChange={setTab}>
-      <AnimeTabs.List label="Sections">
-        <AnimeTabs.Trigger value="home">Home</AnimeTabs.Trigger>
-        <AnimeTabs.Trigger value="profile">Profile</AnimeTabs.Trigger>
-        <AnimeTabs.Trigger value="settings" disabled>
-          Settings
-        </AnimeTabs.Trigger>
-      </AnimeTabs.List>
-
-      <AnimeTabs.Content value="home">
-        <div className="panel p-4 text-sm">
-          The main workspace view. Switch tabs with the arrow keys.
-        </div>
-      </AnimeTabs.Content>
-      <AnimeTabs.Content value="profile">
-        <div className="panel p-4 text-sm">
-          Display name, email and notification settings.
-        </div>
-      </AnimeTabs.Content>
-    </AnimeTabs>
-  )
-}
-
-function SliderExample() {
-  const [volume, setVolume] = useState(64)
-  const [zoom, setZoom] = useState(30)
-
-  return (
-    <div className="flex flex-col gap-6">
-      <AnimeSlider
-        label="Volume"
-        value={volume}
-        onValueChange={setVolume}
-        showValue
-        hint="Drag or use the arrow keys to adjust."
-      />
-      <AnimeSlider
-        label="Zoom"
-        size="sm"
-        value={zoom}
-        onValueChange={setZoom}
-        showValue
-        formatValue={(value) => `${value}%`}
-      />
-      <AnimeSlider label="Locked" defaultValue={40} disabled showValue />
-    </div>
-  )
-}
-
-function ProgressExample() {
-  const [progress, setProgress] = useState(18)
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setProgress((value) => (value >= 100 ? 0 : Math.min(100, value + 9)))
-    }, 900)
-    return () => window.clearInterval(id)
-  }, [])
-
-  return (
-    <div className="flex flex-col gap-5">
-      <AnimeProgress
-        label="Upload progress"
-        value={progress}
-        hint="Processing your files in the background."
-      />
-      <div className="flex flex-col gap-3">
-        <AnimeProgress label="Storage" value={72} tone="sakura" size="sm" showValue={false} />
-        <AnimeProgress label="Syncing" indeterminate tone="gold" size="sm" />
-      </div>
-      <div className="flex flex-wrap items-center gap-6">
-        <AnimeProgress
-          variant="circular"
-          label="Storage"
-          value={progress}
-          tone="sakura"
-          size="md"
-        />
-        <AnimeProgress
-          variant="circular"
-          label="Syncing"
-          indeterminate
-          tone="gold"
-          size="sm"
-        />
-        <AnimeProgress variant="circular" label="Complete" value={72} size="lg" />
-      </div>
-    </div>
-  )
-}
-
 function GalleryInner() {
   const { theme, setTheme, accent, setAccent } = useTheme()
   const [loading, setLoading] = useState(false)
@@ -291,27 +161,6 @@ function GalleryInner() {
   const { reduced, setOverride } = useReducedMotionControl()
   const { toast } = useAnimeToast()
 
-  const [
-    buttonMeta,
-    toggleMeta,
-    checkboxMeta,
-    inputMeta,
-    tabsMeta,
-    toastMeta,
-    dialogMeta,
-    sheetMeta,
-    selectMeta,
-    radioGroupMeta,
-    tooltipMeta,
-    popoverMeta,
-    accordionMeta,
-    avatarMeta,
-    cardMeta,
-    sliderMeta,
-    progressMeta,
-    codeblockMeta,
-  ] = components
-
   const save = () => {
     setLoading(true)
     setSuccess(false)
@@ -320,6 +169,23 @@ function GalleryInner() {
       setSuccess(true)
       window.setTimeout(() => setSuccess(false), 1800)
     }, 1000)
+  }
+
+  const ctx = {
+    loading,
+    success,
+    save,
+    notifications,
+    setNotifications,
+    remember,
+    setRemember,
+    terms,
+    setTerms,
+    email,
+    setEmail,
+    emailError,
+    setEmailError,
+    toast,
   }
 
   useEffect(() => {
@@ -643,102 +509,15 @@ bunx @dylanzm/sakura-ui add button`,
         </>
       ) : page === 'components' ? (
       <div className="mx-auto max-w-7xl px-5 lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10">
-        <aside className="hidden lg:block">
-          <div className="no-scrollbar sticky top-24 max-h-[calc(100dvh-12rem)] overflow-y-auto overscroll-contain py-12 pr-2">
-            <div className="px-2">
-              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
-                Documentation
-              </p>
-              <p className="manga-title mt-1 text-xl leading-none">Components</p>
-            </div>
-
-            <div className="relative mt-4">
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-ink-soft"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2.2}
-                strokeLinecap="round"
-              >
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
-              </svg>
-              <input
-                type="search"
-                value={componentQuery}
-                onChange={(event) => setComponentQuery(event.target.value)}
-                placeholder="Search components"
-                aria-label="Search components"
-                className="w-full rounded-lg border-2 border-line bg-panel py-1.5 pl-8 pr-2 text-xs font-semibold text-ink shadow-manga-sm outline-none transition-colors placeholder:text-ink-soft/70 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sakura"
-              />
-            </div>
-
-            <nav aria-label="Documentation" className="mt-5 flex flex-col gap-5">
-              <div>
-                <p className="mb-1.5 px-2 text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
-                  Get started
-                </p>
-                <ul className="flex flex-col gap-0.5">
-                  {guideLinks.map((link) => (
-                    <li key={link.to}>
-                      <Link to={link.to} className={sideLinkClass(link.current)}>
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div>
-                <p className="mb-1.5 px-2 text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
-                  Components
-                </p>
-
-                <ul className="flex flex-col gap-0.5">
-                  {sidebarItems.map((component) => (
-                    <li key={component.id}>
-                      <Link
-                        to={`/components/${component.id}`}
-                        className={sideLinkClass(active === component.id)}
-                      >
-                        <span className="flex min-w-0 items-center gap-2">
-                          <span className="text-[10px] font-bold opacity-50">
-                            {component.index}
-                          </span>
-                          <span className="truncate">{component.name}</span>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-
-                {sidebarCount === 0 ? (
-                  <p className="px-2 py-3 text-xs leading-snug text-ink-soft">
-                    No components match “{componentQuery}”.
-                  </p>
-                ) : null}
-              </div>
-            </nav>
-
-            <div className="mt-8 rounded-xl border-2 border-line bg-panel p-3 shadow-manga-sm">
-              <p className="manga-title text-base">Open code</p>
-              <p className="mt-1 text-[11px] leading-snug text-ink-soft">
-                Copy the source, then edit it like your own.
-              </p>
-              <a
-                href="https://github.com/DylanZM/sakura-ui"
-                target="_blank"
-                rel="noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-bold text-accent hover:underline"
-              >
-                <FiGithub className="size-3.5" />
-                View on GitHub ↗
-              </a>
-            </div>
-          </div>
-        </aside>
+        <GallerySidebar
+          componentQuery={componentQuery}
+          setComponentQuery={setComponentQuery}
+          sidebarItems={sidebarItems}
+          sidebarCount={sidebarCount}
+          guideLinks={guideLinks}
+          sideLinkClass={sideLinkClass}
+          active={active}
+        />
 
         <main className="min-w-0">
           <div className="lg:hidden">
@@ -799,446 +578,8 @@ bunx @dylanzm/sakura-ui add button`,
             </section>
             ) : null}
 
-            {componentSlug === 'button' ? (
-            <ComponentSection meta={buttonMeta}>
-              <div className="flex flex-col gap-6">
-                <div className="flex flex-wrap items-center gap-3">
-                  <AnimeButton>Confirm</AnimeButton>
-                  <AnimeButton variant="secondary">Cancel</AnimeButton>
-                  <AnimeButton variant="ghost">Skip</AnimeButton>
-                  <AnimeButton variant="danger">Delete</AnimeButton>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <AnimeButton size="sm">Small</AnimeButton>
-                  <AnimeButton size="md">Medium</AnimeButton>
-                  <AnimeButton size="lg">Large</AnimeButton>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <AnimeButton onClick={save} loading={loading} success={success}>
-                    {loading ? 'Saving' : success ? 'Saved' : 'Save'}
-                  </AnimeButton>
-                  <AnimeButton disabled>Disabled</AnimeButton>
-                </div>
-              </div>
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'toggle' ? (
-            <ComponentSection meta={toggleMeta}>
-              <div className="flex flex-col gap-5">
-                <AnimeToggle
-                  label="Notifications"
-                  description="Get notified about new activity"
-                  checked={notifications}
-                  onCheckedChange={setNotifications}
-                />
-                <AnimeToggle label="Stealth mode" defaultChecked />
-                <div className="flex flex-wrap items-center gap-6">
-                  <AnimeToggle size="sm" label="Compact" />
-                  <AnimeToggle label="Disabled" disabled />
-                </div>
-              </div>
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'checkbox' ? (
-            <ComponentSection meta={checkboxMeta}>
-              <div className="flex flex-col gap-5">
-                <AnimeCheckbox
-                  label="Remember me"
-                  checked={remember}
-                  onCheckedChange={setRemember}
-                />
-                <AnimeCheckbox
-                  label="I accept the terms"
-                  description="You can change this at any time"
-                  checked={terms}
-                  onCheckedChange={setTerms}
-                />
-                <div className="flex flex-wrap items-center gap-6">
-                  <AnimeCheckbox indeterminate label="Partial selection" />
-                  <AnimeCheckbox size="sm" label="Compact" defaultChecked />
-                  <AnimeCheckbox label="Disabled" disabled />
-                </div>
-              </div>
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'input' ? (
-            <ComponentSection meta={inputMeta}>
-              <div className="flex flex-col gap-5">
-                <AnimeInput label="Name" placeholder="Type something..." hint="Shown on your profile." />
-                <AnimeInput
-                  label="Email"
-                  type="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  error={emailError}
-                  onChange={(event) => {
-                    setEmail(event.target.value)
-                    setEmailError(undefined)
-                  }}
-                  onBlur={() => {
-                    if (!email.includes('@')) setEmailError('Enter a valid email address')
-                  }}
-                />
-                <AnimeInput label="Password" type="password" size="sm" placeholder="••••••" />
-              </div>
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'tabs' ? (
-            <ComponentSection meta={tabsMeta}>
-              <TabsExample />
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'toast' ? (
-            <ComponentSection meta={toastMeta}>
-              <div className="flex flex-wrap items-center gap-3">
-                <AnimeButton
-                  variant="secondary"
-                  onClick={() =>
-                    toast({
-                      title: 'Changes saved',
-                      description: 'Your profile is up to date.',
-                      tone: 'accent',
-                    })
-                  }
-                >
-                  Success
-                </AnimeButton>
-                <AnimeButton
-                  variant="danger"
-                  onClick={() =>
-                    toast({
-                      title: 'Request failed',
-                      description: 'Check your connection and try again.',
-                      tone: 'beni',
-                    })
-                  }
-                >
-                  Error
-                </AnimeButton>
-                <AnimeButton
-                  variant="ghost"
-                  onClick={() =>
-                    toast({
-                      title: 'Plan upgraded',
-                      description: "You're now on the Team plan.",
-                      tone: 'gold',
-                      icon: '★',
-                    })
-                  }
-                >
-                  Upgrade
-                </AnimeButton>
-                <AnimeButton
-                  variant="ghost"
-                  onClick={() =>
-                    toast({
-                      title: 'Workspace update',
-                      description: 'The new dashboard is live for everyone.',
-                      tone: 'lavender',
-                    })
-                  }
-                >
-                  Message
-                </AnimeButton>
-              </div>
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'dialog' ? (
-            <ComponentSection meta={dialogMeta}>
-              <DialogExample />
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'sheet' ? (
-            <ComponentSection meta={sheetMeta}>
-              <SheetExample />
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'select' ? (
-            <ComponentSection meta={selectMeta}>
-              <SelectExample />
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'radio-group' ? (
-            <ComponentSection meta={radioGroupMeta}>
-              <RadioGroupExample />
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'tooltip' ? (
-            <ComponentSection meta={tooltipMeta}>
-              <TooltipExample />
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'popover' ? (
-            <ComponentSection meta={popoverMeta}>
-              <PopoverExample />
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'accordion' ? (
-            <ComponentSection meta={accordionMeta}>
-              <AnimeAccordion defaultValue="one">
-                <AnimeAccordion.Item value="one">
-                  <AnimeAccordion.Trigger>First panel</AnimeAccordion.Trigger>
-                  <AnimeAccordion.Content>
-                    Each panel opens and closes with a spring animation.
-                  </AnimeAccordion.Content>
-                </AnimeAccordion.Item>
-                <AnimeAccordion.Item value="two">
-                  <AnimeAccordion.Trigger>Second panel</AnimeAccordion.Trigger>
-                  <AnimeAccordion.Content>
-                    Open one item at a time, or allow several.
-                  </AnimeAccordion.Content>
-                </AnimeAccordion.Item>
-              </AnimeAccordion>
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'avatar' ? (
-            <ComponentSection meta={avatarMeta}>
-              <div className="flex flex-wrap items-center gap-4">
-                <AnimeAvatar size="sm" fallback="桜" />
-                <AnimeAvatar size="md" fallback="AK" status="online" />
-                <AnimeAvatar size="lg" fallback="ME" status="busy" />
-                <AnimeAvatar size="xl" fallback="UI" status="offline" />
-              </div>
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'card' ? (
-            <ComponentSection meta={cardMeta}>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <AnimeCard title="Release notes" description="What changed in this version." interactive>
-                  Version 0.2 adds sliders and progress indicators.
-                </AnimeCard>
-                <AnimeCard title="Usage this month" variant="accent">
-                  You've used 62% of your monthly limit.
-                </AnimeCard>
-              </div>
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'slider' ? (
-            <ComponentSection meta={sliderMeta}>
-              <SliderExample />
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'progress' ? (
-            <ComponentSection meta={progressMeta}>
-              <ProgressExample />
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'codeblock' ? (
-            <ComponentSection meta={codeblockMeta}>
-              <div className="flex flex-col gap-5">
-                <AnimeCodeBlock
-                  label="save.tsx"
-                  language="tsx"
-                  showLineNumbers
-                  code={`import { AnimeButton } from './components/button'
-
-export function Save() {
-  return <AnimeButton onClick={save}>Save</AnimeButton>
-}`}
-                />
-              </div>
-            </ComponentSection>
-            ) : null}
-
-            {componentSlug === 'get-started' ? (
-            <section id="get-started" className="scroll-mt-28 border-t-2 border-line pt-10">
-              <div className="flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
-                    Guide
-                  </p>
-                  <h2 className="manga-title mt-1 text-3xl">Setup</h2>
-                  <p className="jp text-[11px] tracking-[0.24em] text-ink-soft">はじめよう</p>
-                </div>
-              </div>
-
-              <Reveal>
-              <div className="mt-6 rounded-2xl border-2 border-line bg-paper-2/50 p-4 sm:p-5">
-                <div className="flex flex-wrap items-end justify-between gap-3">
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
-                      Before you start
-                    </p>
-                    <h3 className="manga-title mt-1 text-xl">Requirements</h3>
-                  </div>
-                </div>
-
-                <div className="mt-4 grid gap-3 md:grid-cols-3">
-                  {[
-                    ['Runtime', 'React 18.3+ or 19 with react-dom already installed.'],
-                    ['Styling', 'Tailwind CSS v4 connected to a global CSS entry.'],
-                    ['Tooling', 'Node.js 18+ and npm, pnpm, yarn or bun.'],
-                  ].map(([title, text]) => (
-                    <div key={title} className="rounded-xl border-2 border-line bg-panel p-3">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-soft">
-                        {title}
-                      </p>
-                      <p className="mt-1 text-xs leading-snug">{text}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] xl:items-start">
-                  <div className="rounded-xl border-2 border-line bg-panel p-4">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-soft">
-                      Vite setup checklist
-                    </p>
-                    <ol className="mt-3 grid gap-2.5">
-                      {[
-                        <span key="install">
-                          Install Tailwind v4 with the command on the right.
-                        </span>,
-                        <span key="vite">
-                          Add{' '}
-                          <code className="font-mono font-bold text-ink">tailwindcss()</code> to{' '}
-                          <code className="font-mono font-bold text-ink">vite.config.ts</code>.
-                        </span>,
-                        <span key="css">
-                          Import Tailwind in your CSS entry with{' '}
-                          <code className="font-mono font-bold text-ink">
-                            @import 'tailwindcss';
-                          </code>
-                        </span>,
-                        <span key="cli">
-                          Run{' '}
-                          <code className="font-mono font-bold text-ink">
-                            npx @dylanzm/sakura-ui init
-                          </code>{' '}
-                          once, then add components.
-                        </span>,
-                      ].map((step, index) => (
-                        <li
-                          key={index}
-                          className="flex gap-2.5 text-xs leading-snug text-ink-soft"
-                        >
-                          <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 border-line bg-accent text-[9px] font-black text-accent-ink">
-                            {String(index + 1).padStart(2, '0')}
-                          </span>
-                          <span>{step}</span>
-                        </li>
-                      ))}
-                    </ol>
-                    <p className="mt-3 border-t-2 border-line pt-3 text-[11px] leading-snug text-ink-soft">
-                      Not using Vite? Keep your existing Tailwind v4 setup and skip steps 1–2.
-                    </p>
-                  </div>
-
-                  <div className="grid gap-3">
-                    <AnimeCodeBlock
-                      code={requirementsCode}
-                      label="terminal"
-                      language="bash"
-                      showLanguage={false}
-                      showLineNumbers={false}
-                      packageManagers={[
-                        { name: 'npm', command: 'npm install tailwindcss @tailwindcss/vite' },
-                        { name: 'pnpm', command: 'pnpm add tailwindcss @tailwindcss/vite' },
-                        { name: 'yarn', command: 'yarn add tailwindcss @tailwindcss/vite' },
-                        { name: 'bun', command: 'bun add tailwindcss @tailwindcss/vite' },
-                      ]}
-                    />
-                    <div className="rounded-xl border-2 border-line bg-panel p-3 text-[11px] leading-snug text-ink-soft">
-                      <p className="font-bold text-ink">The CLI handles runtime packages.</p>
-                      <p className="mt-1">
-                        <code className="font-mono font-bold text-ink">motion</code>,{' '}
-                        <code className="font-mono font-bold text-ink">clsx</code>,{' '}
-                        <code className="font-mono font-bold text-ink">tailwind-merge</code>,{' '}
-                        <code className="font-mono font-bold text-ink">lucide</code> and the Radix
-                        primitives are installed automatically. Components ship as{' '}
-                        <code className="font-mono font-bold text-ink">.tsx</code>, so TypeScript is
-                        recommended.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              </Reveal>
-
-              <Reveal>
-              <div className="mt-6 grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
-                <div className="panel relative overflow-hidden p-6 sm:p-8">
-                  <div aria-hidden="true" className="halftone pointer-events-none absolute inset-0 opacity-35" />
-                  <ol className="relative flex flex-col gap-5">
-                    {[
-                      [
-                        '01',
-                        'Wrap your app',
-                        'ReducedMotionProvider respects the system preference.',
-                      ],
-                      [
-                        '02',
-                        'Mount the canvas',
-                        'FxProvider adds a canvas layer for particles.',
-                      ],
-                      [
-                        '03',
-                        'Fire toasts',
-                        'AnimeToastProvider enables useAnimeToast anywhere.',
-                      ],
-                    ].map(([number, title, text]) => (
-                      <li key={number} className="flex gap-4">
-                        <span className="manga-title text-outline text-3xl leading-none">
-                          {number}
-                        </span>
-                        <span>
-                          <span className="block text-sm font-bold">{title}</span>
-                          <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
-                            {text}
-                          </span>
-                        </span>
-                      </li>
-                    ))}
-                  </ol>
-                  <p className="relative mt-6 border-t-2 border-line pt-4 text-xs leading-snug text-ink-soft">
-                    Every component accepts <code className="font-bold text-ink">className</code> and
-                    forwards refs. Motion turns itself off with{' '}
-                    <code className="font-bold text-ink">prefers-reduced-motion</code>.
-                  </p>
-                </div>
-                <AnimeCodeBlock code={installCode} label="root.tsx" />
-              </div>
-              </Reveal>
-
-              <Reveal>
-              <div className="mt-4 grid gap-3 rounded-2xl border-2 border-line bg-paper-2/50 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
-                <div>
-                  <p className="text-sm font-bold">Only need one component?</p>
-                  <p className="mt-1 text-xs leading-snug text-ink-soft">
-                    <code className="font-mono font-bold text-ink">init</code> sets up the shared
-                    helpers and styles in{' '}
-                    <code className="font-mono font-bold text-ink">src/components/sakura-ui</code>{' '}
-                    once; each <code className="font-mono font-bold text-ink">add</code> drops just
-                    that component into{' '}
-                    <code className="font-mono font-bold text-ink">src/components</code>, so you can
-                    edit it like your own code.
-                  </p>
-                  <p className="mt-2 font-mono text-[11px] text-ink-soft">
-                    npx @dylanzm/sakura-ui add button
-                  </p>
-                </div>
-              </div>
-              </Reveal>
-            </section>
-            ) : null}
+            <ComponentDemo slug={componentSlug} ctx={ctx} />
+            {componentSlug === 'get-started' ? <SetupGuide /> : null}
 
           </div>
         </main>
@@ -1249,6 +590,7 @@ export function Save() {
         <ExamplesPage />
       )}
 
+      {page !== 'components' ? (
       <footer className="border-t-2 border-line">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-8">
           <div className="flex items-center gap-2.5">
@@ -1259,20 +601,6 @@ export function Save() {
               Sakura UI · <span className="jp text-ink-soft">桜の下で</span>
             </span>
           </div>
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-bold text-ink-soft">
-            <Link to="/components" className="hover:text-accent">
-              Components
-            </Link>
-            <Link to="/themes" className="hover:text-accent">
-              Themes
-            </Link>
-            <Link to="/examples" className="hover:text-accent">
-              Examples
-            </Link>
-            <Link to="/components/get-started" className="hover:text-accent">
-              Setup
-            </Link>
-          </nav>
           <p className="jp text-xs text-ink-soft">アニメ・漫画スタイル</p>
           <button
             type="button"
@@ -1286,6 +614,7 @@ export function Save() {
           </button>
         </div>
       </footer>
+      ) : null}
     </div>
   )
 }
