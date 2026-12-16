@@ -93,7 +93,7 @@ function HomeOverview() {
             <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">
               The library
             </p>
-            <h2 className="manga-title mt-1 text-4xl">Fifteen primitives, one rhythm</h2>
+            <h2 className="manga-title mt-1 text-4xl">Twenty-three primitives, one rhythm</h2>
             <p className="mt-1.5 max-w-xl text-sm leading-snug text-ink-soft">
               Every control shares the same spring physics, ink accents and keyboard behaviour.
             </p>
@@ -117,7 +117,14 @@ function HomeOverview() {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold">{component.name}</span>
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span className="text-sm font-bold">{component.name}</span>
+                    {component.isNew ? (
+                      <span className="inline-flex shrink-0 items-center rounded-full border-2 border-line bg-accent px-1.5 py-px text-[8px] font-black uppercase tracking-[0.1em] text-accent-ink">
+                        New
+                      </span>
+                    ) : null}
+                  </span>
                   <span className="jp text-[9px] font-bold tracking-wider text-ink-soft">
                     {component.jp}
                   </span>
@@ -563,7 +570,14 @@ bunx @dylanzm/sakura-ui add button`,
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-bold">{component.name}</span>
+                        <span className="flex min-w-0 items-center gap-2">
+                          <span className="text-sm font-bold">{component.name}</span>
+                          {component.isNew ? (
+                            <span className="inline-flex shrink-0 items-center rounded-full border-2 border-line bg-accent px-1.5 py-px text-[8px] font-black uppercase tracking-[0.1em] text-accent-ink">
+                              New
+                            </span>
+                          ) : null}
+                        </span>
                         <span className="jp text-[9px] font-bold tracking-wider text-ink-soft">
                           {component.jp}
                         </span>

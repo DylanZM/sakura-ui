@@ -91,6 +91,11 @@ export function GallerySidebar({
                     <span className="flex min-w-0 items-center gap-2">
                       <span className="text-[10px] font-bold opacity-50">{component.index}</span>
                       <span className="truncate">{component.name}</span>
+                      {component.isNew ? (
+                        <span className="inline-flex shrink-0 items-center rounded-full border-2 border-line bg-accent px-1.5 py-px text-[8px] font-black uppercase tracking-[0.1em] text-accent-ink">
+                          New
+                        </span>
+                      ) : null}
                     </span>
                   </Link>
                 </li>

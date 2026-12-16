@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from 'react'
 import { cn } from '@/lib/cn'
+import { useFx } from '@/lib/fx'
 import { useReducedMotion } from '@/lib/reduced-motion'
 
 export interface AnimeRadioGroupProps
@@ -60,12 +61,29 @@ export function AnimeRadioGroupRoot({
 export const AnimeRadioGroupItem = forwardRef<
   HTMLButtonElement,
   ComponentPropsWithoutRef<typeof RadioGroup.Item>
->(function AnimeRadioGroupItem({ className, children, ...props }, ref) {
+>(function AnimeRadioGroupItem({ className, children, onClick, ...props }, ref) {
   const reduced = useReducedMotion()
+  const fx = useFx()
 
   return (
     <RadioGroup.Item
       ref={ref}
+      onClick={(event) => {
+        onClick?.(event)
+        if (reduced || event.defaultPrevented) return
+        const el = event.currentTarget
+        if (el.getAttribute('data-state') === 'checked') return
+        fx.spawnFrom(el, { kind: 'chips', count: 5, power: 0.55, tone: 'accent' })
+        fx.spawnFrom(el, { kind: 'ring', tone: 'accent', power: 0.7 })
+        fx.spawnFrom(el, {
+          kind: 'sfx',
+          text: 'バチッ',
+          tone: 'accent',
+          offsetX: 34,
+          offsetY: -18,
+          scale: 0.56,
+        })
+      }}
       className={cn(
         'anime-radio-item group relative flex w-full items-start gap-3 overflow-hidden rounded-xl border-2 border-line bg-panel p-3.5 text-left text-sm shadow-manga-sm outline-none transition-colors data-[state=checked]:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
         className,

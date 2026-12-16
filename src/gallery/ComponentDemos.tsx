@@ -10,6 +10,10 @@ import { AnimeProgress } from '@/components/progress'
 import { AnimeTabs } from '@/components/tabs'
 import { AnimeToggle } from '@/components/toggle'
 import { AnimeCodeBlock } from '@/components/codeblock'
+import { AnimeSegmented } from '@/components/segmented'
+import { AnimeRating } from '@/components/rating'
+import { AnimeOTP } from '@/components/otp'
+import { AnimeCopyPill } from '@/components/copy'
 import type { AnimeToastOptions } from '@/components/toast/context'
 import { Section } from './Section'
 import {
@@ -52,6 +56,7 @@ function ComponentSection({ meta, children }: { meta: ComponentMeta; children: R
       importCode={meta.importCode}
       sourceFile={meta.sourceFile}
       sourceFiles={meta.sourceFiles}
+      isNew={meta.isNew}
     >
       {children}
     </Section>
@@ -136,6 +141,74 @@ function ProgressExample() {
         <AnimeProgress variant="circular" label="Syncing" indeterminate tone="gold" size="sm" />
         <AnimeProgress variant="circular" label="Complete" value={72} size="lg" />
       </div>
+    </div>
+  )
+}
+
+
+function SegmentedExample() {
+  const [view, setView] = useState('all')
+  return (
+    <div className="flex flex-col gap-4">
+      <AnimeSegmented
+        value={view}
+        onValueChange={setView}
+        label="Gallery filter"
+        options={[
+          { value: 'all', label: 'All' },
+          { value: 'fx', label: 'FX' },
+          { value: 'genga', label: 'Genga' },
+          { value: 'ui', label: 'UI' },
+        ]}
+      />
+      <p className="text-xs text-ink-soft">
+        Active view: <span className="font-bold text-ink">{view}</span>
+      </p>
+    </div>
+  )
+}
+
+function RatingExample() {
+  const [rating, setRating] = useState(4)
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-center gap-4">
+        <AnimeRating label="Empty disabled rating" variant="disabled" hint="No stars, disabled." />
+        <AnimeRating
+          label="Rating"
+          value={rating}
+          onValueChange={setRating}
+          hint={`${rating} of 5 stars`}
+        />
+        <AnimeRating
+          label="Locked five-star rating"
+          variant="locked"
+          hint="Five stars, locked."
+        />
+      </div>
+    </div>
+  )
+}
+
+function OTPExample() {
+  const [code, setCode] = useState('')
+  return (
+    <AnimeOTP
+      label="Verification code"
+      value={code}
+      onValueChange={setCode}
+      hint="Enter the 4-digit code sent to your device."
+      onComplete={(value) => {
+        if (value.length === 4) setCode(value)
+      }}
+    />
+  )
+}
+
+function CopyExample() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <AnimeCopyPill value="npm i @dylanzm/sakura-ui" />
     </div>
   )
 }
@@ -400,6 +473,30 @@ export function ComponentDemo({ slug, ctx }: { slug: string | undefined; ctx: De
               code={`import { AnimeButton } from './components/button'\n\nexport function Save() {\n  return <AnimeButton onClick={save}>Save</AnimeButton>\n}`}
             />
           </div>
+        </ComponentSection>
+      )
+    case 'segmented':
+      return (
+        <ComponentSection meta={meta}>
+          <SegmentedExample />
+        </ComponentSection>
+      )
+    case 'rating':
+      return (
+        <ComponentSection meta={meta}>
+          <RatingExample />
+        </ComponentSection>
+      )
+    case 'otp':
+      return (
+        <ComponentSection meta={meta}>
+          <OTPExample />
+        </ComponentSection>
+      )
+    case 'copy':
+      return (
+        <ComponentSection meta={meta}>
+          <CopyExample />
         </ComponentSection>
       )
     default:

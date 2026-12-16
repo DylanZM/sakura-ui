@@ -5,6 +5,7 @@ import { AnimeTabs } from '../tabs/AnimeTabs'
 import { AnimeTabsList } from '../tabs/AnimeTabsList'
 import { AnimeTabsTrigger } from '../tabs/AnimeTabsTrigger'
 import { cn } from '@/lib/cn'
+import { useFx } from '@/lib/fx'
 import { useReducedMotion } from '@/lib/reduced-motion'
 
 export type PackageManagerName = 'npm' | 'pnpm' | 'yarn' | 'bun'
@@ -205,6 +206,7 @@ export function AnimeCodeBlock({
   )
   const copyTimer = useRef<number | undefined>(undefined)
   const reduced = useReducedMotion()
+  const fx = useFx()
 
   const activePm =
     packageManagers && packageManagers.length > 0
@@ -322,7 +324,19 @@ export function AnimeCodeBlock({
 
         <button
           type="button"
-          onClick={copy}
+          onClick={(event) => {
+            void copy()
+            if (reduced) return
+            fx.spawnFrom(event.currentTarget, { kind: 'chips', count: 4, power: 0.45, tone: 'sakura' })
+            fx.spawnFrom(event.currentTarget, {
+              kind: 'sfx',
+              text: 'ポチッ',
+              tone: 'sakura',
+              offsetX: 14,
+              offsetY: -16,
+              scale: 0.46,
+            })
+          }}
           aria-label={copied ? 'Code copied to clipboard' : 'Copy code'}
           title={copied ? 'Copied' : 'Copy'}
           className="ml-auto inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] text-white/55 transition-all hover:border-white/25 hover:bg-white/[0.08] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sakura"

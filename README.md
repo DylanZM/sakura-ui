@@ -99,6 +99,10 @@ export function Root() {
 | `AnimeSlider` | Spring thumb with ink speed lines and a シューッ on release. |
 | `AnimeProgress` | Hatched bar or ring that carves forward with chips and a ゴリゴリ. |
 | `AnimeCodeBlock` | Terminal-styled code panel with a copy button and a カチッ. |
+| `AnimeSegmented` | Sliding segmented pill with wind ribbons, speed lines and a シュンッ. |
+| `AnimeRating` | Five-star rating with hover charge, a Z-slash chain and a シャラン. |
+| `AnimeOTP` | One-time code input with lightning links, cubes and a ピッピッ finisher. |
+| `AnimeCopyPill` | Copy-to-clipboard pill with an impact flash, debris cubes and a カシャッ. |
 
 ```tsx
 import { AnimeButton } from './components/button'

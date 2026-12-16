@@ -1,5 +1,12 @@
-import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
+import {
+  forwardRef,
+  type ComponentPropsWithoutRef,
+  type MutableRefObject,
+  type ReactNode,
+} from 'react'
 import { cn } from '@/lib/cn'
+import { useFx } from '@/lib/fx'
+import { useReducedMotion } from '@/lib/reduced-motion'
 
 export type AnimeCardVariant = 'panel' | 'flat' | 'accent'
 
@@ -27,13 +34,28 @@ export const AnimeCard = forwardRef<HTMLDivElement, AnimeCardProps>(function Ani
     interactive = false,
     className,
     children,
+    onPointerDown,
     ...props
   },
   ref,
 ) {
+  const fx = useFx()
+  const reduced = useReducedMotion()
+
+  const setRefs = (node: HTMLDivElement | null) => {
+    if (typeof ref === 'function') ref(node)
+    else if (ref) (ref as MutableRefObject<HTMLDivElement | null>).current = node
+  }
+
   return (
     <div
-      ref={ref}
+      ref={setRefs}
+      onPointerDown={(event) => {
+        onPointerDown?.(event)
+        if (!interactive || reduced || event.defaultPrevented) return
+        fx.spawnFrom(event.currentTarget, { kind: 'chips', count: 4, power: 0.45, tone: 'accent' })
+        fx.spawnFrom(event.currentTarget, { kind: 'ring', tone: 'accent', power: 0.55 })
+      }}
       data-interactive={interactive}
       className={cn(
         'anime-card relative overflow-hidden rounded-2xl border-2 border-line p-5 text-ink shadow-manga',

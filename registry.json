@@ -536,6 +536,92 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "segmented",
+      "description": "Sliding segmented pill with wind ribbons, speed lines and a シュンッ.",
+      "dependencies": [
+        "motion@^15.0.2"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/segmented/AnimeSegmented.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/segmented/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "rating",
+      "description": "Five-star rating with hover charge, a Z-slash chain and a シャラン.",
+      "dependencies": [
+        "motion@^15.0.2"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/rating/AnimeRating.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/rating/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp",
+      "type": "registry:ui",
+      "title": "otp",
+      "description": "One-time code input with lightning links, cubes and a ピッピッ finisher.",
+      "dependencies": [
+        "motion@^15.0.2"
+      ],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/otp/AnimeOTP.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/otp/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy",
+      "type": "registry:ui",
+      "title": "copy",
+      "description": "Copy-to-clipboard pill with an impact flash, debris cubes and a カシャッ.",
+      "dependencies": [],
+      "registryDependencies": [
+        "shared"
+      ],
+      "files": [
+        {
+          "path": "src/components/copy/AnimeCopyPill.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/copy/index.ts",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

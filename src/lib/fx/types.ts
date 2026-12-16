@@ -7,6 +7,18 @@ export type FxKind =
   | 'chips'
   | 'dust'
   | 'sfx'
+  | 'cubes'
+  | 'donut'
+  | 'lines'
+  | 'seam'
+  | 'ribbons'
+  | 'smoke'
+  | 'nova'
+  | 'zslash'
+  | 'flash'
+  | 'bolt'
+  | 'spark'
+  | 'wedge'
 
 export type FxTone = 'accent' | 'sakura' | 'beni' | 'gold' | 'lavender' | 'ink' | 'paper'
 
@@ -23,6 +35,8 @@ export interface FxSpawn {
   scale?: number
   offsetX?: number
   offsetY?: number
+  width?: number
+  height?: number
 }
 
 export interface FxApi {

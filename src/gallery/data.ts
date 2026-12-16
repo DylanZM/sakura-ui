@@ -9,6 +9,7 @@ export interface ComponentMeta {
   importCode: string
   sourceFile: string
   sourceFiles: string[]
+  isNew?: boolean
 }
 
 export const components: ComponentMeta[] = [
@@ -533,6 +534,108 @@ import './components/sakura-ui/index.css'`,
   language="ts"
   showLineNumbers={false}
 />`,
+  },
+  {
+    id: 'segmented',
+    importCode: `import { AnimeSegmented } from './components/segmented'
+import './components/sakura-ui/index.css'`,
+    sourceFile: 'src/components/segmented/AnimeSegmented.tsx',
+    sourceFiles: ['../components/segmented/AnimeSegmented.tsx'],
+    index: '19',
+    name: 'Segmented',
+    jp: 'セグメント',
+    tag: 'Navigation',
+    description:
+      'A sliding pill that dashes between options with wind ribbons and a シュンッ.',
+    isNew: true,
+    code: `export function SegmentedExample() {
+  const [view, setView] = useState('all')
+
+  return (
+    <AnimeSegmented
+      value={view}
+      onValueChange={setView}
+      options={[
+        { value: 'all', label: 'All' },
+        { value: 'fx', label: 'FX' },
+        { value: 'genga', label: 'Genga' },
+        { value: 'ui', label: 'UI' },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    id: 'rating',
+    importCode: `import { AnimeRating } from './components/rating'
+import './components/sakura-ui/index.css'`,
+    sourceFile: 'src/components/rating/AnimeRating.tsx',
+    sourceFiles: ['../components/rating/AnimeRating.tsx'],
+    index: '20',
+    name: 'Rating',
+    jp: 'レーティング',
+    tag: 'Feedback',
+    description:
+      'Five stars that charge on hover, slash into place with a シャラン and nova on five.',
+    isNew: true,
+    code: `export function RatingExample() {
+  const [rating, setRating] = useState(4)
+
+  return (
+    <>
+      <AnimeRating label="Empty" variant="disabled" />
+      <AnimeRating
+        label="Rating"
+        value={rating}
+        onValueChange={setRating}
+        hint={\`\${rating} of 5 stars\`}
+      />
+      <AnimeRating label="Locked" variant="locked" />
+    </>
+  )
+}`,
+  },
+  {
+    id: 'otp',
+    importCode: `import { AnimeOTP } from './components/otp'
+import './components/sakura-ui/index.css'`,
+    sourceFile: 'src/components/otp/AnimeOTP.tsx',
+    sourceFiles: ['../components/otp/AnimeOTP.tsx'],
+    index: '21',
+    name: 'OTP input',
+    jp: 'ワンタイム',
+    tag: 'Form',
+    description:
+      'A combo-chain code input with lightning links and a ピッピッ finisher.',
+    isNew: true,
+    code: `export function OTPExample() {
+  const [code, setCode] = useState('')
+
+  return (
+    <AnimeOTP
+      label="Verification code"
+      value={code}
+      onValueChange={setCode}
+      hint="Enter the 4-digit code sent to your device."
+      onComplete={(value) => console.log('Verified', value)}
+    />
+  )
+}`,
+  },
+  {
+    id: 'copy',
+    importCode: `import { AnimeCopyPill } from './components/copy'
+import './components/sakura-ui/index.css'`,
+    sourceFile: 'src/components/copy/AnimeCopyPill.tsx',
+    sourceFiles: ['../components/copy/AnimeCopyPill.tsx'],
+    index: '22',
+    name: 'Copy pill',
+    jp: 'コピー',
+    tag: 'Action',
+    description:
+      'A copy-to-clipboard pill with an impact flash, debris cubes and a カシャッ.',
+    isNew: true,
+    code: `<AnimeCopyPill value="npm i @dylanzm/sakura-ui" />`,
   },
 ]
 

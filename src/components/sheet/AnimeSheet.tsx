@@ -1,11 +1,16 @@
 import * as Dialog from '@radix-ui/react-dialog'
 import {
   forwardRef,
+  useEffect,
+  useRef,
   type ComponentPropsWithoutRef,
+  type MutableRefObject,
   type ReactNode,
 } from 'react'
 import { cn } from '@/lib/cn'
+import { useFx } from '@/lib/fx'
 import { XIcon } from '@/lib/icons'
+import { useReducedMotion } from '@/lib/reduced-motion'
 
 export type AnimeSheetProps = ComponentPropsWithoutRef<typeof Dialog.Root>
 
@@ -67,11 +72,73 @@ export const AnimeSheetContent = forwardRef<HTMLDivElement, AnimeSheetContentPro
     },
     ref,
   ) {
+    const fx = useFx()
+    const reduced = useReducedMotion()
+    const innerRef = useRef<HTMLDivElement | null>(null)
+    const rectRef = useRef<DOMRect | null>(null)
+
+    const setRefs = (node: HTMLDivElement | null) => {
+      innerRef.current = node
+      if (typeof ref === 'function') ref(node)
+      else if (ref) (ref as MutableRefObject<HTMLDivElement | null>).current = node
+    }
+
+    useEffect(() => {
+      const el = innerRef.current
+      if (!el || reduced) return
+      const rect = el.getBoundingClientRect()
+      rectRef.current = rect
+      const bottom = side === 'bottom'
+      fx.spawn({
+        kind: 'lines',
+        x: rect.left + rect.width / 2,
+        y: bottom ? rect.top + 22 : rect.top + rect.height / 2,
+        count: 10,
+        scale: 0.9,
+        tone: 'ink',
+      })
+      fx.spawn({
+        kind: 'puff',
+        x: bottom ? rect.left + 24 : rect.left + 20,
+        y: bottom ? rect.top + 12 : rect.bottom - 24,
+        count: 4,
+        tone: 'lavender',
+        power: 0.7,
+      })
+      fx.spawn({
+        kind: 'sfx',
+        x: bottom ? rect.left + rect.width / 2 + 40 : rect.left + 60,
+        y: bottom ? rect.top - 14 : rect.top + 32,
+        text: 'シュバッ',
+        tone: 'accent',
+        scale: 0.66,
+      })
+
+      return () => {
+        const captured = rectRef.current
+        if (!captured) return
+        fx.spawn({
+          kind: 'donut',
+          x: captured.left + captured.width / 2,
+          y: captured.top + captured.height / 2,
+          tone: 'lavender',
+          scale: 0.85,
+        })
+        fx.spawn({
+          kind: 'sfx',
+          x: captured.left + captured.width / 2,
+          y: captured.top + 28,
+          text: 'ヒュッ',
+          scale: 0.58,
+        })
+      }
+    }, [fx, reduced, side])
+
     return (
       <Dialog.Portal>
         <AnimeSheetOverlay className={overlayClassName} />
         <Dialog.Content
-          ref={ref}
+          ref={setRefs}
           data-side={side}
           className={cn(
             'anime-sheet-content no-scrollbar fixed z-[var(--z-sheet)] overflow-y-auto border-2 border-line bg-panel p-5 text-ink shadow-manga-lg focus:outline-none sm:p-6',

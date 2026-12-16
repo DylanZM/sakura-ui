@@ -55,8 +55,9 @@ export function AnimeAvatar({
       {status ? (
         <span
           aria-hidden="true"
+          data-status={status}
           className={cn(
-            'absolute bottom-0 right-0 size-3 rounded-full border-2 border-panel',
+            'anime-avatar-status absolute bottom-0 right-0 size-3 rounded-full border-2 border-panel',
             status === 'online' && 'bg-gold',
             status === 'busy' && 'bg-beni',
             status === 'offline' && 'bg-ink-soft',

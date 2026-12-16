@@ -1,10 +1,15 @@
 import * as Tooltip from '@radix-ui/react-tooltip'
 import {
   forwardRef,
+  useEffect,
+  useRef,
   type ComponentPropsWithoutRef,
+  type MutableRefObject,
   type ReactNode,
 } from 'react'
 import { cn } from '@/lib/cn'
+import { useFx } from '@/lib/fx'
+import { useReducedMotion } from '@/lib/reduced-motion'
 
 export interface AnimeTooltipProps
   extends ComponentPropsWithoutRef<typeof Tooltip.Root> {
@@ -39,10 +44,42 @@ export const AnimeTooltipContent = forwardRef<HTMLDivElement, AnimeTooltipConten
     { className, children, showArrow = true, ...props },
     ref,
   ) {
+    const fx = useFx()
+    const reduced = useReducedMotion()
+    const innerRef = useRef<HTMLDivElement | null>(null)
+
+    const setRefs = (node: HTMLDivElement | null) => {
+      innerRef.current = node
+      if (typeof ref === 'function') ref(node)
+      else if (ref) (ref as MutableRefObject<HTMLDivElement | null>).current = node
+    }
+
+    useEffect(() => {
+      const el = innerRef.current
+      if (!el || reduced) return
+      const rect = el.getBoundingClientRect()
+      fx.spawn({
+        kind: 'chips',
+        x: rect.left + rect.width / 2,
+        y: rect.top,
+        count: 4,
+        power: 0.45,
+        tone: 'accent',
+      })
+      fx.spawn({
+        kind: 'sfx',
+        x: rect.right + 18,
+        y: rect.top - 4,
+        text: 'ピョコッ',
+        tone: 'accent',
+        scale: 0.46,
+      })
+    }, [fx, reduced])
+
     return (
       <Tooltip.Portal>
         <Tooltip.Content
-          ref={ref}
+          ref={setRefs}
           sideOffset={8}
           className={cn(
             'anime-tooltip-content relative z-[var(--z-tooltip)] max-w-xs rounded-lg border-2 border-white/15 bg-code px-2.5 py-1.5 text-xs font-semibold leading-snug text-code-ink shadow-manga-sm',

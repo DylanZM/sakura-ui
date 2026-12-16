@@ -1,18 +1,63 @@
 import * as Select from '@radix-ui/react-select'
 import { motion } from 'motion/react'
 import {
+  createContext,
   forwardRef,
+  useContext,
+  useRef,
   type ComponentPropsWithoutRef,
+  type MutableRefObject,
   type ReactNode,
 } from 'react'
 import { cn } from '@/lib/cn'
+import { useFx } from '@/lib/fx'
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from '@/lib/icons'
 import { useReducedMotion } from '@/lib/reduced-motion'
 
+const SelectFxContext = createContext<MutableRefObject<HTMLButtonElement | null> | null>(null)
+
 export type AnimeSelectProps = ComponentPropsWithoutRef<typeof Select.Root>
 
-export function AnimeSelectRoot(props: AnimeSelectProps) {
-  return <Select.Root {...props} />
+export function AnimeSelectRoot({ onOpenChange, ...props }: AnimeSelectProps) {
+  const fx = useFx()
+  const reduced = useReducedMotion()
+  const triggerRef = useRef<HTMLButtonElement | null>(null)
+
+  const handleOpenChange = (open: boolean) => {
+    onOpenChange?.(open)
+    const trigger = triggerRef.current
+    if (reduced || !trigger) return
+    if (open) {
+      fx.spawnFrom(trigger, { kind: 'seam', tone: 'accent' })
+      fx.spawnFrom(trigger, { kind: 'chips', count: 5, power: 0.55, tone: 'accent' })
+      fx.spawnFrom(trigger, { kind: 'spark', tone: 'accent', offsetX: 16, offsetY: -18, scale: 0.8 })
+      fx.spawnFrom(trigger, {
+        kind: 'sfx',
+        text: 'シュパッ',
+        tone: 'accent',
+        offsetX: 22,
+        offsetY: -19,
+        scale: 0.66,
+      })
+    } else {
+      fx.spawnFrom(trigger, { kind: 'donut', tone: 'lavender', offsetY: 14, scale: 0.9 })
+      fx.spawnFrom(trigger, { kind: 'ring', tone: 'accent', power: 0.75 })
+      fx.spawnFrom(trigger, {
+        kind: 'sfx',
+        text: 'パチン',
+        tone: 'accent',
+        offsetX: 16,
+        offsetY: -20,
+        scale: 0.68,
+      })
+    }
+  }
+
+  return (
+    <SelectFxContext.Provider value={triggerRef}>
+      <Select.Root {...props} onOpenChange={handleOpenChange} />
+    </SelectFxContext.Provider>
+  )
 }
 
 export interface AnimeSelectTriggerProps
@@ -22,9 +67,17 @@ export interface AnimeSelectTriggerProps
 
 export const AnimeSelectTrigger = forwardRef<HTMLButtonElement, AnimeSelectTriggerProps>(
   function AnimeSelectTrigger({ placeholder, className, children, ...props }, ref) {
+    const triggerRef = useContext(SelectFxContext)
+
+    const setRefs = (node: HTMLButtonElement | null) => {
+      if (triggerRef) triggerRef.current = node
+      if (typeof ref === 'function') ref(node)
+      else if (ref) (ref as MutableRefObject<HTMLButtonElement | null>).current = node
+    }
+
     return (
       <Select.Trigger
-        ref={ref}
+        ref={setRefs}
         className={cn(
           'group inline-flex h-11 w-full items-center justify-between gap-3 rounded-xl border-2 border-line bg-panel px-3.5 text-left text-sm font-semibold text-ink shadow-manga-sm outline-none transition-[background-color,border-color,box-shadow] hover:bg-paper-2/50 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 data-[state=open]:border-accent data-[state=open]:bg-paper-2/50 data-[state=open]:shadow-manga',
           className,
@@ -38,7 +91,7 @@ export const AnimeSelectTrigger = forwardRef<HTMLButtonElement, AnimeSelectTrigg
           />
         )}
         <Select.Icon asChild>
-          <ChevronDownIcon className="size-4 shrink-0 text-ink-soft transition-transform duration-150 group-data-[state=open]:rotate-180" />
+          <ChevronDownIcon className="size-4 shrink-0 text-ink-soft transition-transform duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-data-[state=open]:rotate-180 group-data-[state=open]:scale-110" />
         </Select.Icon>
       </Select.Trigger>
     )
