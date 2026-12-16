@@ -10,9 +10,11 @@ export interface ComponentMeta {
   sourceFile: string
   sourceFiles: string[]
   isNew?: boolean
+  isUpdated?: boolean
+  disabled?: boolean
 }
 
-export const components: ComponentMeta[] = [
+const allComponents: ComponentMeta[] = [
   {
     id: 'button',
     importCode: `import { AnimeButton } from './components/button'
@@ -203,6 +205,7 @@ import './components/sakura-ui/index.css'`,
   },
   {
     id: 'dialog',
+    isUpdated: true,
     importCode: `import { AnimeDialog } from './components/dialog'
 import './components/sakura-ui/index.css'`,
     sourceFile: 'src/components/dialog/AnimeDialog.tsx',
@@ -241,6 +244,7 @@ import './components/sakura-ui/index.css'`,
   },
   {
     id: 'sheet',
+    isUpdated: true,
     importCode: `import { AnimeSheet } from './components/sheet'
 import './components/sakura-ui/index.css'`,
     sourceFile: 'src/components/sheet/AnimeSheet.tsx',
@@ -279,6 +283,7 @@ import './components/sakura-ui/index.css'`,
   },
   {
     id: 'select',
+    isUpdated: true,
     importCode: `import { AnimeSelect } from './components/select'
 import './components/sakura-ui/index.css'`,
     sourceFile: 'src/components/select/AnimeSelect.tsx',
@@ -311,6 +316,7 @@ import './components/sakura-ui/index.css'`,
   },
   {
     id: 'radio-group',
+    isUpdated: true,
     importCode: `import { AnimeRadioGroup } from './components/radio-group'
 import './components/sakura-ui/index.css'`,
     sourceFile: 'src/components/radio-group/AnimeRadioGroup.tsx',
@@ -349,6 +355,7 @@ import './components/sakura-ui/index.css'`,
   },
   {
     id: 'tooltip',
+    isUpdated: true,
     importCode: `import { AnimeTooltip } from './components/tooltip'
 import './components/sakura-ui/index.css'`,
     sourceFile: 'src/components/tooltip/AnimeTooltip.tsx',
@@ -372,6 +379,7 @@ import './components/sakura-ui/index.css'`,
   },
   {
     id: 'popover',
+    isUpdated: true,
     importCode: `import { AnimePopover } from './components/popover'
 import './components/sakura-ui/index.css'`,
     sourceFile: 'src/components/popover/AnimePopover.tsx',
@@ -410,6 +418,7 @@ import './components/sakura-ui/index.css'`,
     name: 'Accordion',
     jp: 'アコーディオン',
     tag: 'Disclosure',
+    disabled: true,
     description:
       'Collapsible panels with a spring-loaded chevron and a manga panel.',
     code: `<AnimeAccordion defaultValue="one">
@@ -429,6 +438,7 @@ import './components/sakura-ui/index.css'`,
   },
   {
     id: 'avatar',
+    isUpdated: true,
     importCode: `import { AnimeAvatar } from './components/avatar'
 import './components/sakura-ui/index.css'`,
     sourceFile: 'src/components/avatar/AnimeAvatar.tsx',
@@ -443,6 +453,7 @@ import './components/sakura-ui/index.css'`,
   },
   {
     id: 'card',
+    isUpdated: true,
     importCode: `import { AnimeCard } from './components/card'
 import './components/sakura-ui/index.css'`,
     sourceFile: 'src/components/card/AnimeCard.tsx',
@@ -512,6 +523,7 @@ import './components/sakura-ui/index.css'`,
   },
   {
     id: 'codeblock',
+    isUpdated: true,
     importCode: `import { AnimeCodeBlock } from './components/codeblock'
 import './components/sakura-ui/index.css'`,
     sourceFile: 'src/components/codeblock/AnimeCodeBlock.tsx',
@@ -638,6 +650,8 @@ import './components/sakura-ui/index.css'`,
     code: `<AnimeCopyPill value="npm i @dylanzm/sakura-ui" />`,
   },
 ]
+
+export const components = allComponents.filter((component) => !component.disabled)
 
 export const requirementsCode = `npm install tailwindcss @tailwindcss/vite`
 

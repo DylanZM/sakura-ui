@@ -57,6 +57,7 @@ function ComponentSection({ meta, children }: { meta: ComponentMeta; children: R
       sourceFile={meta.sourceFile}
       sourceFiles={meta.sourceFiles}
       isNew={meta.isNew}
+      isUpdated={meta.isUpdated}
     >
       {children}
     </Section>

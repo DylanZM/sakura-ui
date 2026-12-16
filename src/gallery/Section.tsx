@@ -16,6 +16,7 @@ export interface SectionProps {
   sourceFile: string
   sourceFiles: string[]
   isNew?: boolean
+  isUpdated?: boolean
   children: ReactNode
 }
 
@@ -58,6 +59,7 @@ export function Section({
   sourceFile,
   sourceFiles,
   isNew,
+  isUpdated,
   children,
 }: SectionProps) {
   useEffect(() => {
@@ -74,6 +76,11 @@ export function Section({
             {isNew ? (
               <span className="inline-flex items-center rounded-full border-2 border-line bg-accent px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.14em] text-accent-ink shadow-manga-sm">
                 New
+              </span>
+            ) : null}
+            {isUpdated ? (
+              <span className="inline-flex items-center rounded-full border-2 border-line bg-gold px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.14em] text-[#16151a] shadow-manga-sm">
+                Updated
               </span>
             ) : null}
             <span className="jp text-[10px] font-bold tracking-[0.18em] text-ink-soft">

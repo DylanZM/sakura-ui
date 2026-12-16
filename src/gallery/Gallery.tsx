@@ -124,6 +124,11 @@ function HomeOverview() {
                         New
                       </span>
                     ) : null}
+                    {component.isUpdated ? (
+                      <span className="inline-flex shrink-0 items-center rounded-full border-2 border-line bg-gold px-1.5 py-px text-[8px] font-black uppercase tracking-[0.1em] text-[#16151a]">
+                        Updated
+                      </span>
+                    ) : null}
                   </span>
                   <span className="jp text-[9px] font-bold tracking-wider text-ink-soft">
                     {component.jp}
@@ -575,6 +580,11 @@ bunx @dylanzm/sakura-ui add button`,
                           {component.isNew ? (
                             <span className="inline-flex shrink-0 items-center rounded-full border-2 border-line bg-accent px-1.5 py-px text-[8px] font-black uppercase tracking-[0.1em] text-accent-ink">
                               New
+                            </span>
+                          ) : null}
+                          {component.isUpdated ? (
+                            <span className="inline-flex shrink-0 items-center rounded-full border-2 border-line bg-gold px-1.5 py-px text-[8px] font-black uppercase tracking-[0.1em] text-[#16151a]">
+                              Updated
                             </span>
                           ) : null}
                         </span>
